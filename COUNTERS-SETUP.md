@@ -43,3 +43,9 @@ Claude's cloud sessions (the report agent, other chats) can only reach websites 
 
 ## Reports made in any chat
 A scheduled task, "Count reports on website", runs every evening: it finds every "Report ready" email sent since 3 Dec 2026 and registers any that are not counted yet, so reports made in any Claude chat are included.
+
+## Books sold worldwide (v28)
+- Shown beside each published book on the Bookstore, in the Bookstore heading and in every footer ("Total worldwide books sold").
+- Number = Amazon KDP lifetime units (all formats) + 50 direct sales per published book (`DIRECT_SALES` in `api/_lib.mjs`). Titles on KDP that the site does not list still count in the total.
+- Updating Amazon numbers: `/api/stats?setsales=<book-id>:<units>,…&unlisted=<units>&key=STATS_KEY` (send every listed book, zeros included). Public read: `/api/stats?books=1`.
+- A scheduled task, "Update book sales from KDP", reads KDP Reports → Orders → Lifetime → Compare books in Vishal's Chrome and sends the numbers.

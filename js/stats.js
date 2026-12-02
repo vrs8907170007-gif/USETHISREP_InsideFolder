@@ -47,7 +47,8 @@
       if (!el) { el = document.createElement("div"); el.id = "vsVisits"; el.className = "vs-live"; el.setAttribute("aria-live", "polite"); foot.appendChild(el); }
       el.innerHTML = '<span class="vs-pulse" aria-hidden="true"></span><span class="vs-k">Live</span>' +
         stat(t.visits, t.visits === 1 ? "visit to this site" : "visits to this site") +
-        (pv ? '<span class="vs-sep" aria-hidden="true"></span>' + stat(pv, pv === 1 ? "view of this page" : "views of this page") : "");
+        (pv ? '<span class="vs-sep" aria-hidden="true"></span>' + stat(pv, pv === 1 ? "view of this page" : "views of this page") : "") +
+        (t.booksSold ? '<span class="vs-sep" aria-hidden="true"></span><a class="vs-books" href="bookstore.html" title="Amazon + direct sales of all published books">' + stat(t.booksSold, "Total worldwide books sold") + "</a>" : "");
       animate(el);
     }
     // 2) numerology hero: reports generated + visits to the numerology page
@@ -65,11 +66,34 @@
       if (hero) {
         if (!bs) { bs = document.createElement("div"); bs.id = "vsPageLive"; bs.className = "vs-hero-live"; hero.appendChild(bs); }
         bs.innerHTML = stat(pv, pv === 1 ? "visit to the bookstore" : "visits to the bookstore", "vs-hstat") +
-          stat(t.visits, t.visits === 1 ? "visit to the website" : "visits to the website", "vs-hstat");
+          stat(t.visits, t.visits === 1 ? "visit to the website" : "visits to the website", "vs-hstat") +
+          (t.booksSold ? stat(t.booksSold, "Total worldwide books sold", "vs-hstat") + '<span class="vs-hsub"><span class="vs-pulse" aria-hidden="true"></span>Amazon + direct sales of all published books</span>' : "");
         animate(bs);
       }
     }
   }
+  /* ---- bookstore: copies sold beside each published book (Amazon + direct sales) ---- */
+  if (path === "/bookstore.html") {
+    var sales = null;
+    var applySales = function () {
+      if (!sales) return;
+      var cards = document.querySelectorAll(".store-card[data-id]:not(.soon)");
+      for (var i = 0; i < cards.length; i++) {
+        var c = cards[i], b = sales[c.getAttribute("data-id")];
+        if (!b || !b.total || c.querySelector(".vs-sold")) continue;
+        var d = document.createElement("div"); d.className = "vs-sold";
+        d.title = (b.amazon ? fmt(b.amazon) + " on Amazon + " : "") + fmt(b.direct) + " direct";
+        d.innerHTML = '<span class="vs-pulse" aria-hidden="true"></span><b>' + fmt(b.total) + "</b> sold worldwide";
+        var badge = c.querySelector(".out-badge"); if (badge) badge.insertAdjacentElement("afterend", d); else c.appendChild(d);
+      }
+    };
+    fetch(API + "stats?books=1").then(function (x) { return x.ok ? x.json() : null; }).then(function (j) {
+      if (j && j.ok && j.books) { sales = j.books; applySales(); }
+    }).catch(function () {});
+    var gridEl = document.getElementById("storeGrid");
+    if (gridEl && window.MutationObserver) new MutationObserver(applySales).observe(gridEl, { childList: true, subtree: true });
+  }
+
   var css = document.createElement("style");
   css.textContent =
     ".vs-live{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin-top:36px;padding:18px 16px 0;border-top:1px solid var(--line-soft,rgba(245,241,232,.06));font-size:12.5px;color:var(--ivory-dim,#B9B6AC);letter-spacing:.02em}" +
@@ -85,7 +109,10 @@
     ".vs-hstat{display:flex;flex-direction:column;gap:2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ivory-dim,#B9B6AC)}" +
     ".vs-hstat b{font-size:30px;line-height:1.05;color:var(--gold,#D4AF6A);letter-spacing:0;text-transform:none}" +
     ".vs-hsub{flex-basis:100%;display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ivory-dim,#B9B6AC);opacity:.9}" +
-    "@media (max-width:560px){.vs-hero-live{gap:12px 22px}.vs-hstat b{font-size:26px}}";
+    "@media (max-width:560px){.vs-hero-live{gap:12px 22px}.vs-hstat b{font-size:26px}}" +
+    ".vs-books{display:inline-flex;color:inherit;text-decoration:none}.vs-books:hover b{text-decoration:underline}" +
+    ".vs-sold{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:8px;font-size:12px;letter-spacing:.04em;color:var(--ivory-dim,#B9B6AC)}" +
+    ".vs-sold b{font-family:'Fraunces',Georgia,serif;font-size:16px;font-weight:600;color:var(--gold,#D4AF6A);font-variant-numeric:tabular-nums}";
   document.head.appendChild(css);
 
   function start() {

@@ -84,3 +84,37 @@ export function fmtSecs(s) {
   if (m < 60) return m + "m " + String(r).padStart(2, "0") + "s";
   return Math.floor(m / 60) + "h " + String(m % 60).padStart(2, "0") + "m";
 }
+
+// ---- Book sales (Amazon KDP + direct sales) -------------------------------------------------
+// Direct sales: Vishal personally sold 50 copies of each published book before moving all sales
+// to Amazon and this website (his statement, 3 Dec 2026). Applies to the books listed as "Out now".
+export const DIRECT_SALES = Object.fromEntries([
+  "divine-code", "numerology-vol-1", "numerology-vol-2", "numerology-vol-3", "numerology-vol-4", "numerology-vol-5",
+  "divine-code-graphic", "road-to-billions", "i-am-god", "autobiography-of-god-vol-2", "tsunami", "the-cage-keepers",
+  "ai-unlocked", "road-to-billions-extended"
+].map(id => [id, 50]));
+// Amazon KDP lifetime units (processed orders, all formats), read from KDP Reports on 3 Dec 2026.
+// Used until the weekly KDP update stores newer numbers in Redis (vs:books:amazon).
+export const AMAZON_SEED = {
+  "numerology-vol-1": 1, "numerology-vol-2": 2, "numerology-vol-3": 1, "numerology-vol-4": 1, "numerology-vol-5": 1,
+  "ai-unlocked": 1
+};
+export const AMAZON_UNLISTED_SEED = 2; // KDP titles not listed on the site (e.g. the all-in-one Complete Science of Numerology)
+K.bookAmazon = "vs:books:amazon";           // HASH book id -> Amazon units, all time
+K.bookAmazonUnlisted = "vs:books:amazon:unlisted";
+K.bookUpdated = "vs:books:updated";
+export function bookSummary(hashArr, unlisted, updated) {
+  const stored = {}; if (Array.isArray(hashArr)) for (let i = 0; i < hashArr.length; i += 2) stored[hashArr[i]] = Number(hashArr[i + 1] || 0);
+  const useStored = Object.keys(stored).length > 0;
+  const amazon = useStored ? stored : AMAZON_SEED;
+  const other = useStored ? Number(unlisted || 0) : AMAZON_UNLISTED_SEED;
+  const ids = new Set([...Object.keys(DIRECT_SALES), ...Object.keys(amazon)]);
+  const books = {}; let total = other, amazonTotal = other, directTotal = 0;
+  for (const id of ids) {
+    const a = Number(amazon[id] || 0), d = Number(DIRECT_SALES[id] || 0);
+    books[id] = { amazon: a, direct: d, total: a + d };
+    total += a + d; amazonTotal += a; directTotal += d;
+  }
+  return { books, total, amazonTotal, directTotal, updated: updated || "2026-12-03" };
+}
+export const BOOK_CMDS = () => [["HGETALL", K.bookAmazon], ["GET", K.bookAmazonUnlisted], ["GET", K.bookUpdated]];

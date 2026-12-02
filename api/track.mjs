@@ -1,6 +1,6 @@
 // POST /api/track — records page views, time on page and free Moolank readings.
 // Called by js/stats.js on every public page. Stores counts only: no IP addresses, names or birth dates.
-import { redis, configured, istDate, K, DAY_TTL, json, cleanPath, STARTING_CLAUDE, BOOKING_REF } from "./_lib.mjs";
+import { redis, configured, istDate, K, DAY_TTL, json, cleanPath, STARTING_CLAUDE, BOOKING_REF, BOOK_CMDS, bookSummary } from "./_lib.mjs";
 
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|headless|lighthouse|monitor|curl|wget|python|node-fetch/i;
 const ID = /^[a-z0-9]{8,24}$/;
@@ -38,11 +38,13 @@ export async function POST(request) {
       cmds.push(["HSETNX", day("log"), view, JSON.stringify(entry)]);
     }
     for (const w of ["visits", "views", "visitors", "pv", "country", "ref", "log"]) cmds.push(["EXPIRE", day(w), DAY_TTL]);
+    cmds.push(...BOOK_CMDS());
     cmds.push(["GET", K.visitsTotal], ["GET", K.readingsTotal], ["SCARD", K.claudeReports]);
     const r = await redis(cmds);
     const [visits, readings, c] = r.slice(-3).map(x => Number(x || 0)); const claude = c + STARTING_CLAUDE;
+    const bk = r.slice(-6, -3); const booksSold = bookSummary(bk[0], bk[1], bk[2]).total;
     const pageViews = Number(r[pageIdx] || 0);
-    return json({ ok: true, visits, pageViews, page: path, readings, claudeReports: claude, reports: claude });
+    return json({ ok: true, visits, pageViews, page: path, readings, claudeReports: claude, reports: claude, booksSold });
   }
 
   if (b.t === "dur") {
