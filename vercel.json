@@ -26,6 +26,15 @@
           "value": "public, max-age=604800"
         }
       ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -44,5 +53,13 @@
       "destination": "/404.html",
       "permanent": false
     }
-  ]
+  ],
+  "schedules": {
+    "daily-website-report": {
+      "schedule": "0 7 * * *",
+      "timezone": "Asia/Kolkata",
+      "path": "/api/daily-report",
+      "requestMethod": "GET"
+    }
+  }
 }

@@ -1,0 +1,85 @@
+// Shared helpers for the visitor and reports counters.
+// Storage: Upstash Redis over its REST API (free plan via Vercel Marketplace).
+// Works with the env names Vercel's Upstash integration sets (KV_REST_API_URL / KV_REST_API_TOKEN)
+// or Upstash's own (UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN). No npm packages needed.
+
+const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
+const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
+
+// Reports Claude made before the counter existed (optional Vercel setting), added to the total.
+export const STARTING_CLAUDE = Math.max(0, parseInt(process.env.REPORTS_STARTING_COUNT || "0", 10) || 0);
+// NM-… = booking reference; CL-… = a report Claude made on a direct request (no booking), keyed by its email id.
+export const REF = /^(NM|CL)-[A-Z0-9]{4,24}$/;
+export const BOOKING_REF = /^NM-[A-Z0-9]{4,20}$/;
+
+export const configured = () => Boolean(URL_ && TOKEN);
+
+// Run several Redis commands in one round trip. Returns an array of results.
+export async function redis(commands) {
+  if (!configured()) throw new Error("storage-not-configured");
+  const res = await fetch(URL_.replace(/\/$/, "") + "/pipeline", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + TOKEN, "Content-Type": "application/json" },
+    body: JSON.stringify(commands)
+  });
+  if (!res.ok) throw new Error("storage-error-" + res.status);
+  const out = await res.json();
+  return out.map(r => (r && "result" in r ? r.result : null));
+}
+
+// Dates are kept in India time (IST, UTC+05:30), the owner's time zone.
+export function istDate(d = new Date()) {
+  return new Date(d.getTime() + 330 * 60000).toISOString().slice(0, 10);
+}
+export function istTime(ms) {
+  return new Date(ms + 330 * 60000).toISOString().slice(11, 16);
+}
+export function yesterdayIST() {
+  return istDate(new Date(Date.now() - 86400000));
+}
+
+export const K = {
+  visitsTotal: "vs:visits:total",          // every visit (browser session), all time
+  viewsTotal: "vs:views:total",            // every page view, all time
+  visitorsAll: "vs:visitors:all",          // HyperLogLog of unique visitors, all time
+  readingsTotal: "vs:nm:readings:total",   // free Moolank readings on numerology.html, all time
+  claudeReports: "vs:nm:claude:refs",      // SET of references (NM-… or CL-…) of reports made by Claude
+  claudeByDay: d => "vs:nm:claude:d:" + d, // SET of NM- references registered on day d
+  bookings: "vs:nm:bookings",             // SET of NM- references of bookings sent from numerology.html
+  day: (d, what) => "vs:d:" + d + ":" + what
+};
+// what: visits, views, visitors (HLL), pv (hash path->views), secs (hash path->seconds),
+//       timed (hash path->views with a time), log (hash of page views), logsec, readings, bookings, ref (hash), country (hash)
+
+export const DAY_TTL = 60 * 60 * 24 * 400; // keep daily detail ~13 months
+
+export function json(data, status = 200, extra = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extra }
+  });
+}
+
+// Pages that are counted. Anything else is ignored, so nobody can fill the report with junk.
+export const PAGES = {
+  "/": "Home", "/index.html": "Home", "/about.html": "About Me", "/accomplishments.html": "Accomplishments",
+  "/experience.html": "Experience & Work", "/pandora-city.html": "Pandora City", "/forever-fyre.html": "Forever FYRE",
+  "/numerology.html": "Numerology", "/bookstore.html": "Bookstore", "/checkout.html": "Bookstore checkout",
+  "/order.html": "Book order status", "/contribution.html": "Contribution", "/gallery.html": "Certificates",
+  "/library.html": "Library", "/talk2me.html": "Talk2Me", "/contact.html": "Contact", "/privacy.html": "Privacy policy",
+  "/terms.html": "Terms", "/refund-policy.html": "Refund policy", "/shipping-policy.html": "Shipping policy"
+};
+export function cleanPath(p) {
+  p = String(p || "").split("?")[0].split("#")[0].toLowerCase();
+  if (p === "/index.html") p = "/";
+  if (!p.endsWith(".html") && p !== "/") p = p.replace(/\/$/, "") + ".html"; // clean URLs
+  return PAGES[p] ? p : null;
+}
+
+export function fmtSecs(s) {
+  s = Math.round(s || 0);
+  if (s < 60) return s + "s";
+  const m = Math.floor(s / 60), r = s % 60;
+  if (m < 60) return m + "m " + String(r).padStart(2, "0") + "s";
+  return Math.floor(m / 60) + "h " + String(m % 60).padStart(2, "0") + "m";
+}

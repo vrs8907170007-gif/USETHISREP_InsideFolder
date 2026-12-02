@@ -35,6 +35,9 @@
   .nm-hero .lede{ max-width: 54ch; margin-top: 20px; color: var(--ivory-dim); font-size: 17px; }
   .hero-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top: 28px; }
   .offer-pill{ display:inline-flex; align-items:center; gap:10px; margin-top: 26px; background: rgba(212,175,106,.12); border:1px solid var(--ink-line); color: var(--gold); padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .nm-counter{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin-top:14px; color: var(--ivory-dim); font-size:14px; }
+  .nm-counter b{ color: var(--gold); font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; }
+  .nm-counter .sub{ flex-basis:100%; font-size:12.5px; opacity:.85; }
   .offer-pill b{ background: var(--gold); color: var(--stage); padding: 2px 8px; border-radius: 999px; font-size: 11.5px; letter-spacing: .04em; }
   .loshu{ display:grid; grid-template-columns: repeat(3,1fr); gap: 12px; max-width: 340px; margin-left:auto; }
   @media (max-width: 900px){ .loshu{ margin: 10px 0 0; max-width: 280px; } }
@@ -298,6 +301,7 @@
           <a class="btn btn-accent" href="#calculator">Free Moolank check</a>
         </div>
         <div class="offer-pill reveal"><b>LAUNCH OFFER</b> 20% off for the first 50 clients</div>
+        <div class="nm-counter" id="nmCounter" hidden aria-live="polite"></div>
       </div>
       <div class="reveal">
         <div class="loshu" aria-hidden="true"><span>4</span><span>9</span><span>2</span><span>3</span><span class="c">5</span><span>7</span><span>8</span><span>1</span><span>6</span></div>
@@ -1098,7 +1102,7 @@
     }));
     const proofOk = await proofP;
     $('bookingBox').classList.remove('reviewing');
-    if (res.ok) { $('bookingBox').classList.add('sent'); pending = null; }
+    if (res.ok) { $('bookingBox').classList.add('sent'); pending = null; if (window.vsStats) vsStats.booking(p.ref); }
     VS.showResult($('bResult'), res, {
       okTitle: 'Booking received', okText: `${pkgName}${p.t.ads.length ? ' + ' + p.t.ads.map(a => a.name).join(', ') : ''}: ${inr(p.t.total)}. ` + (paid ? (proofOk ? 'Your payment proof has been sent. Once Vishal has verified the payment, your report will be emailed to you.' : 'Your booking was sent, but the screenshot upload could not be confirmed — please also send the screenshot on WhatsApp.') : "We'll confirm within 24 hours."),
       summary: 'NUMEROLOGY booking ' + p.ref + '\n\n' + text + (paid ? '\n\n(Payment screenshot attached separately)' : ''),
@@ -1113,5 +1117,6 @@
   if (hp && PKGS.some(p => p.id === hp[2])) { if (hp[1] === 'book') choosePkg(hp[2], true); else openSample(hp[2]); }
 })();
 </script>
+<script src="js/stats.js" defer></script>
 </body>
 </html>
