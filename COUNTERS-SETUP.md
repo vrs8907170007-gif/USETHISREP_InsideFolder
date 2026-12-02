@@ -1,8 +1,9 @@
-# Visitor counter, reports counter and daily email (v24)
+# Visitor counter, reports counter and daily email (v24, updated v25)
 
 ## What it does
-- **Every public page** loads `js/stats.js`. It counts each visit, each page view and the time a visitor actually spends on each page (only while the tab is visible). The footer shows "N visits to this site".
-- **Numerology page** shows "N numerology reports generated" under the launch offer: free Moolank readings done on the page, plus full reports made by Claude.
+- **Every public page** loads `js/stats.js`. It counts each visit, each page view and the time a visitor actually spends on each page (only while the tab is visible). The footer shows a live strip: "N visits to this site · M views of this page".
+- **Bookstore page** shows visits to the bookstore and to the whole website under its heading.
+- **Numerology page** shows "N numerology reports generated" and "M visits to this page" under the launch offer. Reports = full personal reports only (including the 19 emailed before the counter existed). Free Moolank checks are counted separately and appear only in the daily email.
 - **Daily email** at about 7 am India time with yesterday's numbers: visits, unique visitors, every page with views and time spent, each visit's path through the site, where visitors came from, reports generated and bookings.
 - Nothing personal is stored: no names, birth dates or IP addresses. Search-engine bots are ignored.
 
@@ -15,6 +16,8 @@
 - `vercel.json` — `schedules.daily-website-report` runs the email at 07:00 Asia/Kolkata.
 
 ## Switching it on (once)
+Done on 3 Dec 2026: `STATS_KEY`, `REPORTS_STARTING_COUNT` (19) and `REPORT_EMAIL` are set in Vercel. Still needed: step 1 (storage), then step 3 (redeploy).
+
 Until step 1 is done the site works exactly as before and the counters stay hidden.
 1. **Storage (free):** Vercel → this project → **Storage** → **Create Database** → **Upstash for Redis** → **Free** plan → connect it to this project. This adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` by itself.
 2. **Settings → Environment Variables:**
@@ -34,3 +37,9 @@ Each reference counts once, however often it is sent.
 - Any day's report as text: `/api/stats?key=KEY&date=2026-12-03&format=text`
 - Resend a day's email: `/api/daily-report?key=KEY&date=2026-12-03&force=1`
 - Public totals: `/api/stats`
+
+## Letting Claude's cloud sessions count reports
+Claude's cloud sessions (the report agent, other chats) can only reach websites on the allowed list. Add `vsofficial.vercel.app` once in Claude → Settings → Capabilities → allowed domains. The report agent then counts each report automatically (PLAYBOOK step 7).
+
+## Reports made in any chat
+A scheduled task, "Count reports on website", runs every evening: it finds every "Report ready" email sent since 3 Dec 2026 and registers any that are not counted yet, so reports made in any Claude chat are included.

@@ -207,5 +207,11 @@ file into the working directory and try again):
   - `snapshot`: a **voice-note script** (about 2 minutes) for Vishal to record.
   - Anything missing or uncertain in the booking.
 - Then label the booking thread **nm-report-sent** (create the label if it does not exist).
+- **Count the report on the website.** Right after the "Report ready" email is sent, register it once with
+  `curl -s "https://vsofficial.vercel.app/api/stats?claude=<REF>&key=<STATS_KEY>"`, where `<REF>` is the booking
+  reference (`NM-…`), or `CL-` plus the Gmail message id of the "Report ready" email for a direct request with no
+  booking. The key is given in your task instructions; never write it into the repository, an email or a report.
+  Each reference counts once, so repeating the call is harmless. If the site cannot be reached, mention it in your
+  final message and carry on; a missed count does not affect the report.
 
 If nothing new is waiting, finish quietly without sending anything.

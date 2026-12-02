@@ -41,6 +41,7 @@ export function yesterdayIST() {
 export const K = {
   visitsTotal: "vs:visits:total",          // every visit (browser session), all time
   viewsTotal: "vs:views:total",            // every page view, all time
+  pagesAll: "vs:pv:all",                   // HASH path -> page views, all time (shown as "views of this page")
   visitorsAll: "vs:visitors:all",          // HyperLogLog of unique visitors, all time
   readingsTotal: "vs:nm:readings:total",   // free Moolank readings on numerology.html, all time
   claudeReports: "vs:nm:claude:refs",      // SET of references (NM-… or CL-…) of reports made by Claude

@@ -25,8 +25,10 @@ export async function POST(request) {
     cmds.push(
       ["INCR", K.viewsTotal], ["INCR", day("views")],
       ["PFADD", K.visitorsAll, vid], ["PFADD", day("visitors"), vid],
-      ["HINCRBY", day("pv"), path, 1]
+      ["HINCRBY", day("pv"), path, 1],
+      ["HINCRBY", K.pagesAll, path, 1]
     );
+    const pageIdx = cmds.length - 1;
     const country = (request.headers.get("x-vercel-ip-country") || "").slice(0, 2).toUpperCase();
     if (country) cmds.push(["HINCRBY", day("country"), country, 1]);
     const ref = String(b.r || "").toLowerCase().replace(/[^a-z0-9.-]/g, "").slice(0, 60);
@@ -39,7 +41,8 @@ export async function POST(request) {
     cmds.push(["GET", K.visitsTotal], ["GET", K.readingsTotal], ["SCARD", K.claudeReports]);
     const r = await redis(cmds);
     const [visits, readings, c] = r.slice(-3).map(x => Number(x || 0)); const claude = c + STARTING_CLAUDE;
-    return json({ ok: true, visits, readings, claudeReports: claude, reports: readings + claude });
+    const pageViews = Number(r[pageIdx] || 0);
+    return json({ ok: true, visits, pageViews, page: path, readings, claudeReports: claude, reports: claude });
   }
 
   if (b.t === "dur") {
@@ -57,7 +60,7 @@ export async function POST(request) {
       ["GET", K.readingsTotal], ["SCARD", K.claudeReports]);
     const r = await redis(cmds);
     const readings = Number(r[3] || 0), claude = Number(r[4] || 0) + STARTING_CLAUDE;
-    return json({ ok: true, readings, claudeReports: claude, reports: readings + claude });
+    return json({ ok: true, readings, claudeReports: claude, reports: claude });
   }
 
   if (b.t === "booking" && path === "/numerology.html") {

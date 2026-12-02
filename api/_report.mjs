@@ -20,7 +20,8 @@ export async function buildReport(d) {
     ["HGETALL", day("country")], ["HGETALL", day("ref")],
     ["GET", day("readings")], ["SMEMBERS", K.claudeByDay(d)],
     ["GET", K.visitsTotal], ["PFCOUNT", K.visitorsAll], ["GET", K.readingsTotal], ["SCARD", K.claudeReports],
-    ["GET", day("bookings")]
+    ["GET", day("bookings")],
+    ["HGET", K.pagesAll, "/numerology.html"], ["HGET", K.pagesAll, "/bookstore.html"], ["GET", K.viewsTotal]
   ]);
   const n = x => Number(x || 0);
   const pv = toObj(r[3]), secs = toObj(r[4]), timed = toObj(r[5]);
@@ -53,8 +54,8 @@ export async function buildReport(d) {
     pages, visitLog: visits,
     countries: top(toObj(r[8])), referrers: top(toObj(r[9])),
     bookings: n(r[16]),
-    reports: { freeReadings: n(r[10]), claudeReports: claudeToday.length, claudeRefs: claudeToday, total: n(r[10]) + claudeToday.length },
-    allTime: { visits: n(r[12]), uniqueVisitors: n(r[13]), freeReadings: n(r[14]), claudeReports: n(r[15]) + STARTING_CLAUDE, reports: n(r[14]) + n(r[15]) + STARTING_CLAUDE }
+    reports: { freeReadings: n(r[10]), claudeReports: claudeToday.length, claudeRefs: claudeToday, total: claudeToday.length },
+    allTime: { pageViews: n(r[19]), numerologyViews: n(r[17]), bookstoreViews: n(r[18]), visits: n(r[12]), uniqueVisitors: n(r[13]), freeReadings: n(r[14]), claudeReports: n(r[15]) + STARTING_CLAUDE, reports: n(r[15]) + STARTING_CLAUDE }
   };
   rep.text = toText(rep);
   return rep;
@@ -67,9 +68,8 @@ export function toText(rep) {
   L.push(`Website report for ${rep.dateLabel} (India time)`, "");
   L.push(`Visits: ${rep.visits}`, `Unique visitors: ${rep.uniqueVisitors}`, `Page views: ${rep.pageViews}`, "");
   L.push(`Numerology page: ${line("Numerology")}`, `Bookstore: ${line("Bookstore")}`, "");
-  L.push(`REPORTS GENERATED`, `Free Moolank readings on the site: ${rep.reports.freeReadings}`,
-    `Reports made by Claude: ${rep.reports.claudeReports}${rep.reports.claudeRefs.length ? " (" + rep.reports.claudeRefs.map(x => x.startsWith("CL-") ? "direct request" : x).join(", ") + ")" : ""}`,
-    `Total for the day: ${rep.reports.total}`, `Numerology bookings sent from the site: ${rep.bookings}`, "");
+  L.push(`REPORTS GENERATED`, `Full reports generated: ${rep.reports.claudeReports}${rep.reports.claudeRefs.length ? " (" + rep.reports.claudeRefs.map(x => x.startsWith("CL-") ? "direct request" : x).join(", ") + ")" : ""}`,
+    `Free Moolank checks on the site (not counted as reports): ${rep.reports.freeReadings}`, `Numerology bookings sent from the site: ${rep.bookings}`, "");
   L.push(`PAGES VISITED (views, average time, total time)`);
   if (!rep.pages.length) L.push("No visits recorded.");
   for (const p of rep.pages) L.push(`• ${p.page}: ${views(p.views)}, ${fmtSecs(p.avgSecs)} average, ${fmtSecs(p.totalSecs)} total`);
@@ -87,7 +87,8 @@ export function toText(rep) {
   if (rep.referrers.length) L.push(`Came from (page views): ` + rep.referrers.map(([k, v]) => `${k} ${v}`).join(", "));
   if (rep.countries.length || rep.referrers.length) L.push("");
   const a = rep.allTime;
-  L.push(`ALL TIME`, `Visits: ${a.visits} · Unique visitors: ${a.uniqueVisitors}`,
-    `Reports generated: ${a.reports} (${a.freeReadings} free Moolank readings, ${a.claudeReports} by Claude)`);
+  L.push(`ALL TIME`, `Visits: ${a.visits} · Unique visitors: ${a.uniqueVisitors} · Page views: ${a.pageViews}`,
+    `Numerology page views: ${a.numerologyViews} · Bookstore page views: ${a.bookstoreViews}`,
+    `Full reports generated: ${a.reports} · Free Moolank checks: ${a.freeReadings}`);
   return L.join("\n");
 }

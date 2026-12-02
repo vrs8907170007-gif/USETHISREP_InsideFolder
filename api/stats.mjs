@@ -36,9 +36,10 @@ export async function GET(request) {
   }
 
   if (!key) {
-    const r = await redis([["GET", K.visitsTotal], ["GET", K.readingsTotal], ["SCARD", K.claudeReports]]);
-    const [visits, readings, c] = r.map(x => Number(x || 0)); const claude = c + STARTING_CLAUDE;
-    return json({ ok: true, visits, readings, claudeReports: claude, reports: readings + claude }, 200,
+    const r = await redis([["GET", K.visitsTotal], ["GET", K.readingsTotal], ["SCARD", K.claudeReports],
+      ["HGET", K.pagesAll, "/numerology.html"], ["HGET", K.pagesAll, "/bookstore.html"], ["GET", K.viewsTotal]]);
+    const [visits, readings, c, numerologyViews, bookstoreViews, pageViewsTotal] = r.map(x => Number(x || 0)); const claude = c + STARTING_CLAUDE;
+    return json({ ok: true, visits, pageViewsTotal, numerologyViews, bookstoreViews, readings, claudeReports: claude, reports: claude }, 200,
       { "Cache-Control": "public, max-age=0, s-maxage=30" });
   }
 
