@@ -91,7 +91,8 @@ export function fmtSecs(s) {
 export const DIRECT_SALES = Object.fromEntries([
   "divine-code", "numerology-vol-1", "numerology-vol-2", "numerology-vol-3", "numerology-vol-4", "numerology-vol-5",
   "divine-code-graphic", "road-to-billions", "i-am-god", "autobiography-of-god-vol-2", "tsunami", "the-cage-keepers",
-  "ai-unlocked", "road-to-billions-extended"
+  "ai-unlocked", "road-to-billions-extended",
+  "siddhi-kosh-vol-1", "siddhi-kosh-vol-2", "siddhi-kosh-vol-3", "siddhi-kosh-vol-4"   // live on KDP 26 Nov and 1 Dec 2026
 ].map(id => [id, 50]));
 // Amazon KDP lifetime units (processed orders, all formats), read from KDP Reports on 3 Dec 2026.
 // Used until the weekly KDP update stores newer numbers in Redis (vs:books:amazon).

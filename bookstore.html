@@ -179,7 +179,7 @@
     if (region === 'IN' && !cat.shopOpen) {
       const row = (k, label, host) => { const f = b.formats[k]; if (!f) return ''; let url = amz(b, k); if (url && host) url = url.replace('www.amazon.com', host);
         return `<a class="amz-btn${url ? '' : ' off'}" data-fmt="${k}" ${url ? `href="${esc(url)}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>${label} <span>→</span></a>`; };
-      body = `<div class="fmt-opts">${row('ebook', 'Kindle on Amazon.in', 'www.amazon.in')}${row('print', 'Paperback on Amazon')}${row('hardcover', 'Hardcover on Amazon')}</div><div class="sc-note">Buying on this website opens soon.</div>`;
+      body = `<div class="fmt-opts">${row('ebook', 'Kindle on Amazon.in', 'www.amazon.in')}${row('print', 'Paperback on Amazon')}${row('hardcover', 'Hardcover on Amazon')}</div>`;
     } else if (region === 'IN') {
       const kindle = amz(b, 'ebook');
       body = `<div class="fmt-opts">${fm.map(([k, f], i) => fmtRow(b, k, f, i === 0)).join('')}</div>
@@ -197,7 +197,7 @@
     document.querySelectorAll('.region-toggle button').forEach(x => x.classList.toggle('on', x.dataset.region === region));
     const nSale = cat.books.filter(b => b.status === 'sale').length, nSoon = cat.books.filter(b => b.status === 'soon').length;
     document.getElementById('storeIntro').textContent = region === 'IN' && !cat.shopOpen
-      ? `${nSale} books out now on Amazon, ${nSoon} more on the way. Buying e-books, paperbacks and hardcovers directly on this website opens soon — until then, buy on Amazon.`
+      ? `${nSale} books out now, ${nSoon} more on the way. Order paperbacks and hardcovers directly from the author at ${Math.round(((cat.directOffer || {}).discount || 0.2) * 100)}% off the Amazon price: signed, prepaid by UPI, delivered within 7 days with delivery included. Kindle eBooks, and orders paid on delivery, are on Amazon.`
       : region === 'IN'
       ? `${nSale} books out now, ${nSoon} more on the way. Pay securely here by UPI, card or net banking — paperbacks and hardcovers ship anywhere in India (free above ₹${Number(cat.shipping.freeAbove).toLocaleString('en-IN')}) — or buy on Amazon.`
       : `${nSale} books out now on Amazon — Kindle, paperback and hardcover, at Amazon's prices in US dollars. ${nSoon} more on the way.`;
@@ -247,6 +247,7 @@
   }));
 })();
 </script>
-<script src="js/stats.js?v=28" defer></script>
+<script src="js/book-order.js?v=30" defer></script>
+<script src="js/stats.js?v=29" defer></script>
 </body>
 </html>

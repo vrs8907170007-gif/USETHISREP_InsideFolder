@@ -54,9 +54,10 @@
     }
   ],
   "shipping": {
-    "flat": 80,
-    "freeAbove": 999,
-    "country": "India"
+    "flat": 0,
+    "freeAbove": 0,
+    "country": "India",
+    "note": "Delivery included in the price. Prepaid only. Delivered within 7 days."
   },
   "maxQtyPerItem": 10,
   "downloadLimit": 5,
@@ -75,20 +76,23 @@
           "status": "available",
           "price": {
             "INR": 199,
-            "USD": 4.99
+            "USD": 6.99
           },
           "asin": "B0HLQCGBTK",
           "cover": "assets/covers/divine-code-kindle.webp",
           "files": [
             "epub",
             "pdf"
-          ]
+          ],
+          "kdpPublished": "2026-10-02",
+          "directFrom": "2026-12-31",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 699,
+            "INR": 1699,
             "USD": 17.99
           },
           "asin": "B0HLRJD3KV",
@@ -98,7 +102,7 @@
           "label": "Hardcover",
           "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
           },
           "asin": "B0HM53M6V6",
@@ -134,13 +138,16 @@
           "files": [
             "epub",
             "pdf"
-          ]
+          ],
+          "kdpPublished": "2026-10-06",
+          "directFrom": "2027-01-04",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 649,
+            "INR": 1599,
             "USD": 16.99
           },
           "asin": "B0HM547FM1",
@@ -150,7 +157,7 @@
           "label": "Hardcover",
           "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
           },
           "asin": "B0HM5BTVTN",
@@ -185,13 +192,16 @@
           "files": [
             "epub",
             "pdf"
-          ]
+          ],
+          "kdpPublished": "2026-10-11",
+          "directFrom": "2027-01-09",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 699,
+            "INR": 1699,
             "USD": 17.99
           },
           "asin": "B0HMMHRYNZ",
@@ -201,7 +211,7 @@
           "label": "Hardcover",
           "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
           },
           "asin": "B0HMMR4HWR",
@@ -236,13 +246,16 @@
           "files": [
             "epub",
             "pdf"
-          ]
+          ],
+          "kdpPublished": "2026-10-19",
+          "directFrom": "2027-01-17",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 699,
+            "INR": 1699,
             "USD": 17.99
           },
           "asin": "B0HNHZW4WY",
@@ -252,7 +265,7 @@
           "label": "Hardcover",
           "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
           },
           "asin": "B0HNHW6G5G",
@@ -287,13 +300,16 @@
           "files": [
             "epub",
             "pdf"
-          ]
+          ],
+          "kdpPublished": "2026-10-19",
+          "directFrom": "2027-01-17",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 699,
+            "INR": 1699,
             "USD": 17.99
           },
           "asin": "B0HNHYG1F9",
@@ -303,7 +319,7 @@
           "label": "Hardcover",
           "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
           },
           "asin": "B0HNHT5ZPK",
@@ -338,13 +354,16 @@
           "files": [
             "epub",
             "pdf"
-          ]
+          ],
+          "kdpPublished": "2026-10-26",
+          "directFrom": "2027-01-24",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 699,
+            "INR": 1699,
             "USD": 17.99
           },
           "asin": "B0HPBWNJQ3",
@@ -354,7 +373,7 @@
           "label": "Hardcover",
           "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
           },
           "asin": "B0HPBL8T9R",
@@ -389,13 +408,16 @@
           "files": [
             "epub",
             "pdf"
-          ]
+          ],
+          "kdpPublished": "2026-10-11",
+          "directFrom": "2027-01-09",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
           },
           "asin": "B0HMND8T3Z",
@@ -405,7 +427,7 @@
           "label": "Hardcover",
           "status": "available",
           "price": {
-            "INR": 1499,
+            "INR": 3449,
             "USD": 36.99
           },
           "asin": "B0HN19CRMS",
@@ -440,13 +462,16 @@
           "files": [
             "epub",
             "pdf"
-          ]
+          ],
+          "kdpPublished": "2026-10-26",
+          "directFrom": "2027-01-24",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 499,
+            "INR": 1249,
             "USD": 12.99
           },
           "asin": "B0HPNX51X2",
@@ -456,7 +481,7 @@
           "label": "Hardcover",
           "status": "available",
           "price": {
-            "INR": 649,
+            "INR": 1599,
             "USD": 16.99
           },
           "asin": "B0HPP98BXC",
@@ -491,13 +516,16 @@
           "files": [
             "epub",
             "pdf"
-          ]
+          ],
+          "kdpPublished": "2026-11-18",
+          "directFrom": "2027-02-16",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 999,
+            "INR": 2349,
             "USD": 24.99
           },
           "asin": "B0HS5ZD8W8",
@@ -507,7 +535,7 @@
           "label": "Hardcover",
           "status": "available",
           "price": {
-            "INR": 1499,
+            "INR": 3449,
             "USD": 36.99
           },
           "asin": "B0HS6C5VVF",
@@ -544,13 +572,16 @@
           "files": [
             "epub",
             "pdf"
-          ]
+          ],
+          "kdpPublished": "2026-11-18",
+          "directFrom": "2027-02-16",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 999,
+            "INR": 2349,
             "USD": 24.99
           },
           "asin": "B0HS5X6XBB",
@@ -560,7 +591,7 @@
           "label": "Hardcover",
           "status": "available",
           "price": {
-            "INR": 1499,
+            "INR": 3449,
             "USD": 36.99
           },
           "asin": "B0HS6R9BZK",
@@ -588,20 +619,23 @@
           "status": "available",
           "price": {
             "INR": 199,
-            "USD": 4.99
+            "USD": 6.99
           },
           "asin": "B0HRFGFFQS",
           "cover": "assets/covers/tsunami-kindle.webp",
           "files": [
             "epub",
             "pdf"
-          ]
+          ],
+          "kdpPublished": "2026-11-12",
+          "directFrom": "2027-02-10",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 699,
+            "INR": 1699,
             "USD": 17.99
           },
           "asin": "B0HRC6R6H2",
@@ -611,7 +645,7 @@
           "label": "Hardcover",
           "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
           },
           "asin": "B0HRCH5XZK",
@@ -646,13 +680,16 @@
           "files": [
             "epub",
             "pdf"
-          ]
+          ],
+          "kdpPublished": "2026-11-11",
+          "directFrom": "2027-02-09",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 699,
+            "INR": 1699,
             "USD": 17.99
           },
           "asin": "B0HR8V7KBN",
@@ -662,7 +699,7 @@
           "label": "Hardcover",
           "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
           },
           "asin": "B0HR8T4QZG",
@@ -690,21 +727,24 @@
           "status": "available",
           "price": {
             "INR": 199,
-            "USD": 4.99
+            "USD": 6.99
           },
           "asin": "B0HQC2P25M",
           "cover": "assets/covers/ai-unlocked-kindle.webp",
           "files": [
             "epub",
             "pdf"
-          ]
+          ],
+          "kdpPublished": "2026-11-04",
+          "directFrom": "2027-02-02",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 499,
-            "USD": 12.99
+            "INR": 1699,
+            "USD": 17.99
           },
           "asin": "B0HQCCYTHK",
           "cover": "assets/covers/ai-unlocked-paperback.webp"
@@ -713,8 +753,8 @@
           "label": "Hardcover",
           "status": "available",
           "price": {
-            "INR": 649,
-            "USD": 16.99
+            "INR": 2549,
+            "USD": 26.99
           },
           "asin": "B0HQC3L2VQ",
           "cover": "assets/covers/ai-unlocked-hardcover.webp"
@@ -748,13 +788,16 @@
           "files": [
             "epub",
             "pdf"
-          ]
+          ],
+          "kdpPublished": "2026-11-05",
+          "directFrom": "2027-02-03",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 1299,
+            "INR": 3099,
             "USD": 32.99
           },
           "asin": "B0HQG3ZLJ5",
@@ -764,7 +807,7 @@
           "label": "Hardcover",
           "status": "available",
           "price": {
-            "INR": 1699,
+            "INR": 4099,
             "USD": 43.99
           },
           "asin": "B0HQG4S45X",
@@ -1680,156 +1723,184 @@
       "series": "siddhi",
       "title": "Siddhi Kosh — Volume 1",
       "subtitle": "Foundations of Sadhana & the Siddhis of the Gods · The Sanatani Encyclopedia of Mantras, Siddhis & Sacred Remedies",
-      "cover": null,
-      "status": "soon",
+      "cover": "https://m.media-amazon.com/images/I/71CrEtBj+FL._SL800_.jpg",
+      "status": "sale",
       "formats": {
         "ebook": {
           "label": "E-book",
-          "status": "off",
+          "status": "available",
           "price": {
             "INR": 199,
-            "USD": 4.99
-          }
+            "USD": 6.99
+          },
+          "asin": "B0HQF3HZ5J",
+          "kdpPublished": "2026-11-26",
+          "directFrom": "2027-02-24",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 699,
+            "INR": 1699,
             "USD": 17.99
-          }
+          },
+          "asin": "B0HSYK9L7Y"
         },
         "hardcover": {
           "label": "Hardcover",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
-          }
+          },
+          "asin": "B0HSYMBVVM"
         }
       },
       "amazon": {
-        "kindle": "",
-        "paperback": "",
-        "hardcover": ""
-      }
+        "kindle": "https://www.amazon.com/dp/B0HQF3HZ5J",
+        "paperback": "https://www.amazon.com/dp/B0HSYK9L7Y",
+        "hardcover": "https://www.amazon.com/dp/B0HSYMBVVM"
+      },
+      "author": "Sanatani V"
     },
     {
       "id": "siddhi-kosh-vol-2",
       "series": "siddhi",
       "title": "Siddhi Kosh — Volume 2",
       "subtitle": "Totke & Upay: Sacred Remedies for Hard Times · The Sanatani Encyclopedia of Mantras, Siddhis & Sacred Remedies",
-      "cover": null,
-      "status": "soon",
+      "cover": "https://m.media-amazon.com/images/I/71tjm+eLnML._SL800_.jpg",
+      "status": "sale",
       "formats": {
         "ebook": {
           "label": "E-book",
-          "status": "off",
+          "status": "available",
           "price": {
             "INR": 199,
-            "USD": 4.99
-          }
+            "USD": 6.99
+          },
+          "asin": "B0HC461ZLC",
+          "kdpPublished": "2026-11-26",
+          "directFrom": "2027-02-24",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 699,
+            "INR": 1699,
             "USD": 17.99
-          }
+          },
+          "asin": "B0HSYP6XB4"
         },
         "hardcover": {
           "label": "Hardcover",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
-          }
+          },
+          "asin": "B0HSYKZWBF"
         }
       },
       "amazon": {
-        "kindle": "",
-        "paperback": "",
-        "hardcover": ""
-      }
+        "kindle": "https://www.amazon.com/dp/B0HC461ZLC",
+        "paperback": "https://www.amazon.com/dp/B0HSYP6XB4",
+        "hardcover": "https://www.amazon.com/dp/B0HSYKZWBF"
+      },
+      "author": "Sanatani V"
     },
     {
       "id": "siddhi-kosh-vol-3",
       "series": "siddhi",
       "title": "Siddhi Kosh — Volume 3",
       "subtitle": "Yoga, Kundalini & the Classical Siddhis · The Sanatani Encyclopedia of Mantras, Siddhis & Sacred Remedies",
-      "cover": null,
-      "status": "soon",
+      "cover": "https://m.media-amazon.com/images/I/71wz3pZPttL._SL800_.jpg",
+      "status": "sale",
       "formats": {
         "ebook": {
           "label": "E-book",
-          "status": "off",
+          "status": "available",
           "price": {
             "INR": 199,
-            "USD": 4.99
-          }
+            "USD": 6.99
+          },
+          "asin": "B0H9JK66NL",
+          "kdpPublished": "2026-12-01",
+          "directFrom": "2027-03-01",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 699,
+            "INR": 1699,
             "USD": 17.99
-          }
+          },
+          "asin": "B0HTD6XDW6"
         },
         "hardcover": {
           "label": "Hardcover",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
-          }
+          },
+          "asin": "B0HTD6YFF4"
         }
       },
       "amazon": {
-        "kindle": "",
-        "paperback": "",
-        "hardcover": ""
-      }
+        "kindle": "https://www.amazon.com/dp/B0H9JK66NL",
+        "paperback": "https://www.amazon.com/dp/B0HTD6XDW6",
+        "hardcover": "https://www.amazon.com/dp/B0HTD6YFF4"
+      },
+      "author": "Sanatani V"
     },
     {
       "id": "siddhi-kosh-vol-4",
       "series": "siddhi",
       "title": "Siddhi Kosh — Volume 4",
       "subtitle": "Tantra, Shakti & the Ten Mahavidyas · The Sanatani Encyclopedia of Mantras, Siddhis & Sacred Remedies",
-      "cover": null,
-      "status": "soon",
+      "cover": "https://m.media-amazon.com/images/I/71spI6jVylL._SL800_.jpg",
+      "status": "sale",
       "formats": {
         "ebook": {
           "label": "E-book",
-          "status": "off",
+          "status": "available",
           "price": {
             "INR": 199,
-            "USD": 4.99
-          }
+            "USD": 6.99
+          },
+          "asin": "B0HHTW3WW7",
+          "kdpPublished": "2026-12-01",
+          "directFrom": "2027-03-01",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 699,
+            "INR": 1699,
             "USD": 17.99
-          }
+          },
+          "asin": "B0HTDDB3X3"
         },
         "hardcover": {
           "label": "Hardcover",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
-          }
+          },
+          "asin": "B0HTDBLTSF"
         }
       },
       "amazon": {
-        "kindle": "",
-        "paperback": "",
-        "hardcover": ""
-      }
+        "kindle": "https://www.amazon.com/dp/B0HHTW3WW7",
+        "paperback": "https://www.amazon.com/dp/B0HTDDB3X3",
+        "hardcover": "https://www.amazon.com/dp/B0HTDBLTSF"
+      },
+      "author": "Sanatani V"
     },
     {
       "id": "siddhi-kosh-vol-5",
@@ -2226,5 +2297,13 @@
       "symbol": "$",
       "label": "Outside India — buy on Amazon"
     }
+  },
+  "directOffer": {
+    "discount": 0.2,
+    "label": "20% off on prepaid orders",
+    "prepaidOnly": true,
+    "ebookAmazonOnlyDays": 90,
+    "_note": "India only. Paperback/hardcover: buy direct at 20% off (prepaid UPI). eBooks: Amazon Kindle ONLY (decision 3 Dec 2026: stay in KDP Select, auto-renew on). ebookDirect=false switches the direct eBook option off everywhere; the per-book kdpPublished/directFrom/kdpSelect fields are kept for later. COD = buy on Amazon. Outside India = Amazon links only.",
+    "ebookDirect": false
   }
 }
