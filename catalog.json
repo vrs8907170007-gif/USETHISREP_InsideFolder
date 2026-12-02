@@ -2299,11 +2299,11 @@
     }
   },
   "directOffer": {
-    "discount": 0.2,
-    "label": "20% off on prepaid orders",
+    "discount": 0.4,
+    "label": "40% off on prepaid orders",
     "prepaidOnly": true,
     "ebookAmazonOnlyDays": 90,
-    "_note": "India only. Paperback/hardcover: buy direct at 20% off (prepaid UPI). eBooks: Amazon Kindle ONLY (decision 3 Dec 2026: stay in KDP Select, auto-renew on). ebookDirect=false switches the direct eBook option off everywhere; the per-book kdpPublished/directFrom/kdpSelect fields are kept for later. COD = buy on Amazon. Outside India = Amazon links only.",
+    "_note": "India only. Paperback/hardcover: buy direct at 40% off (prepaid UPI). eBooks: Amazon Kindle ONLY (decision 3 Dec 2026: stay in KDP Select, auto-renew on). ebookDirect=false switches the direct eBook option off everywhere; the per-book kdpPublished/directFrom/kdpSelect fields are kept for later. COD = buy on Amazon. Outside India = Amazon links only.",
     "ebookDirect": false
   }
 }

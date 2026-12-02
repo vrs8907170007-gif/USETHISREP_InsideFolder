@@ -197,7 +197,7 @@
     document.querySelectorAll('.region-toggle button').forEach(x => x.classList.toggle('on', x.dataset.region === region));
     const nSale = cat.books.filter(b => b.status === 'sale').length, nSoon = cat.books.filter(b => b.status === 'soon').length;
     document.getElementById('storeIntro').textContent = region === 'IN' && !cat.shopOpen
-      ? `${nSale} books out now, ${nSoon} more on the way. Order paperbacks and hardcovers directly from the author at ${Math.round(((cat.directOffer || {}).discount || 0.2) * 100)}% off the Amazon price: signed, prepaid by UPI, delivered within 7 days with delivery included. Kindle eBooks, and orders paid on delivery, are on Amazon.`
+      ? `${nSale} books out now, ${nSoon} more on the way. Order paperbacks and hardcovers directly from the author at ${Math.round(((cat.directOffer || {}).discount || 0.4) * 100)}% off the Amazon price: signed, prepaid by UPI, delivered within 7 days with delivery included. Kindle eBooks, and orders paid on delivery, are on Amazon.`
       : region === 'IN'
       ? `${nSale} books out now, ${nSoon} more on the way. Pay securely here by UPI, card or net banking — paperbacks and hardcovers ship anywhere in India (free above ₹${Number(cat.shipping.freeAbove).toLocaleString('en-IN')}) — or buy on Amazon.`
       : `${nSale} books out now on Amazon — Kindle, paperback and hardcover, at Amazon's prices in US dollars. ${nSoon} more on the way.`;
@@ -247,7 +247,7 @@
   }));
 })();
 </script>
-<script src="js/book-order.js?v=30" defer></script>
+<script src="js/book-order.js?v=31" defer></script>
 <script src="js/stats.js?v=29" defer></script>
 </body>
 </html>

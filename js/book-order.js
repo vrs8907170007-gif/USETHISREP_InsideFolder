@@ -11,7 +11,7 @@
   const MAXQ = 5, DELIVERY_DAYS = 7;
   const FMT = { print: "Paperback", hardcover: "Hardcover", ebook: "eBook" };
   const PRINT = ["print", "hardcover"];
-  let DISC = 0.2; // 20% off the Amazon price — direct, prepaid orders only (catalog.directOffer.discount)
+  let DISC = 0.4; // 40% off the Amazon price — direct, prepaid orders only (catalog.directOffer.discount)
   const today = () => new Date().toISOString().slice(0, 10);
   /* eBook: Amazon only for the first 90 days after KDP publishing; after that direct too, but only once the
      title has left KDP Select (Amazon exclusivity) — catalog formats.ebook.kdpSelect must be false. */
