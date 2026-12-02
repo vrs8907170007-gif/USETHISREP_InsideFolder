@@ -7,7 +7,10 @@
   function rid() { return (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)).slice(0, 16); }
   function store(s, k) { try { var v = s.getItem(k); if (!v) { v = rid(); s.setItem(k, v); return [v, true]; } return [v, false]; } catch (e) { return [rid(), true]; } }
   var vis = store(localStorage, "vs_vid"), ses = store(sessionStorage, "vs_sid");
-  var vid = vis[0], sid = ses[0], newVisit = ses[1], view = rid();
+  var vid = vis[0], sid = ses[0], view = rid();
+  // A visit is counted once per browser session, but only after the server has stored it
+  // (so a session that started before the counter was switched on still gets counted).
+  var newVisit = true; try { newVisit = !sessionStorage.getItem("vs_counted"); } catch (e) {}
   var path = location.pathname || "/";
   var ref = "";
   try { var r = document.referrer ? new URL(document.referrer) : null; if (r && r.host !== location.host) ref = r.host.replace(/^www\./, ""); } catch (e) {}
@@ -38,7 +41,8 @@
     var pv = typeof t.pageViews === "number" ? (lastPv = t.pageViews) : lastPv;
     // 1) footer strip on every page: site visits + views of this page
     var foot = document.querySelector(".site-footer");
-    if (foot && t.visits) {
+    if (foot && (t.visits || pv)) {
+      if (!t.visits) t.visits = 1;
       var el = document.getElementById("vsVisits");
       if (!el) { el = document.createElement("div"); el.id = "vsVisits"; el.className = "vs-live"; el.setAttribute("aria-live", "polite"); foot.appendChild(el); }
       el.innerHTML = '<span class="vs-pulse" aria-hidden="true"></span><span class="vs-k">Live</span>' +
@@ -61,7 +65,7 @@
       if (hero) {
         if (!bs) { bs = document.createElement("div"); bs.id = "vsPageLive"; bs.className = "vs-hero-live"; hero.appendChild(bs); }
         bs.innerHTML = stat(pv, pv === 1 ? "visit to the bookstore" : "visits to the bookstore", "vs-hstat") +
-          stat(t.visits, "visits to the website", "vs-hstat");
+          stat(t.visits, t.visits === 1 ? "visit to the website" : "visits to the website", "vs-hstat");
         animate(bs);
       }
     }
@@ -86,6 +90,7 @@
 
   function start() {
     post({ t: "pv", p: path, s: sid, v: vid, i: view, n: newVisit ? 1 : 0, r: ref }).then(function (t) {
+      if (t && t.ok && newVisit) { try { sessionStorage.setItem("vs_counted", "1"); } catch (e) {} }
       if (document.querySelector(".site-footer")) show(t); else setTimeout(function () { show(t); }, 600);
     });
   }
