@@ -307,7 +307,7 @@
           <a class="btn btn-solid" href="#packages">See readings &amp; prices</a>
           <a class="btn btn-accent" href="#calculator">Free Moolank check</a>
         </div>
-        <div class="offer-pill reveal"><b>LAUNCH OFFER</b> 20% off for the first 50 clients</div>
+        <div class="offer-pill reveal"><b>LAUNCH PRICES</b> already 20% off for the first 50 clients</div>
         <div class="nm-counter" id="nmCounter" hidden aria-live="polite"></div>
       </div>
       <div class="reveal">
@@ -383,7 +383,7 @@
       <h2 class="reveal">Choose your reading</h2>
       <p class="reveal">Every reading is prepared personally by Vishal. Tap <b style="color:var(--ivory);">Sample report</b> on any package to see exactly what you'll receive.</p>
     </div>
-    <div class="offer-bar reveal"><div><b>Launch offer: 20% off</b><br><span>For the first 50 clients, on every reading and add-on. Applied automatically in your total below.</span></div><span>WhatsApp NUMEROLOGY · <a href="#" class="waNum" target="_blank" rel="noopener" style="text-decoration:underline;">+91 91365 40798</a></span></div>
+    <div class="offer-bar reveal"><div><b>Launch prices: already 20% off</b><br><span>For the first 50 clients. The prices shown are what you pay — the 20% is already taken off every reading and add-on.</span></div><span>WhatsApp NUMEROLOGY · <a href="#" class="waNum" target="_blank" rel="noopener" style="text-decoration:underline;">+91 91365 40798</a></span></div>
 
     <div class="pkg-grid" id="pkgGrid"></div>
 
@@ -628,7 +628,7 @@
       <details><summary>Will I have to change my name legally?</summary><p>No. A corrected spelling is used first on your signature, email, business cards and social profiles. Changing official documents is optional.</p></details>
       <details><summary>Which name system do you use?</summary><p>Name numbers use the Chaldean letter values, as in Vishal's books. The free calculator on this page uses the same values.</p></details>
       <details><summary>How and when do I pay?</summary><p>After checking your details, you pay the exact amount by UPI (Google Pay, PhonePe, Paytm, MobiKwik, BHIM or your bank app) and upload the payment screenshot with your transaction ID. Vishal matches the payment, and then your report is prepared and emailed to you.</p></details>
-      <details><summary>How does the launch offer work?</summary><p>The first 50 clients get 20% off every reading and add-on. The Life Blueprint already includes a ₹898 bundle saving, so the launch offer doesn't apply to it. The discounted total is shown in the form and on the payment screen.</p></details>
+      <details><summary>How does the launch offer work?</summary><p>For the first 50 clients, every reading and add-on is listed at its launch price, which is already 20% off. The price you see is the price you pay; nothing more is deducted at checkout. The Life Blueprint already includes a ₹898 bundle saving.</p></details>
       <details><summary>Can I reschedule my call?</summary><p>Yes, with 24 hours' notice. If you cancel before work on your report has started, you get a full refund.</p></details>
     </div>
     <p class="disclaimer">Readings are offered for guidance and self-reflection. They are not a substitute for financial, legal, medical or psychological advice, and no specific result is guaranteed.</p>
@@ -658,7 +658,7 @@
 (function(){
   const $ = (id) => document.getElementById(id);
   const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
-  const OFFER = 0.20; // launch offer; set to 0 to switch off
+  const OFFER = 0; // the listed prices are already the 20%-off launch prices, so no further deduction (keep api/pay.mjs in step)
 
   /* ================= DATA ================= */
   const PKGS = [
@@ -1156,7 +1156,7 @@
   if (hp && PKGS.some(p => p.id === hp[2])) { if (hp[1] === 'book') choosePkg(hp[2], true); else openSample(hp[2]); }
 })();
 </script>
-<script src="js/card-pay.js?v=33" defer></script>
+<script src="js/card-pay.js?v=34" defer></script>
 <script src="js/stats.js?v=29" defer></script>
 </body>
 </html>

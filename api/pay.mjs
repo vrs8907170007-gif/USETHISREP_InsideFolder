@@ -13,7 +13,7 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 const auth = () => "Basic " + Buffer.from(KEY_ID + ":" + SECRET).toString("base64");
 
 /* ---- Numerology prices: keep in step with PKGS / ADDONS / OFFER in numerology.html ---- */
-const OFFER = 0.20;
+const OFFER = 0; // listed prices already include the 20% launch discount — no further deduction
 const PKGS = {
   snapshot: { name: "Number Snapshot", price: 499 },
   life: { name: "Complete Life Report", price: 1499 },

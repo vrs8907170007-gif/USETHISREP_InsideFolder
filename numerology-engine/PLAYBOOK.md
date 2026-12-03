@@ -161,8 +161,9 @@ Action (2-7-6) = execution. Empty planes point to what to build.
   (Sanatani V) and `logo-2.png` (Nonchalant); never remove or replace these files. Check after rendering that the credits page
   is the final page and does not spill onto an extra page — the last page must show both logos and the MRP.
 - **A last page with credits, the disclaimer and the price.** Set `L['ref']` and `L['mrp']` in every content file:
-  `mrp` = package price + add-on prices, before any offer. If the client paid less (launch offer), also set
-  `L['paid']` = the booking `total` and `L['paid_note']` = "20% launch offer". `DISCLAIMER` must be filled.
+  `mrp` = package price + add-on prices as listed on the website (the listed prices are already the 20%-off
+  launch prices; nothing more is deducted). Only if the client paid less than that (a special discount Vishal agreed),
+  also set `L['paid']` = the amount paid and `L['paid_note']` = the reason. `DISCLAIMER` must be filled.
   If you used web research (salaries, visas, rules), list the sources in `CREDITS = [('Research sources', '…')]`.
 - In Hindi and other editions, translate `credits_title`, `mrp_label`, `mrp_note`, `paid_label`, `disclaimer_title`
   and `copy_note` as well.
