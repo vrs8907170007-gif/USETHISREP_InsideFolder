@@ -99,6 +99,7 @@
   .pkg .price b{ font-family: var(--font-display); font-size: 34px; font-weight: 600; color: var(--ivory); }
   .pkg .price s{ color: var(--ivory-dim); font-size: 15px; }
   .pkg .price .offer{ font-size: 12px; font-weight: 700; color: var(--gold); }
+  s.was{ color: var(--ivory-dim); font-size: .85em; margin-right: 4px; }
   .pkg .fmt{ font-size: 12px; color: var(--gold); font-weight: 700; margin-top: 4px; }
   .pkg ul{ list-style:none; padding:0; margin: 16px 0 20px; font-size: 13.5px; color: var(--ivory-dim); line-height: 1.5; flex:1; }
   .pkg li{ padding: 6px 0 6px 22px; position:relative; border-top: 1px solid var(--line-soft); }
@@ -738,20 +739,26 @@
   };
 
   /* ================= RENDER ================= */
+  // Listed prices are the launch prices (already 20% off). Show the regular price struck through: regular = price ÷ 0.8.
+  // The Life Blueprint keeps its own struck price (bundle value ₹7,897).
+  const LAUNCH_OFF = 0.20;
+  PKGS.forEach(p => { if (!p.was) { p.was = Math.round(p.price / (1 - LAUNCH_OFF)); p.launch = true; } });
+  ADDONS.forEach(a => { a.was = Math.round(a.price / (1 - LAUNCH_OFF)); });
+  const sv = (x) => `<s class="was">${inr(x)}</s>`;
   const offerPrice = (p) => p.noOffer || !OFFER ? p.price : Math.round(p.price * (1 - OFFER));
   $('pkgGrid').innerHTML = PKGS.map(p => `
     <div class="card pkg reveal${p.featured ? ' featured' : ''}" data-pkg="${p.id}" tabindex="0" role="button" aria-label="Choose ${p.name}">
       ${p.badge ? `<span class="badge${p.featured ? '' : ' alt'}">${p.badge}</span>` : ''}
       <h3>${p.name}</h3>
       <div class="for">${p.for}</div>
-      <div class="price"><b>${inr(p.price)}</b>${p.was ? `<s>${inr(p.was)}</s>` : ''}${!p.noOffer && OFFER ? `<span class="offer">${inr(offerPrice(p))} with launch offer</span>` : ''}</div>
+      <div class="price"><b>${inr(p.price)}</b>${p.was ? `<s>${inr(p.was)}</s>` : ''}<span class="offer">${p.launch ? '20% off · launch price' : 'Bundle saving ' + inr(p.was - p.price)}</span></div>
       <div class="fmt">${p.fmt}</div>
       <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
       <div class="acts"><button class="btn btn-sample" type="button" data-sample="${p.id}">Sample report</button><button class="btn btn-pick" type="button">Choose</button></div>
     </div>`).join('');
   $('addonGrid').innerHTML = ADDONS.map(a => `
-    <div class="addon" data-addon="${a.id}" tabindex="0" role="checkbox" aria-checked="false"><div class="tick">✓</div><div><b>${a.name}</b><span data-d>${a.d}</span></div><div class="ap">${inr(a.price)}</div></div>`).join('');
-  $('bPkg').innerHTML = PKGS.map(p => `<option value="${p.id}">${p.name} — ${inr(p.price)}</option>`).join('') + '<option value="none">Add-ons only</option>';
+    <div class="addon" data-addon="${a.id}" tabindex="0" role="checkbox" aria-checked="false"><div class="tick">✓</div><div><b>${a.name}</b><span data-d>${a.d}</span></div><div class="ap">${sv(a.was)} ${inr(a.price)}</div></div>`).join('');
+  $('bPkg').innerHTML = PKGS.map(p => `<option value="${p.id}">${p.name} — ${inr(p.price)} (was ${inr(p.was)})</option>`).join('') + '<option value="none">Add-ons only</option>';
 
   // matrix
   const has = (p, s) => p.secs.includes(s);
@@ -777,7 +784,7 @@
   $('matrix').innerHTML = `<tr><th>Section</th>${PKGS.map(p => `<th class="${p.featured ? 'hl' : ''}">${p.name}</th>`).join('')}</tr>` +
     SECTIONS.map(([id, t, d], i) => `<tr><td><b class="gold" style="font-family:var(--font-display); margin-right:6px;">${i + 1}</b>${t}<small>${d}</small></td>${PKGS.map(p => `<td class="${p.featured ? 'hl' : ''}">${cell(p, id)}</td>`).join('')}</tr>`).join('') +
     extra.map(([t, f]) => `<tr><td>${t}</td>${PKGS.map(p => `<td class="${p.featured ? 'hl' : ''}">${f(p)}</td>`).join('')}</tr>`).join('') +
-    `<tr class="foot"><td>Price</td>${PKGS.map(p => `<td class="${p.featured ? 'hl' : ''}">${inr(p.price)}<br><button class="btn btn-sample" type="button" data-sample="${p.id}" style="padding:7px 12px; font-size:11.5px; margin-top:8px;">Sample</button></td>`).join('')}</tr>`;
+    `<tr class="foot"><td>Price</td>${PKGS.map(p => `<td class="${p.featured ? 'hl' : ''}"><s class="was">${inr(p.was)}</s> ${inr(p.price)}<br><button class="btn btn-sample" type="button" data-sample="${p.id}" style="padding:7px 12px; font-size:11.5px; margin-top:8px;">Sample</button></td>`).join('')}</tr>`;
 
   /* ================= SAMPLE MODAL ================= */
   let lastFocus = null, srPkg = null;
@@ -879,7 +886,9 @@
     const t = calcTotal();
     let h = '';
     if (t.p) h += `<div class="total-row"><span>${t.p.name}${t.p.was ? ' <s style="opacity:.6">' + inr(t.p.was) + '</s>' : ''}</span><b>${inr(t.p.price)}</b></div>`;
-    t.ads.forEach(a => h += `<div class="total-row"><span>+ ${a.name}</span><b>${inr(a.price)}</b></div>`);
+    t.ads.forEach(a => h += `<div class="total-row"><span>+ ${a.name} <s style="opacity:.6">${inr(a.was)}</s></span><b>${inr(a.price)}</b></div>`);
+    const saved = (t.p ? t.p.was - t.p.price : 0) + t.ads.reduce((s, a) => s + a.was - a.price, 0);
+    if (saved > 0) h += `<div class="total-row save"><span>You save</span><b>${inr(saved)}</b></div>`;
     if (t.off) h += `<div class="total-row save"><span>Launch offer (20%, first 50 clients)</span><b>− ${inr(t.off)}</b></div>`;
     h += `<div class="total-row grand"><span>Total</span><b>${inr(t.total)}</b></div>`;
     $('totals').innerHTML = h;
