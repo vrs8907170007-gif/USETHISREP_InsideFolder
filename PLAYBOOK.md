@@ -100,7 +100,9 @@ compassion and never suggest a "new relationship" unless the client asked about 
 
 ### Mandatory branding — every report, every package, every language
 Every report MUST carry, without exception:
-1. **The two logos** — Nonchalant and Sanatani V — small and square (1:1), on the cover (start) and on the final page (end).
+1. **The two logos** — Sanatani V and Nonchalant — small and square, **1.5 cm × 1.5 cm (15 × 15 mm, 1:1)**, on the cover (start)
+   and on the final page (end). After rendering, check that the final page really shows both logos and the MRP (the credits
+   page must not spill onto an extra page).
 2. **A "Credits, MRP and disclaimer" section** as the last section before the summary card: logos, credits (The Divine Code
    Numerology · Vishal Singh; Nonchalant — Live · Learn · Explore; Sanatani V — Wisdom Meets Technology; the engine), the MRP
    and the full disclaimer.
@@ -117,6 +119,35 @@ DISCLAIMER = apply_branding(L, S, mrp=PRICES['blueprint'], package='Life Bluepri
 (engine/branding.py; it reuses the logos embedded in numerology-engine/branding.py — keep both files). For the Hindi edition
 set `L['lang'] = 'hi'` — the credits and disclaimer then come out in Hindi automatically; use `SIGN_HTML_HI` for the Hindi
 welcome-letter sign-off. Keep the call. A report without logos, credits, MRP and disclaimer must not be sent.
+
+### Life Blueprint detailing standard (mandatory for every `blueprint` report, from 3 December 2026)
+Every Life Blueprint is written to the standard of the Suraj Laxman Sharma report (December 2026). It always contains:
+1. **Every language edition requested, complete** — when Hindi and English are asked for, write both in full with the same
+   sections, tables and numbers, render each, and also deliver one combined PDF (Hindi edition first, then English).
+2. Welcome letter built on the client's own question and plan, with a clear, honest answer.
+3. Core numbers, Moolank, Bhagyank (with how the two interact), Lo Shu grid with missing-number remedies, name analysis with
+   3–5 spellings (via `--name`/`--spell`) and where to use them, mobile, home and vehicle numbers.
+4. **Vedic birth chart** when the time and place of birth are given: lagna, Moon sign and nakshatra, the nine planets by sign
+   and house, the current Vimshottari dasha and sub-period with dates — calculated with Swiss Ephemeris (`pip install
+   pyswisseph`, sidereal, Lahiri), never from memory. Note when the lagna is within 5° of a sign edge.
+5. **Career and money plan** answering the client's plan with real, sourced figures (earnings, costs, fees), options compared
+   in a table, and a dated step-by-step plan.
+6. Relationships and family (or couple), and a health and daily-energy routine suited to the client's work.
+7. **Lal Kitab remedies** by house, in 43-day cycles with start dates (one cycle at a time), plus lifelong habits.
+8. **Year forecast month by month** (from the current month to the same month next year): Personal Month, the actual planetary
+   transits for the client's lagna and Moon sign (calculated), and the published yearly forecasts of well-known astrologers
+   (for example GaneshaSpeaks — the platform associated with the late Bejan Daruwalla — for the client's Western sun sign and
+   Vedic Moon sign), **summarised in your own words with credit, never copied**. Each month gives work and money, family and
+   health, best dates (from `--dates`) and one remedy.
+9. Action plan (30 days + the year) and the summary card.
+10. Credits listing every research source, the disclaimer, and the MRP (see above).
+
+### Safe remedies and missing family members
+- Never suggest remedies that harm or endanger animals or people (for example feeding milk to snakes) or that involve
+  cremation grounds; choose the safe alternatives for the same planet.
+- If the booking mentions children, a spouse or other people the client says do not exist (for example "wellbeing of his son"
+  with "Children: Not applicable"), do not invent them: say so gently in the report, give the remedies for the family the client
+  has and the traditional remedies for future children, and point it out to Vishal.
 
 ### Languages
 `languages` (list; older bookings: `language` text such as "English and Hindi") says which editions to write — one or two.

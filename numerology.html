@@ -197,6 +197,13 @@
   @media (max-width: 640px){ .replist .rl-row{ grid-template-columns: 1fr 38px !important; } .replist .rl-row > :not(.rl-x):not(:first-child){ grid-column: 1; } .replist .rl-row .rl-x{ grid-column: 2; grid-row: 1; } }
   /* payment step */
   .pay-step{ border-top: 1px solid var(--line-soft); margin-top: 8px; padding-top: 4px; }
+  .card-pay{ border: 1px solid rgba(212,175,106,.45); background: rgba(212,175,106,.07); border-radius: 14px; padding: 16px 18px; margin: 0 0 18px; }
+  .card-pay .btn{ width: 100%; justify-content: center; }
+  .card-pay .cp-note{ font-size: 12.5px; color: var(--ivory-dim); margin: 8px 0 0; text-align: center; }
+  .card-pay .cp-or{ text-align:center; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ivory-dim); margin: 14px 0 0; }
+  .card-pay .cp-msg{ font-size: 13.5px; margin-top: 10px; }
+  .card-pay .cp-msg.err{ color: #ff9b7a; } .card-pay .cp-msg.ok{ color: #9be39b; }
+  .pay-step.card-done .pay-grid, .pay-step.card-done .form-row, .pay-step.card-done #proofForm, .pay-step.card-done .consent{ display: none; }
   .pay-grid{ display:grid; grid-template-columns: 240px 1fr; gap: 22px; align-items:start; margin-bottom: 18px; }
   @media (max-width: 640px){ .pay-grid{ grid-template-columns: 1fr; } }
   .pay-qr-box{ display:flex; flex-direction:column; align-items:center; gap: 10px; }
@@ -534,6 +541,12 @@
           <div class="pay-step" id="payStep">
             <div class="fs-title first" style="margin-top:22px;">Pay <span id="payAmt"></span> to confirm your booking</div>
             <p class="hint" style="margin:-4px 0 16px; font-size:13px;">Scan the code with any UPI app (Google Pay, PhonePe, Paytm, MobiKwik, BHIM). The amount and your booking reference are already filled in. Then add your transaction ID and a screenshot below; your booking is processed once Vishal has matched your payment.</p>
+            <div class="card-pay" id="cardPay" hidden>
+              <button class="btn btn-solid" type="button" id="cardBtn">Pay <span id="cardAmt"></span> by card, UPI or netbanking</button>
+              <p class="cp-note">Secure checkout by Razorpay · Indian and international credit/debit cards · no screenshot needed — your booking is sent automatically</p>
+              <div class="cp-msg" id="cardMsg" role="status"></div>
+              <p class="cp-or">— or pay by UPI QR and upload proof —</p>
+            </div>
             <div class="pay-grid">
               <div class="pay-qr-box">
                 <div id="payQr" class="pay-qr" role="img" aria-label="UPI QR code with the amount filled in"></div>
@@ -936,6 +949,25 @@
   $('bRel').addEventListener('change', () => { $('partnerRow').hidden = !partnered(); $('bRel').classList.remove('is-invalid'); });
   const escH = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let pending = null;
+  let cardPaid = null; // { ref, amount, payment_id, order_id, method, ... } after a verified Razorpay payment
+  document.addEventListener('click', async (e) => {
+    if (!e.target.closest('#cardBtn')) return;
+    const p = pending; if (!p || !window.VSPay) return;
+    const msg = $('cardMsg'), btn = $('cardBtn');
+    msg.className = 'cp-msg'; msg.textContent = 'Opening secure checkout…'; btn.disabled = true;
+    try {
+      const r = await VSPay.pay({ kind: 'numerology', ref: p.ref, pkg: p.t.p ? p.t.p.id : null, addons: p.t.ads.map(a => a.id), expect: p.t.total,
+        name: v('bOfficial'), email: v('bEmail'), phone: v('bPhone'), description: (p.t.p ? p.t.p.name : 'Numerology add-ons') + ' · ' + p.ref });
+      cardPaid = Object.assign({ ref: p.ref }, r);
+      $('payStep').classList.add('card-done');
+      msg.className = 'cp-msg ok'; msg.textContent = `✓ Payment received (${r.payment_id}). Sending your booking…`;
+      btn.hidden = true;
+      $('rvSend').click();
+    } catch (err) {
+      msg.className = err.message === 'dismissed' ? 'cp-msg' : 'cp-msg err';
+      msg.textContent = err.message === 'dismissed' ? 'Payment window closed. You can try again, or pay by UPI below.' : err.message;
+    } finally { btn.disabled = false; }
+  });
 
   function validate(){
     const show = refresh(), t = calcTotal();
@@ -1019,6 +1051,9 @@
     $('payAmt').textContent = inr(amt); $('payAmt2').textContent = inr(amt); $('payRef').textContent = p.ref;
     $('pConfirmTxt').textContent = `I have paid ${inr(amt)} for booking ${p.ref}.`;
     $('payStep').hidden = !(amt > 0 && u);
+    if (!cardPaid || cardPaid.ref !== p.ref || cardPaid.amount !== amt) { cardPaid = null; $('payStep').classList.remove('card-done'); $('cardMsg').textContent = ''; $('cardMsg').className = 'cp-msg'; }
+    $('cardAmt').textContent = inr(amt);
+    if (window.VSPay && amt > 0) VSPay.enabled().then(on => { $('cardPay').hidden = !on; });
     if (!u) return;
     const url = upiUrl(u, amt, p.ref);
     $('payOpen').href = url; $('payTo').textContent = `${u.name} · ${u.id}`;
@@ -1049,7 +1084,7 @@
     return new Promise(res => { const fr = $('proofFrame'); const done = () => { fr.removeEventListener('load', done); res(true); }; fr.addEventListener('load', done); setTimeout(() => res(false), 20000); f.submit(); });
   }
   function validatePayment(p){
-    if ($('payStep').hidden) return '';
+    if ($('payStep').hidden || cardPaid) return '';
     const utr = v('pUtr'), file = $('pFile').files[0];
     if (!/^[A-Za-z0-9-]{6,40}$/.test(utr)) { $('pUtr').classList.add('is-invalid'); $('pUtr').focus(); return 'Please enter the UPI transaction ID (UTR) from your payment app.'; }
     if (!file) { $('pFile').classList.add('is-invalid'); $('pFile').focus(); return 'Please attach a screenshot of your payment.'; }
@@ -1082,7 +1117,11 @@
     const payMsg = validatePayment(p);
     if (payMsg) { const box = $('bResult'); box.style.display = 'block'; box.className = 'notice err'; box.textContent = payMsg; box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
     const paid = !$('payStep').hidden;
-    if (paid) {
+    const card = paid && cardPaid && cardPaid.ref === p.ref ? cardPaid : null;
+    if (card) {
+      p.g.push({ title: 'Payment', rows: [['Amount paid', inr(card.amount)], ['Paid online (Razorpay)', card.method + (card.card_network ? ' · ' + card.card_network : '') + (card.international ? ' · international' : '')], ['Razorpay payment ID', card.payment_id], ['Status', 'Verified by the website — check it in the Razorpay dashboard']] });
+      p.data.payment = { amount: card.amount, gateway: 'razorpay', method: card.method, payment_id: card.payment_id, order_id: card.order_id, verified: true };
+    } else if (paid) {
       p.g.push({ title: 'Payment', rows: [['Amount paid', inr(p.t.total)], ['UPI transaction ID', v('pUtr')], ['Paid with', $('pApp').value], ['Paid to', $('pTo').value], ['Screenshot', 'Sent in a separate email: "Payment proof ' + p.ref + '"']] });
       p.data.payment = { amount: p.t.total, utr: v('pUtr'), app: $('pApp').value, paid_to: $('pTo').value, screenshot: 'separate email "Payment proof ' + p.ref + '"' };
     }
@@ -1093,18 +1132,18 @@
     fields.email = v('bEmail'); fields.name = v('bOfficial'); fields.phone = v('bPhone');
     fields._honey = $('bHoney').value;
     const pkgName = p.t.p ? p.t.p.name : 'Add-ons only';
-    if (paid) { $('rvSend').disabled = true; await shrinkProof(); }
-    const proofP = paid ? sendProof(p) : Promise.resolve(true);
+    if (paid && !card) { $('rvSend').disabled = true; await shrinkProof(); }
+    const proofP = paid && !card ? sendProof(p) : Promise.resolve(true);
     const res = await VS.busy($('rvSend'), 'Sending…', () => VS.submitRequest('consult', fields, {
       ref: p.ref,
-      subject: `Numerology booking ${p.ref} — ${pkgName}${p.t.ads.length ? ' + add-ons' : ''} (${inr(p.t.total)})`,
+      subject: `Numerology booking ${p.ref} — ${pkgName}${p.t.ads.length ? ' + add-ons' : ''} (${inr(p.t.total)})${card ? ' — PAID ONLINE ' + card.payment_id : ''}`,
       autoresponse: `Thank you for booking ${pkgName} with The Divine Code Numerology (reference ${p.ref}, ${inr(p.t.total)}). We have received your booking and payment details. Once your payment is verified, your report is prepared and emailed to you. — Vishal Singh`
     }));
     const proofOk = await proofP;
     $('bookingBox').classList.remove('reviewing');
     if (res.ok) { $('bookingBox').classList.add('sent'); pending = null; if (window.vsStats) vsStats.booking(p.ref); }
     VS.showResult($('bResult'), res, {
-      okTitle: 'Booking received', okText: `${pkgName}${p.t.ads.length ? ' + ' + p.t.ads.map(a => a.name).join(', ') : ''}: ${inr(p.t.total)}. ` + (paid ? (proofOk ? 'Your payment proof has been sent. Once Vishal has verified the payment, your report will be emailed to you.' : 'Your booking was sent, but the screenshot upload could not be confirmed — please also send the screenshot on WhatsApp.') : "We'll confirm within 24 hours."),
+      okTitle: 'Booking received', okText: `${pkgName}${p.t.ads.length ? ' + ' + p.t.ads.map(a => a.name).join(', ') : ''}: ${inr(p.t.total)}. ` + (card ? `Your payment was received (payment ID ${card.payment_id}). Your report will be prepared and emailed to you.` : paid ? (proofOk ? 'Your payment proof has been sent. Once Vishal has verified the payment, your report will be emailed to you.' : 'Your booking was sent, but the screenshot upload could not be confirmed — please also send the screenshot on WhatsApp.') : "We'll confirm within 24 hours."),
       summary: 'NUMEROLOGY booking ' + p.ref + '\n\n' + text + (paid ? '\n\n(Payment screenshot attached separately)' : ''),
       subject: 'Numerology booking ' + p.ref
     });
@@ -1117,6 +1156,7 @@
   if (hp && PKGS.some(p => p.id === hp[2])) { if (hp[1] === 'book') choosePkg(hp[2], true); else openSample(hp[2]); }
 })();
 </script>
+<script src="js/card-pay.js?v=33" defer></script>
 <script src="js/stats.js?v=29" defer></script>
 </body>
 </html>

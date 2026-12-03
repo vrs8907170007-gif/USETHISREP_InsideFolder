@@ -115,6 +115,8 @@ tr.rec td:first-child{ border-left: 3pt solid var(--gold); }
 .todo{ break-inside: avoid; background: var(--ink); color: #ece6d6; border-radius: 8pt; padding: 12pt 16pt 8pt; margin: 14pt 0 4pt; }
 .todo-h{ font-family: 'Inter', var(--body); font-size: 8pt; letter-spacing: .2em; text-transform: uppercase; color: var(--gold2); font-weight: 700; margin-bottom: 6pt; }
 body.indic .todo-h{ letter-spacing: .02em; font-size: 10pt; }
+/* Indian scripts: letter-spacing breaks conjunct letters, so keep labels unspaced */
+body.indic .sec-kick, body.indic .scard .t, body.indic .mrp span{ letter-spacing: 0; text-transform: none; font-size: 9pt; }
 .todo ul{ margin:0; padding-left: 15pt; } .todo li{ margin-bottom: 5pt; } .todo b{ color:#fff; }
 .letter{ background: #fff; border: .8pt solid var(--line); border-radius: 8pt; padding: 22pt 26pt; font-size: 11pt; }
 .letter p{ margin-bottom: 11pt; }
@@ -163,6 +165,7 @@ COVER_CSS = """
 html,body{ margin:0; height: 297mm; }
 .cover{ width: 210mm; height: 297mm; position: relative; overflow: hidden; background: radial-gradient(120% 80% at 85% 0%, #2f2775 0%, #15132f 55%, #0d0c22 100%); color: #ece6d6; padding: 30mm 22mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .cover .kick{ font-family:'Inter', var(--body); font-size: 9pt; letter-spacing: .3em; text-transform: uppercase; color: #d4af6a; font-weight: 700; }
+html:not([lang="en"]) .cover .kick{ letter-spacing: .02em; text-transform: none; font-size: 11pt; }
 .cover h1{ font-family: var(--display); color: #fff; font-size: 54pt; line-height: 1.05; margin: 14mm 0 0; font-weight: 500; }
 .cover .rule{ width: 60mm; height: 1.4pt; background: #d4af6a; margin: 10mm 0; }
 .cover .for{ font-family: var(--body); font-size: 11pt; color: #bdb7a6; letter-spacing: .04em; }

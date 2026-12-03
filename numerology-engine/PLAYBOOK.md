@@ -95,7 +95,7 @@ compassion and never suggest a "new relationship" unless the client asked about 
 - Keep the method transparent: the "How to read" section includes the method table (Moolank, Bhagyank, Chaldean names,
   Lo Shu with Moolank and Bhagyank added, Personal Year = birth day + birth month + year, planetary friendships of
   Vedic astrology).
-- Sign letters and closings as **Vishal Singh, The Divine Code Numerology**.
+- Sign letters and closings as **SANATANI V (Vishal R Singh)**, The Divine Code Numerology (same in every language edition).
 
 ### Languages
 `languages` (list; older bookings: `language` text such as "English and Hindi") says which editions to write — one or two.
@@ -156,8 +156,10 @@ Action (2-7-6) = execution. Empty planes point to what to build.
 "enemy" gently as "pulls in a different direction" and turn it into advice.
 
 ### Mandatory on every report (the renderer refuses to build without them)
-- **Both brand logos**, small and square (1:1), on the cover and again on the last page. The renderer places them from
-  `numerology-engine/assets/logo-1.png` and `logo-2.png`; never remove or replace these files.
+- **Both brand logos — Sanatani V and Nonchalant** — small and square (1.5 cm × 1.5 cm, i.e. 15 × 15 mm, 1:1), on the
+  cover and again on the last page (the credits page). The renderer places them from `numerology-engine/assets/logo-1.png`
+  (Sanatani V) and `logo-2.png` (Nonchalant); never remove or replace these files. Check after rendering that the credits page
+  is the final page and does not spill onto an extra page — the last page must show both logos and the MRP.
 - **A last page with credits, the disclaimer and the price.** Set `L['ref']` and `L['mrp']` in every content file:
   `mrp` = package price + add-on prices, before any offer. If the client paid less (launch offer), also set
   `L['paid']` = the booking `total` and `L['paid_note']` = "20% launch offer". `DISCLAIMER` must be filled.
@@ -165,11 +167,38 @@ Action (2-7-6) = execution. Empty planes point to what to build.
 - In Hindi and other editions, translate `credits_title`, `mrp_label`, `mrp_note`, `paid_label`, `disclaimer_title`
   and `copy_note` as well.
 
+### Life Blueprint detailing standard (mandatory for every `blueprint` report, from 3 December 2026)
+Every Life Blueprint is written to the standard of the Suraj Laxman Sharma report (December 2026). It always contains:
+1. **Every language edition requested, complete** — when Hindi and English are asked for, write both in full with the same
+   sections, tables and numbers, render each, and also deliver one combined PDF (Hindi edition first, then English).
+2. Welcome letter built on the client's own question and plan, with a clear, honest answer.
+3. Core numbers, Moolank, Bhagyank (with how the two interact), Lo Shu grid with missing-number remedies, name analysis with
+   3–5 spellings (via `--name`/`--spell`) and where to use them, mobile, home and vehicle numbers.
+4. **Vedic birth chart** when the time and place of birth are given: lagna, Moon sign and nakshatra, the nine planets by sign
+   and house, the current Vimshottari dasha and sub-period with dates — calculated with Swiss Ephemeris (`pip install
+   pyswisseph`, sidereal, Lahiri), never from memory. Note when the lagna is within 5° of a sign edge.
+5. **Career and money plan** answering the client's plan with real, sourced figures (earnings, costs, fees), options compared
+   in a table, and a dated step-by-step plan.
+6. Relationships and family (or couple), and a health and daily-energy routine suited to the client's work.
+7. **Lal Kitab remedies** by house, in 43-day cycles with start dates (one cycle at a time), plus lifelong habits.
+8. **Year forecast month by month** (from the current month to the same month next year): Personal Month, the actual planetary
+   transits for the client's lagna and Moon sign (calculated), and the published yearly forecasts of well-known astrologers
+   (for example GaneshaSpeaks — the platform associated with the late Bejan Daruwalla — for the client's Western sun sign and
+   Vedic Moon sign), **summarised in your own words with credit, never copied**. Each month gives work and money, family and
+   health, best dates (from `--dates`) and one remedy.
+9. Action plan (30 days + the year) and the summary card.
+10. Credits listing every research source, the disclaimer, and the MRP (see above).
+
 ### Lal Kitab and relationship requests
-- If the client asks for Lal Kitab remedies, choose simple acts (feeding animals and birds, charity, floating rice or a
+- If the client asks for Lal Kitab remedies (always included in a Life Blueprint), choose simple acts (feeding animals and birds, charity, floating rice or a
   coconut in flowing water, respecting the mother and elders, wearing silver) with the Lal Kitab rules (one cycle at a
   time, 43 days, between sunrise and sunset). Keep them faith-neutral and invite the client to add a prayer in their own
   tradition. No gemstones, paid rituals or yantras.
+- Never suggest remedies that harm or endanger animals or people (for example feeding milk to snakes) or that involve
+  cremation grounds; choose the safe alternatives for the same planet.
+- If the booking mentions children, a spouse or other people the client says do not exist (for example "wellbeing of his son"
+  with "Children: Not applicable"), do not invent them: say so gently in the report, give the remedies for the family the client
+  has and the traditional remedies for future children, and point it out to Vishal.
 - For a broken relationship or "reunion" request: remedies work on the client (calm, timing, self-improvement), never
   on the other person. Never offer vashikaran or anything meant to control someone; say plainly that no remedy can
   override another person's free will, warn against "guaranteed love back" sellers, and give timing and a respectful

@@ -39,7 +39,7 @@ def _uri(name):
     return 'data:image/jpeg;base64,' + _LOGOS[name]
 
 
-def logos(size='14mm', align='flex-start', gap='3mm'):
+def logos(size='15mm', align='flex-start', gap='3mm'):
     st = f'width:{size};height:{size};border-radius:2mm;object-fit:cover;border:0.6pt solid #d4af6a;'
     return (f'<div style="display:flex;gap:{gap};justify-content:{align};margin:0 0 3mm;">'
             f'<img src="{_uri("logo_nonchalant.jpg")}" style="{st}" alt="Nonchalant">'

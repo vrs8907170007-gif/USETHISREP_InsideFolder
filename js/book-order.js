@@ -86,7 +86,12 @@
   .sc-direct{width:100%;justify-content:center;margin-top:12px}
   .sc-direct small{opacity:.85;font-weight:600;margin-left:6px} .sc-direct s,.bo s{opacity:.6;font-weight:400}
   .sc-direct-note{font-size:11.5px;color:var(--ivory-dim,#B9B6AC);margin-top:6px;text-align:center}
-  body.bo-lock{overflow:hidden}`;
+  body.bo-lock{overflow:hidden}
+  .bo-card{border:1px solid rgba(212,175,106,.45);background:rgba(212,175,106,.07);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+  .bo-card .btn{width:100%;justify-content:center}
+  .bo-card .cp-note{font-size:12px;color:var(--ivory-dim,#B9B6AC);margin:8px 0 0;text-align:center}
+  .bo-card .cp-or{text-align:center;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ivory-dim,#B9B6AC);margin:12px 0 0}
+  .bo-card .cp-msg{font-size:13px;margin-top:8px} .bo-card .cp-msg.err{color:#ff9b7a} .bo-card .cp-msg.ok{color:#9be39b}`;
   document.head.appendChild(css);
 
   /* ---------------- helpers ---------------- */
@@ -233,7 +238,10 @@
 
   /* step 3 — pay */
   function s3() {
-    return `<p class="bo-tip"><b>Step 3 of 4 · Pay ${inr(total())}</b><br>Scan the code with any UPI app (Google Pay, PhonePe, Paytm, BHIM). The exact amount and your order number <b>${esc(order.ref)}</b> are already filled in. Then tap <b>I have paid</b>.</p>
+    return `<div class="bo-card" id="boCard" hidden><button type="button" class="btn btn-solid" id="boCardBtn">Pay ${inr(total())} by card, UPI or netbanking</button>
+      <p class="cp-note">Secure checkout by Razorpay · Indian and international cards · no screenshot needed — your order is sent automatically</p>
+      <div class="cp-msg" id="boCardMsg" role="status"></div><p class="cp-or">— or pay by UPI QR and upload proof —</p></div>
+      <p class="bo-tip"><b>Step 3 of 4 · Pay ${inr(total())}</b><br>Scan the code with any UPI app (Google Pay, PhonePe, Paytm, BHIM). The exact amount and your order number <b>${esc(order.ref)}</b> are already filled in. Then tap <b>I have paid</b>.</p>
       <div class="bo-pay"><div><div class="bo-qr" id="boQr" role="img" aria-label="UPI QR code with the amount filled in"></div>
         <a class="btn btn-accent bo-open" id="boOpen" href="#">Open UPI app</a></div>
         <div><div class="bo-amt">${inr(total())}</div><p class="bo-hint" style="margin:2px 0 14px">Order ${esc(order.ref)} · ${count()} ${count() === 1 ? "book" : "books"} · <s>${inr(mrpTotal())}</s> · you save ${inr(mrpTotal() - total())}</p>
@@ -243,6 +251,23 @@
         <p class="bo-hint">Pay exactly <b>${inr(total())}</b> and write <b>${esc(order.ref)}</b> in the payment note if your app allows. Keep the payment screenshot for the next step.</p></div></div>`;
   }
   bind[3] = async () => {
+    if (window.VSPay) VSPay.enabled().then((on) => { const c = $("#boCard"); if (c) c.hidden = !on; });
+    $(".bo-body").addEventListener("click", async (e) => {
+      if (!e.target.closest("#boCardBtn")) return;
+      const btn = $("#boCardBtn"), msg = $("#boCardMsg"), a = order.addr;
+      msg.className = "cp-msg"; msg.textContent = "Opening secure checkout…"; btn.disabled = true;
+      try {
+        const r = await VSPay.pay({ kind: "books", ref: order.ref, lines: order.lines.map((l) => ({ id: l.id, fmt: l.fmt, qty: l.qty })), expect: total(),
+          name: a.name, email: a.email, phone: a.mobile, description: `${count()} signed ${count() === 1 ? "book" : "books"} · ${order.ref}` });
+        order.card = Object.assign({ ref: order.ref }, r);
+        order.proof = { utr: "", app: "Razorpay", to: "Razorpay" };
+        msg.className = "cp-msg ok"; msg.textContent = `✓ Payment received (${r.payment_id}). Sending your order…`; btn.hidden = true;
+        send();
+      } catch (err) {
+        msg.className = err.message === "dismissed" ? "cp-msg" : "cp-msg err";
+        msg.textContent = err.message === "dismissed" ? "Payment window closed. You can try again, or pay by UPI below." : err.message;
+      } finally { btn.disabled = false; }
+    });
     $(".bo-body").addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (!b) return; (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(() => { b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1500); }).catch(() => {}); });
     const u = UPI[0]; if (!u) return;
     const url = upiUrl(u, total(), order.ref); $("#boOpen").href = url;
@@ -306,8 +331,10 @@
       ["Name", a.name], ["Mobile", a.mobile], ["WhatsApp", a.wa || a.mobile], ["Email", a.email],
       ["Delivery address", anyPrint() ? [a.a1, a.a2, a.lm ? "Landmark: " + a.lm : "", `${a.city}, ${a.state} — ${a.pin}`].filter(Boolean).join("\n") : "(eBook only — email the file to " + a.email + ")"],
       ["PIN code", a.pin || "—"],
-      ["Payment", "Prepaid by UPI"], ["UPI transaction ID / UTR", p.utr], ["Paid with", p.app], ["Paid to", p.to],
-      ["Screenshot", `Sent in a separate email: "BOOKSALE-WEBSITE payment proof ${order.ref}"`],
+      ...(order.card ? [["Payment", "Paid online (Razorpay) — " + order.card.method + (order.card.card_network ? " · " + order.card.card_network : "") + (order.card.international ? " · international" : "")],
+        ["Razorpay payment ID", order.card.payment_id], ["Status", "Verified by the website — check it in the Razorpay dashboard before dispatch"]]
+      : [["Payment", "Prepaid by UPI"], ["UPI transaction ID / UTR", p.utr], ["Paid with", p.app], ["Paid to", p.to],
+        ["Screenshot", `Sent in a separate email: "BOOKSALE-WEBSITE payment proof ${order.ref}"`]]),
       ["Promised delivery", [anyPrint() ? `Print: within ${DELIVERY_DAYS} days of payment verification` : "", order.lines.some((l) => !isPrint(l)) ? "eBook: email the file within 24 hours of payment verification" : ""].filter(Boolean).join("\n")],
     ];
   }
@@ -324,15 +351,15 @@
   }
   async function send() {
     const btn = $("[data-next]"); btn.disabled = true; btn.textContent = "Sending…";
+    const card = order.card;
     const a = order.addr, rows = summaryRows(), fields = {};
     rows.forEach((r) => (fields[r[0]] = r[1]));
-    fields["Order data (for the book-order agent)"] = JSON.stringify({ ref: order.ref, lines: order.lines.map((l) => ({ id: l.id, title: book(l.id).title, format: l.fmt, qty: l.qty, unit: price(l.id, l.fmt) })), total: total(), signFor: order.signFor, address: a, payment: order.proof, submitted: new Date().toISOString() });
+    fields["Order data (for the book-order agent)"] = JSON.stringify({ ref: order.ref, lines: order.lines.map((l) => ({ id: l.id, title: book(l.id).title, format: l.fmt, qty: l.qty, unit: price(l.id, l.fmt) })), total: total(), signFor: order.signFor, address: a, payment: card ? { gateway: "razorpay", method: card.method, payment_id: card.payment_id, order_id: card.order_id, amount: card.amount, verified: true } : order.proof, submitted: new Date().toISOString() });
     fields.name = a.name; fields.email = a.email; fields.phone = a.mobile;
-    const file = await shrink($("#boShot").files[0]);
-    const proofP = sendProofEmail(file);
+    const proofP = card ? Promise.resolve(true) : shrink($("#boShot").files[0]).then(sendProofEmail);
     const res = await VS.submitRequest("booksale", fields, {
       ref: order.ref,
-      subject: `BOOKSALE-WEBSITE — ${order.ref} — ${inr(total())} — ${a.name} — ${anyPrint() ? a.pin : "EBOOK"}`,
+      subject: `BOOKSALE-WEBSITE — ${order.ref} — ${inr(total())} — ${a.name} — ${anyPrint() ? a.pin : "EBOOK"}${card ? " — PAID ONLINE" : ""}`,
       autoresponse: `Thank you for ordering from Vishal Singh (order ${order.ref}, ${inr(total())}, ${pct()} prepaid discount applied). We have received your order and payment details. Once your payment is verified, ` + [anyPrint() ? `your print copies are signed and couriered to you and arrive within ${DELIVERY_DAYS} days (tracking details on WhatsApp)` : "", order.lines.some((l) => !isPrint(l)) ? "your eBook is emailed to you within 24 hours" : ""].filter(Boolean).join(", and ") + `. — Vishal Singh`
     });
     const proofOk = await proofP;
@@ -343,7 +370,7 @@
     $(".bo-body").innerHTML = res.ok
       ? `<div class="bo-ok"><div class="tick">✓</div><div class="bo-title">Order received</div>
          <p>Your order number is <span class="bo-ref">${esc(order.ref)}</span> · ${inr(total())}.</p>
-         <p class="bo-hint">${proofOk ? "Your payment proof has been sent too." : "<b>Your screenshot could not be uploaded.</b> Please send it on WhatsApp so we can verify your payment."} ${anyPrint() ? `Vishal verifies the payment, signs your books and couriers them: they arrive within ${DELIVERY_DAYS} days.` : "Vishal verifies the payment and emails your eBook within 24 hours."} A confirmation email is on its way to ${esc(a.email)}.</p>
+         <p class="bo-hint">${card ? `Your payment was received (payment ID ${esc(card.payment_id)}).` : proofOk ? "Your payment proof has been sent too." : "<b>Your screenshot could not be uploaded.</b> Please send it on WhatsApp so we can verify your payment."} ${anyPrint() ? `Vishal verifies the payment, signs your books and couriers them: they arrive within ${DELIVERY_DAYS} days.` : "Vishal verifies the payment and emails your eBook within 24 hours."} A confirmation email is on its way to ${esc(a.email)}.</p>
          <p><a class="btn" href="${wa}" target="_blank" rel="noopener">${proofOk ? "Questions? WhatsApp us" : "Send screenshot on WhatsApp"}</a></p></div>`
       : `<div class="bo-ok"><div class="bo-title">We couldn't send this automatically</div><p class="bo-hint">Please send your order on WhatsApp instead. All your details are filled in; attach the payment screenshot there.</p><p><a class="btn btn-solid" href="${wa}" target="_blank" rel="noopener">Send order on WhatsApp</a></p></div>`;
     $("[data-back]").hidden = true; btn.disabled = false; btn.textContent = "Close"; btn.onclick = () => { btn.onclick = null; close(); };
