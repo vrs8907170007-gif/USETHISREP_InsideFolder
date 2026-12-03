@@ -1152,7 +1152,7 @@
 
   // deep links: numerology.html#book-name, #sample-blueprint
   const hp = location.hash.match(/^#(book|sample)-(\w+)$/);
-  calc(); choosePkg('life', false);
+  calc(); choosePkg('blueprint', false); // default: the Life Blueprint (₹6,999); deep links like #book-life still choose another package
   if (hp && PKGS.some(p => p.id === hp[2])) { if (hp[1] === 'book') choosePkg(hp[2], true); else openSample(hp[2]); }
 })();
 </script>
