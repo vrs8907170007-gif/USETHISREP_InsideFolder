@@ -118,6 +118,15 @@
   .book-cover-link.static{ cursor:default; }
   .book-cover-link .type-cover{ width:100%; }
   .book-cover-link img{ width:100%; aspect-ratio:1600/2560; object-fit:cover; }
+  /* Teaser video on hover (books with a teaser in catalog.json) */
+  .sc-media{ position:relative; }
+  .sc-media .sc-teaser{ position:absolute; inset:0; width:100%; height:100%; aspect-ratio:2/3; object-fit:contain; background:rgba(8,8,14,.88);
+    border-radius:6px; opacity:0; transition:opacity .25s ease; pointer-events:none; }
+  .sc-media.playing .sc-teaser{ opacity:1; pointer-events:auto; }
+  .sc-teaser-badge{ position:absolute; left:8px; bottom:8px; z-index:2; border:0; cursor:pointer; font:700 10.5px/1 Inter,system-ui,sans-serif;
+    letter-spacing:.08em; text-transform:uppercase; color:#0b0b10; background:var(--gold,#D4AF6A); border-radius:999px; padding:6px 10px;
+    box-shadow:0 4px 14px rgba(0,0,0,.45); }
+  .sc-media.playing .sc-teaser-badge{ background:rgba(245,241,232,.92); }
 </style>
 </head>
 <body>
@@ -169,7 +178,9 @@
   }
   function card(b, region){
     const firstFmt = region === 'IN' ? (Object.entries(b.formats).find(([k, f]) => f.status !== 'off') || [])[0] : 'ebook';
-    const head = `<div class="sc-cover-wrap">${SHOP.cover(b, 'sc-cover', firstFmt)}</div><h3>${esc(b.title)}</h3>${b.subtitle ? `<div class="sc-sub">${esc(b.subtitle)}</div>` : ''}`;
+    const cov = `<div class="sc-cover-wrap">${SHOP.cover(b, 'sc-cover', firstFmt)}</div>`;
+    const media = b.teaser ? `<div class="sc-media" data-teaser="${esc(b.teaser)}">${cov}<button type="button" class="sc-teaser-badge" aria-label="Play the teaser video for ${esc(b.title)}">▶ Teaser</button></div>` : cov;
+    const head = `${media}<h3>${esc(b.title)}</h3>${b.subtitle ? `<div class="sc-sub">${esc(b.subtitle)}</div>` : ''}`;
     if (b.status !== 'sale') {
       return `<article class="store-card soon" id="book-${b.id}" data-id="${b.id}">${head}<span class="soon-badge">Coming soon</span>
         <form class="sc-notify" novalidate><input class="vs-input" type="email" placeholder="Email me at launch" aria-label="Email me when ${esc(b.title)} launches" autocomplete="email"><button class="btn btn-accent" type="submit">Notify me</button></form></article>`;
@@ -230,6 +241,37 @@
   });
   document.querySelectorAll('.region-toggle button').forEach(b => b.addEventListener('click', () => { SHOP.setRegion(b.dataset.region); render(); }));
   // abroad: show the matching format's cover while hovering its Amazon button
+  // ---- Teaser video over the cover: plays muted on mouse-over; the "▶ Teaser" button plays it with sound (phones, keyboard)
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const teaserVid = (m) => {
+    let v = m.querySelector('video.sc-teaser');
+    if (!v) { v = document.createElement('video'); v.className = 'sc-teaser'; v.src = m.dataset.teaser; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+      v.setAttribute('aria-hidden', 'true'); m.appendChild(v); }
+    return v;
+  };
+  const stopTeaser = (m) => { const v = m.querySelector('video.sc-teaser'); m.classList.remove('playing'); const b = m.querySelector('.sc-teaser-badge'); if (b) b.textContent = '▶ Teaser'; if (v) { v.pause(); v.muted = true; v.controls = false; } };
+  const playTeaser = (m, withSound) => {
+    document.querySelectorAll('.sc-media.playing').forEach(x => { if (x !== m) stopTeaser(x); });
+    const v = teaserVid(m); v.muted = !withSound; v.controls = !!withSound;
+    if (withSound) { v.removeAttribute('aria-hidden'); }
+    m.classList.add('playing'); const b = m.querySelector('.sc-teaser-badge'); if (b) b.textContent = '■ Stop';
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+  };
+  grid.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse' || calm) return;
+    const m = e.target.closest('.sc-media'); if (!m || m.contains(e.relatedTarget)) return;
+    if (!m.classList.contains('playing')) playTeaser(m, false);
+  });
+  grid.addEventListener('pointerout', e => {
+    if (e.pointerType !== 'mouse') return;
+    const m = e.target.closest('.sc-media'); if (!m || m.contains(e.relatedTarget)) return;
+    const v = m.querySelector('video.sc-teaser'); if (v && v.muted) stopTeaser(m);   // a teaser started with sound keeps playing
+  });
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('.sc-teaser-badge'); if (!b) return; e.preventDefault();
+    const m = b.closest('.sc-media'), v = m.querySelector('video.sc-teaser');
+    if (m.classList.contains('playing') && v && !v.muted) stopTeaser(m); else playTeaser(m, true);
+  });
   grid.addEventListener('mouseover', e => { const a = e.target.closest('.amz-btn[data-fmt]'); if (!a) return; const c = a.closest('.store-card'), bk = SHOP.book(cat, c.dataset.id); const w = c.querySelector('.sc-cover-wrap'); const next = SHOP.coverSrc(bk, a.dataset.fmt); const img = w.querySelector('img'); if (next && img && img.getAttribute('src') !== next) w.innerHTML = SHOP.cover(bk, 'sc-cover', a.dataset.fmt); });
   window.addEventListener('hashchange', () => cat && render());
   SHOP.catalog().then(c => { cat = c; chips(); render(); }).catch(() => { grid.innerHTML = '<p style="color:var(--ivory-dim);">The bookstore couldn\'t load. Please refresh the page.</p>'; });
