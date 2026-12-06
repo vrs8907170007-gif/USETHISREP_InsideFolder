@@ -51,9 +51,10 @@
   .soc .k{ font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); }
   .soc .v{ font-size:14px; font-weight:600; color:var(--ivory); margin-top:4px; word-break:break-word; }
   .soc .d{ font-size:12px; color:var(--ivory-dim); margin-top:3px; }
-  .connect-wrap{ display:grid; grid-template-columns: 1fr 340px; gap:40px; align-items:start; }
-  @media (max-width:960px){ .connect-wrap{ grid-template-columns:1fr; } }
-  .poster-card img{ width:100%; border-radius:12px; border:1px solid var(--line); display:block; }
+  .connect-wrap{ display:flex; flex-direction:column; gap:44px; }
+  .poster-card{ width:100%; max-width:620px; margin:0 auto; text-align:center; }
+  .poster-card img{ width:100%; border-radius:14px; border:1px solid var(--line); display:block; box-shadow:0 30px 80px rgba(0,0,0,.45); }
+  .poster-card .cap{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
   .con-hero .shell{ display:flex; align-items:center; justify-content:space-between; gap:28px; }
   .con-hero .me{ width:150px; height:150px; flex-shrink:0; }
   @media (max-width:600px){ .con-hero .me{ width:96px; height:96px; } }
@@ -178,8 +179,9 @@
       </div>
     </div>
     <div class="poster-card reveal">
+      <div class="cap">Share the poster</div>
       <img src="assets/brand/sanatani-v-awakening-poster.webp" alt="Sanatani V — To know yourself truly is Awakening. Poster with all of Vishal's social handles and WhatsApp numbers" loading="lazy" width="1024" height="1536">
-      <a class="btn" href="assets/brand/sanatani-v-awakening-poster.jpg" download style="width:100%; justify-content:center; margin-top:12px; font-size:12px;">Download the poster</a>
+      <a class="btn" href="assets/brand/sanatani-v-awakening-poster.jpg" download style="justify-content:center; margin-top:16px; font-size:12px;">Download the poster</a>
     </div>
   </div>
 </section>
