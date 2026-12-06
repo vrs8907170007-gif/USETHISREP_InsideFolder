@@ -2,15 +2,18 @@
 // Markup:  gallery  -> [data-gallery] containing .ls-main (img), .ls-thumbs (buttons with data-src/data-alt/data-credit), optional .ls-video, optional .ls-credit
 //          Q&A      -> [data-qa="<listing id>"] containing form.qa-main, .qa-list, form.qa-login (.qa-pass, .qa-login-msg), .qa-owner-link
 // Owner mode uses the same password and browser storage as Daily Wisdom (vs_wisdom_owner).
-(function(){
+window.VSListing = (function(){
   const API = '/api/listing', LS_KEY = 'vs_wisdom_owner', LS_NAME = 'vs_wisdom_name';
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   const store = { get(k){ try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set(k, v){ try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
   const owner = { key: store.get(LS_KEY), subs: [] };
   const setKey = (k) => { owner.key = k; store.set(LS_KEY, k); owner.subs.forEach(f => f()); };
 
+  function init(scope){
+  scope = scope || document;
   // ---- galleries
-  document.querySelectorAll('[data-gallery]').forEach(g => {
+  scope.querySelectorAll('[data-gallery]').forEach(g => {
+    if (g.dataset.bound) return; g.dataset.bound = 1;
     const main = g.querySelector('.ls-main'), thumbs = g.querySelector('.ls-thumbs'), credit = g.querySelector('.ls-credit');
     if (!thumbs) return;
     thumbs.addEventListener('click', (e) => {
@@ -43,7 +46,8 @@
   const REASONS = { 'slow-down':'You are posting very fast. Please wait a minute.', 'too-many-links':'Please include at most one link.', name:'Please add your name.', empty:'Please write your question or comment.', phone:'Please check the phone number (10 digits or more).', email:'Please check the email address.', 'wrong-key':'Owner password is not correct.', 'storage-not-configured':'Comments are not switched on yet. Please WhatsApp the owner.' };
   const why = (e) => REASONS[e.message] || 'Something went wrong. Please try again, or WhatsApp the owner.';
 
-  document.querySelectorAll('[data-qa]').forEach(root => {
+  scope.querySelectorAll('[data-qa]').forEach(root => {
+    if (root.dataset.bound) return; root.dataset.bound = 1;
     const LISTING = root.dataset.qa, TITLE = root.dataset.title || LISTING;
     const list = root.querySelector('.qa-list'), form = root.querySelector('form.qa-main'), login = root.querySelector('form.qa-login'), link = root.querySelector('.qa-owner-link');
     let comments = [];
@@ -115,4 +119,7 @@
     });
     load();
   });
+  }
+  init(document);
+  return { init };
 })();

@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ShopIndia — Škoda Superb, Benelli TNT 600i, Bose 3·2·1 for sale · Vishal Singh</title>
-<meta name="description" content="ShopIndia is coming soon from Vishal Singh. Join the early list to hear first when it opens.">
+<title>ShopIndia — Buy &amp; sell anything in India · Vishal Singh</title>
+<meta name="description" content="ShopIndia: buy and sell anything in India: cars, motorcycles, electronics, mobiles, furniture, fashion and more. Browse by category, contact sellers directly, or post your own item for free.">
 <meta name="theme-color" content="#0B0D12">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vishal Singh">
-<meta property="og:title" content="ShopIndia — Coming soon · Vishal Singh">
-<meta property="og:description" content="ShopIndia is coming soon from Vishal Singh. Join the early list to hear first when it opens.">
+<meta property="og:title" content="ShopIndia — Buy & sell anything in India">
+<meta property="og:description" content="ShopIndia: buy and sell anything in India: cars, motorcycles, electronics, mobiles, furniture, fashion and more. Browse by category, contact sellers directly, or post your own item for free.">
 <meta property="og:image" content="https://vsofficial.vercel.app/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -18,393 +18,144 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shop.css?v=1">
 <style>
-  body{ --accent:#E0562F; }
-  .cs-hero{ position:relative; overflow:hidden; padding:96px 0 70px; border-bottom:1px solid var(--line); text-align:center; }
-  .cs-hero .glow{ width:720px; height:720px; background:var(--flame); top:-360px; left:50%; transform:translateX(-50%); }
-  .cs-badge{ display:inline-block; font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#0b0b10; background:#E0562F; padding:7px 14px; border-radius:999px; }
-  .cs-hero h1{ font-size:clamp(44px,7vw,92px); margin-top:18px; }
-  .cs-hero .em{ font-size:56px; }
-  .cs-hero p{ max-width:58ch; margin:18px auto 0; color:var(--ivory-dim); font-size:17px; }
-  .cs-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  @media (max-width:860px){ .cs-grid{ grid-template-columns:1fr; } }
-  .cs-pt p{ margin-top:10px; color:var(--ivory-dim); font-size:14.5px; }
   .cs-form{ max-width:560px; margin:0 auto; border:1px solid var(--line); border-radius:16px; padding:30px; background:linear-gradient(180deg,var(--stage-2),var(--stage-3)); }
   .cs-form input{ width:100%; padding:13px 15px; border:1px solid var(--line); background:rgba(255,255,255,.03); border-radius:8px; font:inherit; color:var(--ivory); margin-top:10px; }
   .cs-form input:focus{ outline:2px solid #E0562F; border-color:transparent; }
-
-  /* ---- Listing ---- */
-  .ls{ display:grid; grid-template-columns: 1.35fr 1fr; gap:34px; align-items:start; }
-  @media (max-width:960px){ .ls{ grid-template-columns:1fr; } }
-  .ls-main{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; border:1px solid var(--line); display:block; background:#06070b; }
-  .ls-thumbs{ display:grid; grid-template-columns:repeat(9,1fr); gap:8px; margin-top:10px; }
-  @media (max-width:600px){ .ls-thumbs{ grid-template-columns:repeat(5,1fr); } }
-  .ls-thumbs button{ padding:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; cursor:pointer; background:none; aspect-ratio:1; }
-  .ls-thumbs button[aria-pressed="true"]{ border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
-  .ls-thumbs img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .ls-thumbs .vid{ display:flex; align-items:center; justify-content:center; color:var(--ivory); font-size:11px; font-weight:700; background:#14161d; }
-  .ls-video{ width:100%; border-radius:14px; border:1px solid var(--line); margin-top:18px; background:#000; display:block; }
-  .ls-badge{ display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; background:#2f9e6a; color:#fff; padding:5px 11px; border-radius:999px; }
-  .ls h2{ font-size:clamp(26px,3vw,36px); margin-top:12px; }
-  .ls-sub{ color:var(--ivory-dim); font-size:14.5px; margin-top:6px; }
-  .ls-price{ font-family:var(--font-display); font-size:40px; color:var(--gold); margin-top:16px; }
-  .ls-price small{ font-family:inherit; font-size:14px; color:var(--ivory-dim); margin-left:8px; }
-  .ls-facts{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px; }
-  .ls-facts div{ border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
-  .ls-facts b{ display:block; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ivory-dim); font-weight:700; }
-  .ls-facts span{ font-size:14.5px; font-weight:600; }
-  .ls-note{ margin-top:18px; border:1px solid rgba(212,175,106,.45); background:rgba(212,175,106,.07); border-radius:14px; padding:16px 18px; }
-  .ls-note h4{ font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); }
-  .ls-note ul{ margin:10px 0 0; padding-left:18px; }
-  .ls-note li{ margin:5px 0; font-size:15px; font-weight:600; }
-  .ls-cta{ display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
-  .ls-cta .btn{ flex:1; justify-content:center; min-width:150px; }
-  .spec-tbl{ width:100%; border-collapse:collapse; font-size:14.5px; }
-  .spec-tbl th{ text-align:left; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:18px 0 8px; }
-  .spec-tbl td{ padding:9px 0; border-bottom:1px solid var(--line); vertical-align:top; }
-  .spec-tbl td:first-child{ color:var(--ivory-dim); width:45%; padding-right:12px; }
-  .spec-cols{ display:grid; grid-template-columns:1fr 1fr; gap:0 40px; }
-  @media (max-width:760px){ .spec-cols{ grid-template-columns:1fr; } }
-  .qa{ max-width:820px; margin:0 auto; }
-  .qa-c{ padding:12px 0; border-top:1px solid var(--line); }
-  .qa-c.own{ background:rgba(212,175,106,.06); border-radius:10px; padding:12px 14px; border-top:none; }
-  .qa-h{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:13.5px; }
-  .qa-h .t{ color:var(--ivory-dim); font-size:12px; }
-  .qa-badge{ font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; background:var(--gold); color:#0b0b10; padding:2px 7px; border-radius:999px; }
-  .qa-pv{ font-size:12px; color:#2f9e6a; font-weight:600; }
-  .qa-x{ margin-left:auto; background:none; border:1px solid rgba(224,86,47,.5); color:var(--flame); border-radius:999px; font-size:11px; padding:3px 10px; cursor:pointer; }
-  .qa-b{ font-size:14.5px; line-height:1.6; margin-top:6px; }
-  .qa-r{ background:none; border:none; color:var(--accent); font-size:12.5px; font-weight:600; cursor:pointer; padding:6px 0 0; }
-  .qa-kids{ margin:8px 0 0 18px; padding-left:14px; border-left:2px solid var(--line); }
-  .qa-form{ display:grid; gap:10px; margin-top:14px; }
-  .qa-form input, .qa-form textarea, #qaLogin input{ width:100%; padding:12px 14px; border:1px solid var(--line); background:rgba(255,255,255,.03); border-radius:8px; font:inherit; font-size:14.5px; color:var(--ivory); }
-  .qa-form textarea{ min-height:96px; resize:vertical; }
-  .qa-2{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
-  @media (max-width:700px){ .qa-2{ grid-template-columns:1fr; } }
-  .qa-msg{ font-size:13px; color:var(--accent); }
-  [hidden]{ display:none !important; }
-  .ls-wrap{ position:relative; }
-  .ls-credit{ position:absolute; left:10px; bottom:10px; right:10px; font-size:11px; font-weight:600; color:#fff; background:rgba(6,7,11,.72); padding:6px 10px; border-radius:8px; }
-  .ls-main.contain{ object-fit:contain; background:#f4f4f2; }
-  .ls-index{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-  @media (max-width:760px){ .ls-index{ grid-template-columns:1fr; } }
-  .ls-index a{ display:flex; gap:12px; align-items:center; border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(255,255,255,.02); }
-  .ls-index a:hover{ border-color:var(--accent); }
-  .ls-index img{ width:76px; height:58px; object-fit:cover; border-radius:8px; flex-shrink:0; background:#f4f4f2; }
-  .ls-index b{ display:block; font-size:14.5px; }
-  .ls-index span{ font-size:13px; color:var(--gold); font-weight:700; }
-  .ls-sep{ border:none; border-top:1px solid var(--line); margin:0; }
 </style>
 </head>
-<body>
+<body class="shop">
 
-<section class="cs-hero">
+<section class="sh-hero">
   <div class="glow"></div>
   <div class="shell">
-    <div class="em reveal" aria-hidden="true">🛍️</div>
-    <span class="cs-badge reveal">Coming soon</span>
-    <h1 class="reveal">ShopIndia</h1>
-    <div class="eyebrow reveal" style="margin-top:10px;">From India, for India</div>
-    <p class="reveal">A new online shopping platform from Vishal Singh is on its way. Join the early list and you will hear first when the doors open.</p>
-    <a class="btn btn-accent reveal" href="#listings" style="margin-top:22px;">See what's for sale ↓</a>
-  </div>
-</section>
-
-
-<section class="section-tight" id="listings" style="padding-top:34px; padding-bottom:10px;">
-  <div class="shell">
-    <div class="eyebrow reveal" style="margin-bottom:14px;">On ShopIndia now · 3 listings</div>
-    <div class="ls-index reveal">
-      <a href="#skoda-superb"><img src="assets/listings/skoda-superb/front-34.webp" alt=""><div><b>Škoda Superb 1.8 TSI</b><span>₹2,75,000</span></div></a>
-      <a href="#benelli-tnt-600i-2015"><img src="https://media.evoindia.com/Benelli-TNT-600i-1.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><div><b>Benelli TNT 600i · 2015</b><span>₹3,75,000</span></div></a>
-      <a href="#bose-321-gs-series-2"><img src="https://content.abt.com/media/images/products/BDP_Images/big_321gsiisil.jpg" alt="" referrerpolicy="no-referrer" style="object-fit:contain;" onerror="this.style.visibility='hidden'"><div><b>Bose 3·2·1 GS Series II</b><span>₹20,000</span></div></a>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="skoda-superb" style="padding-bottom:30px;">
-  <div class="shell">
-    <div class="eyebrow reveal" style="margin-bottom:18px;">Now listed on ShopIndia · Pre-owned car · Mumbai</div>
-    <div class="ls">
-      <div class="reveal" data-gallery>
-        <img class="ls-main" id="lsMain" src="assets/listings/skoda-superb/front-34.webp" alt="Skoda Superb in burgundy: front three-quarter view" width="1280" height="960">
-        <div class="ls-thumbs" id="lsThumbs"><button type="button" data-src="assets/listings/skoda-superb/front-34.webp" data-alt="Front three-quarter view" aria-label="Show photo: Front three-quarter view" aria-pressed="true"><img src="assets/listings/skoda-superb/front-34.webp" alt="" loading="lazy"></button><button type="button" data-src="assets/listings/skoda-superb/rear-34.webp" data-alt="Rear three-quarter view" aria-label="Show photo: Rear three-quarter view"><img src="assets/listings/skoda-superb/rear-34.webp" alt="" loading="lazy"></button><button type="button" data-src="assets/listings/skoda-superb/side.webp" data-alt="Side profile, rear doors" aria-label="Show photo: Side profile, rear doors"><img src="assets/listings/skoda-superb/side.webp" alt="" loading="lazy"></button><button type="button" data-src="assets/listings/skoda-superb/side-2.webp" data-alt="Side profile" aria-label="Show photo: Side profile"><img src="assets/listings/skoda-superb/side-2.webp" alt="" loading="lazy"></button><button type="button" data-src="assets/listings/skoda-superb/side-rear.webp" data-alt="Side and roof" aria-label="Show photo: Side and roof"><img src="assets/listings/skoda-superb/side-rear.webp" alt="" loading="lazy"></button><button type="button" data-src="assets/listings/skoda-superb/rear.webp" data-alt="Rear view" aria-label="Show photo: Rear view"><img src="assets/listings/skoda-superb/rear.webp" alt="" loading="lazy"></button><button type="button" data-src="assets/listings/skoda-superb/rear-top.webp" data-alt="Rear window and boot" aria-label="Show photo: Rear window and boot"><img src="assets/listings/skoda-superb/rear-top.webp" alt="" loading="lazy"></button><button type="button" data-src="assets/listings/skoda-superb/interior-dash.webp" data-alt="Dashboard, steering and touchscreen" aria-label="Show photo: Dashboard, steering and touchscreen"><img src="assets/listings/skoda-superb/interior-dash.webp" alt="" loading="lazy"></button><button type="button" class="vid" data-video aria-label="Play the interior video">▶ Video</button></div>
-        <video class="ls-video" id="lsVideo" src="assets/listings/skoda-superb/interior-walkaround.mp4" poster="assets/listings/skoda-superb/interior-poster.jpg" controls playsinline preload="none" aria-label="Interior walk-around video"></video>
-      </div>
-      <div class="reveal">
-        <span class="ls-badge">For sale</span>
-        <h2>Škoda Superb 1.8 TSI</h2>
-        <div class="ls-sub">2nd-generation Superb · Petrol · 6-speed manual · Burgundy with beige leather · Mumbai (MH-01)</div>
-        <div class="ls-price">₹2,75,000<small>asking price</small></div>
-        <div class="ls-facts">
-          <div><b>Fuel</b><span>Petrol, 1.8 TSI turbo</span></div>
-          <div><b>Gearbox</b><span>6-speed manual</span></div>
-          <div><b>Registration</b><span>MH-01 (Mumbai)</span></div>
-          <div><b>Interior</b><span>Beige leather, wood trim</span></div>
-          <div><b>Year · km · owners</b><span>On request</span></div>
-          <div><b>Seller</b><span>Vishal Singh</span></div>
-        </div>
-        <div class="ls-note">
-          <h4>Owner's note</h4>
-          <ul>
-            <li>Mint condition.</li>
-            <li>Rarely used.</li>
-            <li>No work. Just buy and drive.</li>
-            <li>Insurance value ₹12 L, valid.</li>
-            <li>Passing done.</li>
-          </ul>
-        </div>
-        <div class="ls-cta">
-          <a class="btn btn-accent" href="https://wa.me/919136540798?text=Hi%20Vishal%2C%20I%27m%20interested%20in%20the%20Skoda%20Superb%201.8%20TSI%20listed%20on%20ShopIndia%20for%20%E2%82%B92.75%20L." target="_blank" rel="noopener">WhatsApp the owner</a>
-          <a class="btn" href="tel:+919136540798">Call +91 91365 40798</a>
-          <a class="btn" href="#qa">Ask a question</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:20px; padding-bottom:30px;">
-  <div class="shell">
-    <div class="card reveal" style="padding:26px 30px;">
-      <div class="eyebrow">Specifications · Škoda Superb 1.8 TSI MT (2nd generation, India 2009–2014)</div>
-      <div class="spec-cols">
-        <table class="spec-tbl"><tbody>
-          <tr><th colspan="2">Engine &amp; performance</th></tr>
-          <tr><td>Engine</td><td>1.8 TSI turbocharged petrol, 4-cylinder, 16-valve DOHC, direct injection</td></tr>
-          <tr><td>Displacement</td><td>1,798 cc</td></tr>
-          <tr><td>Power</td><td>160 PS @ 4,500–6,200 rpm</td></tr>
-          <tr><td>Torque</td><td>250 Nm @ 1,500–4,500 rpm</td></tr>
-          <tr><td>Gearbox</td><td>6-speed manual</td></tr>
-          <tr><td>Drive</td><td>Front-wheel drive</td></tr>
-          <tr><td>0–100 km/h</td><td>10.4 s (CarWale road test, manual)</td></tr>
-          <tr><td>Top speed</td><td>220 km/h (claimed)</td></tr>
-          <tr><td>Fuel economy</td><td>13.1–13.7 km/l (ARAI)</td></tr>
-          <tr><td>Fuel tank</td><td>60 litres</td></tr>
-        </tbody></table>
-        <table class="spec-tbl"><tbody>
-          <tr><th colspan="2">Size, chassis &amp; wheels</th></tr>
-          <tr><td>Length × width × height</td><td>4,838 × 1,817 × 1,482 mm</td></tr>
-          <tr><td>Wheelbase</td><td>2,761 mm</td></tr>
-          <tr><td>Ground clearance</td><td>158 mm</td></tr>
-          <tr><td>Boot space</td><td>565 litres</td></tr>
-          <tr><td>Kerb weight</td><td>About 1,520 kg</td></tr>
-          <tr><td>Seats</td><td>5</td></tr>
-          <tr><td>Brakes</td><td>Disc, front and rear</td></tr>
-          <tr><td>Suspension</td><td>McPherson front, multi-element axle rear</td></tr>
-          <tr><td>Steering</td><td>Electro-mechanical power steering, 5.4 m turning radius</td></tr>
-          <tr><td>Wheels &amp; tyres</td><td>16-inch alloys, 205/55 R16 tubeless</td></tr>
-        </tbody></table>
-      </div>
-      <p style="font-size:12.5px; color:var(--ivory-dim); margin-top:16px;">Seen in this car's photos and video: beige leather seats, wood-finish dashboard trim, multi-function steering wheel, alloy wheels, and an aftermarket touchscreen head unit. Specifications are the manufacturer's published figures for this model and variant, from CarDekho, CarTrade and CarWale; please confirm the exact features with the owner. Original price new in India: about ₹18.3–21 lakh ex-showroom for the 1.8 TSI manual.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="qa" style="padding-top:20px; padding-bottom:40px;">
-  <div class="shell qa" data-qa="skoda-superb-2nd-gen-mumbai" data-title="Skoda Superb 1.8 TSI">
-    <div class="eyebrow reveal">Questions, comments &amp; enquiries</div>
-    <h3 class="reveal" style="font-size:clamp(24px,3vw,32px); margin-top:10px;">Interested? Leave a message</h3>
-    <p class="reveal" style="color:var(--ivory-dim); font-size:14.5px; margin-top:8px;">Your name and comment appear here for everyone. Your phone number and email are <b>private</b>: they go only to the owner, who will contact you.</p>
-    <form class="qa-form qa-main card reveal" id="qaForm" novalidate style="padding:20px;">
-      <div class="qa-2">
-        <input name="name" maxlength="50" placeholder="Your name *" autocomplete="name" aria-label="Your name">
-        <input name="phone" type="tel" maxlength="20" placeholder="Phone / WhatsApp (private)" autocomplete="tel" aria-label="Phone or WhatsApp number, private">
-        <input name="email" type="email" maxlength="120" placeholder="Email (private, optional)" autocomplete="email" aria-label="Email, private">
-      </div>
-      <textarea name="text" maxlength="1000" placeholder="Your question or offer, e.g. Is the price negotiable? When can I see the car?" aria-label="Your comment"></textarea>
-      <input name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><button class="btn btn-accent" type="submit">Post</button><span class="qa-msg" id="qaMsg" role="status"></span></div>
+    <div class="eyebrow reveal">ShopIndia · From India, for India</div>
+    <h1 class="reveal">Buy &amp; sell anything</h1>
+    <p class="reveal">Cars, bikes, electronics, phones, furniture, fashion and more. Browse by category, contact the seller directly, or post your own item for free. Every listing is checked before it goes live.</p>
+    <form class="sh-search reveal" id="shSearch" role="search">
+      <input id="shQ" type="search" placeholder="Search: e.g. Superb, Bose, iPhone, sofa…" aria-label="Search listings">
+      <input id="shCity" type="text" placeholder="City (any)" aria-label="City">
+      <button class="btn btn-accent" type="submit">Search</button>
     </form>
-    <div id="qaList" class="qa-list" aria-live="polite" style="margin-top:22px;"></div>
-    <form id="qaLogin" class="card qa-login" hidden novalidate style="margin-top:18px; padding:18px;">
+    <div class="sh-cta reveal"><a class="btn" href="#sell">+ Sell an item</a><a class="btn" href="#browse">Browse everything ↓</a></div>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom:20px;">
+  <div class="shell">
+    <div class="eyebrow reveal" style="margin-bottom:16px;">Shop by category</div>
+    <div class="sh-cats reveal" id="shCats"></div>
+  </div>
+</section>
+
+<section class="section" id="sponsored" style="padding-top:20px; padding-bottom:20px;">
+  <div class="shell">
+    <div class="eyebrow reveal" style="margin-bottom:16px;">Sponsored</div>
+    <div class="sh-row reveal" id="shSponsored"></div>
+  </div>
+</section>
+
+<section class="section" id="browse" style="padding-top:20px;">
+  <div class="shell">
+    <div class="eyebrow reveal" style="margin-bottom:16px;">All listings</div>
+    <div class="sh-tools reveal">
+      <select id="fCat" aria-label="Category"><option value="">All categories</option></select>
+      <select id="fCond" aria-label="Condition"><option value="">Any condition</option></select>
+      <input id="fMin" type="number" min="0" inputmode="numeric" placeholder="Min ₹" aria-label="Minimum price">
+      <input id="fMax" type="number" min="0" inputmode="numeric" placeholder="Max ₹" aria-label="Maximum price">
+      <select id="fSort" aria-label="Sort"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+    </div>
+    <div class="sh-count" id="shCount" aria-live="polite"></div>
+    <div class="sh-grid" id="shGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="sell" style="padding-top:20px;">
+  <div class="shell sell-wrap">
+    <div class="card reveal" style="padding:26px;">
+      <div class="eyebrow" id="sellEyebrow">Sell on ShopIndia · Free</div>
+      <h2 style="font-size:clamp(26px,3vw,36px); margin:10px 0 16px;" id="sellTitle">Post your item</h2>
+      <form class="sell-form" id="sellForm" novalidate>
+        <input name="title" maxlength="80" placeholder="What are you selling? (e.g. Honda City 2016, iPhone 13 128 GB) *" aria-label="Title">
+        <div class="two">
+          <select name="category" aria-label="Category"><option value="">Category *</option></select>
+          <select name="condition" aria-label="Condition"><option value="">Condition *</option></select>
+        </div>
+        <div class="two">
+          <input name="price" type="number" min="0" inputmode="numeric" placeholder="Price in ₹ *" aria-label="Price in rupees">
+          <input name="city" maxlength="40" placeholder="City *" aria-label="City">
+        </div>
+        <textarea name="description" maxlength="3000" placeholder="Describe it: model, age, condition, what's included, reason for selling… *" aria-label="Description"></textarea>
+        <div>
+          <div style="font-size:13px; color:var(--ivory-dim); margin-bottom:8px;">Photos (up to 5, your own photos of the actual item)</div>
+          <div class="sell-photos" id="sellPhotos"></div>
+          <input type="file" id="sellFiles" accept="image/*" multiple hidden>
+        </div>
+        <div class="two">
+          <input name="name" maxlength="50" placeholder="Your name *" autocomplete="name" aria-label="Your name">
+          <input name="phone" type="tel" maxlength="20" placeholder="Phone / WhatsApp *" autocomplete="tel" aria-label="Phone or WhatsApp">
+        </div>
+        <input name="email" type="email" maxlength="120" placeholder="Email (optional, kept private)" autocomplete="email" aria-label="Email">
+        <label class="ck"><input type="checkbox" name="showPhone" checked> Show my phone / WhatsApp number on the listing so buyers can contact me directly.</label>
+        <label class="ck"><input type="checkbox" name="agree"> I own this item, the photos are mine, and it follows the ShopIndia rules. *</label>
+        <input name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><button class="btn btn-accent" type="submit" id="sellBtn">Submit for approval</button><span class="qa-msg" id="sellMsg" role="status"></span></div>
+      </form>
+    </div>
+    <div class="reveal">
+      <div class="card" style="padding:22px;">
+        <div class="eyebrow">How it works</div>
+        <ol class="sell-rules" style="padding-left:18px; margin-top:10px;">
+          <li>Post your item with clear photos and an honest description. It's free.</li>
+          <li>Every listing is checked and approved before it goes live, usually within a day.</li>
+          <li>Buyers contact you on WhatsApp or by phone, or ask questions on your listing.</li>
+          <li>Listings stay up for 60 days. Tell us when it's sold.</li>
+        </ol>
+      </div>
+      <div class="card" style="padding:22px; margin-top:16px;">
+        <div class="eyebrow">ShopIndia rules</div>
+        <ul class="sell-rules" style="padding-left:18px; margin-top:10px;">
+          <li>Only items you own and can legally sell in India.</li>
+          <li>Not allowed: weapons, drugs, alcohol, tobacco, medicines, animals, counterfeit or stolen goods, adult content, documents or ID, and anything illegal.</li>
+          <li>Real photos of the actual item. No stock photos for used items.</li>
+          <li>One listing per item, with a fair price in rupees.</li>
+          <li>Meet in a public place, check the item before paying, and never pay in advance to a stranger.</li>
+        </ul>
+        <p style="font-size:12.5px; color:var(--ivory-dim); margin-top:10px;">ShopIndia connects buyers and sellers. Deals are between buyer and seller; we may remove any listing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="owner" style="padding-top:10px;">
+  <div class="shell">
+    <div class="own-panel" id="ownPanel" hidden>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div><div class="eyebrow">Owner mode</div><h3 style="font-size:24px; margin-top:6px;">Listings to approve &amp; manage</h3></div>
+        <div style="display:flex; gap:8px;"><a class="btn" href="#sell">+ Post a Sponsored item</a><button class="btn" type="button" id="ownRefresh">Refresh</button></div>
+      </div>
+      <div id="ownList" style="margin-top:14px;"></div>
+    </div>
+    <form class="own-login card" id="ownLogin" hidden novalidate style="max-width:460px; margin:0 auto; padding:18px;">
       <div class="eyebrow">Owner sign in</div>
-      <input id="qaPass" class="qa-pass" type="password" autocomplete="current-password" placeholder="Owner password" aria-label="Owner password" style="margin-top:10px;">
-      <div style="display:flex; gap:10px; align-items:center; margin-top:10px;"><button class="btn btn-accent" type="submit">Enter owner mode</button><span class="qa-msg qa-login-msg" id="qaLoginMsg"></span></div>
+      <input id="ownPass" type="password" autocomplete="current-password" placeholder="Owner password" aria-label="Owner password" style="margin-top:10px;">
+      <div style="display:flex; gap:10px; align-items:center; margin-top:10px;"><button class="btn btn-accent" type="submit">Enter owner mode</button><span class="qa-msg" id="ownLoginMsg"></span></div>
     </form>
-    <div style="text-align:center; margin-top:22px;"><button type="button" id="qaOwnerLink" class="qa-owner-link" style="background:none; border:none; color:var(--ivory-dim); text-decoration:underline; cursor:pointer; font-size:12px;">Owner</button></div>
-  </div>
-</section>
-
-<hr class="ls-sep">
-<section class="section" id="benelli-tnt-600i-2015" style="padding-bottom:30px;">
-  <div class="shell">
-    <div class="eyebrow reveal" style="margin-bottom:18px;">Now listed on ShopIndia · Pre-owned motorcycle · Mumbai</div>
-    <div class="ls">
-      <div class="reveal" data-gallery>
-        <div class="ls-wrap"><img class="ls-main" src="https://media.evoindia.com/hero_Benelli-TNT-600i-7-900x527.webp" alt="Benelli TNT 600i" referrerpolicy="no-referrer"><div class="ls-credit">Representative image — not the actual item · Photo: evo India</div></div>
-        <div class="ls-thumbs"><button type="button" data-src="https://media.evoindia.com/hero_Benelli-TNT-600i-7-900x527.webp" data-alt="Benelli TNT 600i" data-credit="Representative image — not the actual item · Photo: evo India" aria-label="Show photo: Benelli TNT 600i" aria-pressed="true"><img src="https://media.evoindia.com/hero_Benelli-TNT-600i-7-900x527.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button type="button" data-src="https://media.evoindia.com/Benelli-TNT-600i-1.jpg" data-alt="Benelli TNT 600i" data-credit="Representative image — not the actual item · Photo: evo India" aria-label="Show photo: Benelli TNT 600i"><img src="https://media.evoindia.com/Benelli-TNT-600i-1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button type="button" data-src="https://media.evoindia.com/Benelli-TNT-600i-2.jpg" data-alt="Benelli TNT 600i" data-credit="Representative image — not the actual item · Photo: evo India" aria-label="Show photo: Benelli TNT 600i"><img src="https://media.evoindia.com/Benelli-TNT-600i-2.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button type="button" data-src="https://media.evoindia.com/Benelli-TNT-600i-3.jpg" data-alt="Benelli TNT 600i" data-credit="Representative image — not the actual item · Photo: evo India" aria-label="Show photo: Benelli TNT 600i"><img src="https://media.evoindia.com/Benelli-TNT-600i-3.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button type="button" data-src="https://media.evoindia.com/Benelli-TNT-600i-4.jpg" data-alt="Benelli TNT 600i" data-credit="Representative image — not the actual item · Photo: evo India" aria-label="Show photo: Benelli TNT 600i"><img src="https://media.evoindia.com/Benelli-TNT-600i-4.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button type="button" data-src="https://media.evoindia.com/Benelli-TNT-600i-5.jpg" data-alt="Benelli TNT 600i" data-credit="Representative image — not the actual item · Photo: evo India" aria-label="Show photo: Benelli TNT 600i"><img src="https://media.evoindia.com/Benelli-TNT-600i-5.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button type="button" data-src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032113_Untitled-2.jpg" data-alt="Benelli TNT 600i: 600cc four-cylinder engine" data-credit="Representative image — not the actual item · Photo: Autocar India" aria-label="Show photo: Benelli TNT 600i: 600cc four-cylinder engine"><img src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032113_Untitled-2.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button type="button" data-src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032113_Untitled-3.jpg" data-alt="Benelli TNT 600i: twin headlights" data-credit="Representative image — not the actual item · Photo: Autocar India" aria-label="Show photo: Benelli TNT 600i: twin headlights"><img src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032113_Untitled-3.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button type="button" data-src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032114_Untitled-4.jpg" data-alt="Benelli TNT 600i: twin front discs, USD fork" data-credit="Representative image — not the actual item · Photo: Autocar India" aria-label="Show photo: Benelli TNT 600i: twin front discs, USD fork"><img src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032114_Untitled-4.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button type="button" data-src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032115_Untitled-6.jpg" data-alt="Benelli TNT 600i: 15-litre tank" data-credit="Representative image — not the actual item · Photo: Autocar India" aria-label="Show photo: Benelli TNT 600i: 15-litre tank"><img src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032115_Untitled-6.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button type="button" data-src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032116_Untitled-7.jpg" data-alt="Benelli TNT 600i: split seat" data-credit="Representative image — not the actual item · Photo: Autocar India" aria-label="Show photo: Benelli TNT 600i: split seat"><img src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032116_Untitled-7.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button type="button" data-src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032116_Untitled-8.jpg" data-alt="Benelli TNT 600i: side-mounted monoshock" data-credit="Representative image — not the actual item · Photo: Autocar India" aria-label="Show photo: Benelli TNT 600i: side-mounted monoshock"><img src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032116_Untitled-8.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button type="button" data-src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032117_Untitled-9.jpg" data-alt="Benelli TNT 600i: twin under-seat exhausts" data-credit="Representative image — not the actual item · Photo: Autocar India" aria-label="Show photo: Benelli TNT 600i: twin under-seat exhausts"><img src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032117_Untitled-9.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button type="button" data-src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032117_Untitled-10.jpg" data-alt="Benelli TNT 600i: rear disc, alloy swingarm" data-credit="Representative image — not the actual item · Photo: Autocar India" aria-label="Show photo: Benelli TNT 600i: rear disc, alloy swingarm"><img src="https://cdn-s3.autocarindia.com/legacy/cdni/Galleries/20141030032117_Untitled-10.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button></div>
-        <p style="font-size:12px; color:var(--ivory-dim); margin-top:10px;">Photos of the same model, for reference. Ask the owner for photos or a video of the actual item.</p>
-      </div>
-      <div class="reveal">
-        <span class="ls-badge">For sale</span>
-        <h2>Benelli TNT 600i (2015)</h2>
-        <div class="ls-sub">600cc in-line four · Naked streetfighter · Black · 2015 DSK-Benelli model</div>
-        <div class="ls-price">₹3,75,000<small>asking price</small></div>
-        <div class="ls-facts"><div><b>Year</b><span>2015</span></div><div><b>Colour</b><span>Black</span></div><div><b>Engine</b><span>600cc in-line four</span></div><div><b>Gearbox</b><span>6-speed</span></div><div><b>km · owners</b><span>On request</span></div><div><b>Seller</b><span>Vishal Singh</span></div></div>
-        <div class="ls-note"><h4>Owner's note</h4><ul><li>2015 model.</li><li>Mint condition.</li><li>Black.</li></ul></div>
-        <div class="ls-cta">
-          <a class="btn btn-accent" href="https://wa.me/919136540798?text=Hi%20Vishal%2C%20I%27m%20interested%20in%20the%20Benelli%20TNT%20600i%20%282015%2C%20black%29%20listed%20on%20ShopIndia%20for%20%E2%82%B93.75%20L." target="_blank" rel="noopener">WhatsApp the owner</a>
-          <a class="btn" href="tel:+919136540798">Call +91 91365 40798</a>
-          <a class="btn" href="#benelli-tnt-600i-2015-qa">Ask a question</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:20px; padding-bottom:30px;">
-  <div class="shell">
-    <div class="card reveal" style="padding:26px 30px;">
-      <div class="eyebrow">Specifications · Benelli TNT 600i (DSK-Benelli, India, 2014–2016 model)</div>
-      <div class="spec-cols">
-<table class="spec-tbl"><tbody>
-          <tr><th colspan="2">Engine &amp; performance</th></tr>
-          <tr><td>Engine</td><td>600cc liquid-cooled in-line four, DOHC, 16 valves, fuel-injected</td></tr>
-          <tr><td>Bore × stroke</td><td>65 × 45.2 mm</td></tr>
-          <tr><td>Power</td><td>About 82–85 bhp @ 11,500 rpm</td></tr>
-          <tr><td>Torque</td><td>52–54.6 Nm @ 10,500 rpm</td></tr>
-          <tr><td>Gearbox</td><td>6-speed, chain drive</td></tr>
-          <tr><td>Fuel economy</td><td>About 18–19 km/l; range about 270–285 km</td></tr>
-          <tr><td>Fuel tank</td><td>15 litres</td></tr>
-        </tbody></table>
-<table class="spec-tbl"><tbody>
-          <tr><th colspan="2">Chassis &amp; size</th></tr>
-          <tr><td>Front suspension</td><td>50 mm upside-down fork</td></tr>
-          <tr><td>Rear suspension</td><td>Offset monoshock, preload adjustable</td></tr>
-          <tr><td>Brakes</td><td>320 mm twin discs front, single disc rear</td></tr>
-          <tr><td>Kerb weight</td><td>231 kg</td></tr>
-          <tr><td>Seat height</td><td>800 mm</td></tr>
-          <tr><td>L × W × H</td><td>2,160 × 800 × 1,180 mm</td></tr>
-          <tr><td>Wheelbase · ground clearance</td><td>1,480 mm · 150 mm</td></tr>
-        </tbody></table>
-      </div>
-      <p style="font-size:12.5px; color:var(--ivory-dim); margin-top:16px;">Published figures for this model from evo India, BikeWale, Bikes4Sale and MotorcycleSpecs (sources differ slightly on power and torque, so a range is shown). New price in India was about ₹5.42 lakh ex-showroom. Photos are of the same model from evo India and Autocar India, shown for reference; they may not show a black bike.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="benelli-tnt-600i-2015-qa" style="padding-top:20px; padding-bottom:40px;">
-  <div class="shell qa" data-qa="benelli-tnt-600i-2015" data-title="Benelli TNT 600i (2015)">
-    <div class="eyebrow reveal">Questions, comments &amp; enquiries · Benelli TNT 600i (2015)</div>
-    <h3 class="reveal" style="font-size:clamp(24px,3vw,32px); margin-top:10px;">Interested? Leave a message</h3>
-    <p class="reveal" style="color:var(--ivory-dim); font-size:14.5px; margin-top:8px;">Your name and comment appear here for everyone. Your phone number and email are <b>private</b>: they go only to the owner, who will contact you.</p>
-    <form class="qa-form qa-main card reveal" novalidate style="padding:20px;">
-      <div class="qa-2">
-        <input name="name" maxlength="50" placeholder="Your name *" autocomplete="name" aria-label="Your name">
-        <input name="phone" type="tel" maxlength="20" placeholder="Phone / WhatsApp (private)" autocomplete="tel" aria-label="Phone or WhatsApp number, private">
-        <input name="email" type="email" maxlength="120" placeholder="Email (private, optional)" autocomplete="email" aria-label="Email, private">
-      </div>
-      <textarea name="text" maxlength="1000" placeholder="Your question or offer, e.g. How many km has it done? Any service records?" aria-label="Your comment"></textarea>
-      <input name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><button class="btn btn-accent" type="submit">Post</button><span class="qa-msg" role="status"></span></div>
-    </form>
-    <div class="qa-list" aria-live="polite" style="margin-top:22px;"></div>
-    <form class="card qa-login" hidden novalidate style="margin-top:18px; padding:18px;">
-      <div class="eyebrow">Owner sign in</div>
-      <input class="qa-pass" type="password" autocomplete="current-password" placeholder="Owner password" aria-label="Owner password" style="margin-top:10px;">
-      <div style="display:flex; gap:10px; align-items:center; margin-top:10px;"><button class="btn btn-accent" type="submit">Enter owner mode</button><span class="qa-msg qa-login-msg"></span></div>
-    </form>
-    <div style="text-align:center; margin-top:22px;"><button type="button" class="qa-owner-link" style="background:none; border:none; color:var(--ivory-dim); text-decoration:underline; cursor:pointer; font-size:12px;">Owner</button></div>
-  </div>
-</section>
-
-<hr class="ls-sep">
-<section class="section" id="bose-321-gs-series-2" style="padding-bottom:30px;">
-  <div class="shell">
-    <div class="eyebrow reveal" style="margin-bottom:18px;">Now listed on ShopIndia · Pre-owned home theatre · Mumbai</div>
-    <div class="ls">
-      <div class="reveal" data-gallery>
-        <div class="ls-wrap"><img class="ls-main contain" src="https://content.abt.com/media/images/products/BDP_Images/big_321gsiisil.jpg" alt="Bose 3·2·1 GS Series II system" referrerpolicy="no-referrer"><div class="ls-credit">Representative image — not the actual item · Photo: Bose / Abt Electronics</div></div>
-        <div class="ls-thumbs"><button type="button" data-src="https://content.abt.com/media/images/products/BDP_Images/big_321gsiisil.jpg" data-alt="Bose 3·2·1 GS Series II system" data-credit="Representative image — not the actual item · Photo: Bose / Abt Electronics" aria-label="Show photo: Bose 3·2·1 GS Series II system" aria-pressed="true"><img src="https://content.abt.com/media/images/products/BDP_Images/big_321gsiisil.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button type="button" data-src="https://content.abt.com/media/images/products/l_321gsiisil.jpg" data-alt="Bose 3·2·1 GS Series II system, alternate view" data-credit="Representative image — not the actual item · Photo: Bose / Abt Electronics" aria-label="Show photo: Bose 3·2·1 GS Series II system, alternate view"><img src="https://content.abt.com/media/images/products/l_321gsiisil.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button type="button" data-src="https://content.abt.com/media/images/products/BDP_Images/big_321gsxiiibk.jpg" data-alt="Bose 3·2·1 family system in black (GSX Series III)" data-credit="Representative image — not the actual item · Photo: Bose / Abt Electronics" aria-label="Show photo: Bose 3·2·1 family system in black (GSX Series III)"><img src="https://content.abt.com/media/images/products/BDP_Images/big_321gsxiiibk.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button></div>
-        <p style="font-size:12px; color:var(--ivory-dim); margin-top:10px;">Photos of the same model, for reference. Ask the owner for photos or a video of the actual item.</p>
-      </div>
-      <div class="reveal">
-        <span class="ls-badge">For sale</span>
-        <h2>Bose 3·2·1 GS Series II</h2>
-        <div class="ls-sub">DVD home entertainment system · Two Gemstone speakers + Acoustimass bass module · With Bluetooth dongle</div>
-        <div class="ls-price">₹20,000<small>asking price</small></div>
-        <div class="ls-facts"><div><b>System</b><span>Bose 3·2·1 GS Series II</span></div><div><b>Type</b><span>2.1 DVD home theatre</span></div><div><b>In the set</b><span>Media centre, 2 speakers, bass module</span></div><div><b>Extra</b><span>Bluetooth dongle: play from your phone</span></div><div><b>Age · condition</b><span>On request</span></div><div><b>Seller</b><span>Vishal Singh</span></div></div>
-        <div class="ls-note"><h4>Owner's note</h4><ul><li>Bose 3·2·1 GS Series II system.</li><li>Comes with a Bluetooth dongle, so you can play music from your phone.</li><li>Ask the owner for a live demo, photos or a video of the actual set.</li></ul></div>
-        <div class="ls-cta">
-          <a class="btn btn-accent" href="https://wa.me/919136540798?text=Hi%20Vishal%2C%20I%27m%20interested%20in%20the%20Bose%203-2-1%20GS%20Series%20II%20with%20Bluetooth%20dongle%20listed%20on%20ShopIndia%20for%20%E2%82%B920%2C000." target="_blank" rel="noopener">WhatsApp the owner</a>
-          <a class="btn" href="tel:+919136540798">Call +91 91365 40798</a>
-          <a class="btn" href="#bose-321-gs-series-2-qa">Ask a question</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:20px; padding-bottom:30px;">
-  <div class="shell">
-    <div class="card reveal" style="padding:26px 30px;">
-      <div class="eyebrow">Specifications · Bose 3·2·1 GS Series II DVD home entertainment system (sold 2004–2008)</div>
-      <div class="spec-cols">
-<table class="spec-tbl"><tbody>
-          <tr><th colspan="2">System</th></tr>
-          <tr><td>Speakers</td><td>Two Gemstone speaker arrays + hideaway Acoustimass bass module (2.1)</td></tr>
-          <tr><td>Media centre</td><td>Progressive-scan DVD / CD player with AM/FM tuner</td></tr>
-          <tr><td>Surround</td><td>Dolby Digital and DTS decoding; Bose TrueSpace processing gives a surround effect from two speakers</td></tr>
-          <tr><td>Discs</td><td>DVD video, audio CD, Video CD, CD-R/RW with MP3</td></tr>
-          <tr><td>Remote</td><td>3·2·1 universal remote (also runs TV and set-top box)</td></tr>
-          <tr><td>Expansion</td><td>Bose link: connects to compatible Bose Lifestyle systems</td></tr>
-          <tr><td>Added</td><td>Bluetooth dongle for wireless music from a phone</td></tr>
-        </tbody></table>
-<table class="spec-tbl"><tbody>
-          <tr><th colspan="2">Sizes &amp; weights</th></tr>
-          <tr><td>Media centre</td><td>8.3 × 34.9 × 25.4 cm (H × W × D), 3 kg</td></tr>
-          <tr><td>Each Gemstone speaker</td><td>10.5 × 14 × 6.4 cm, 0.45 kg</td></tr>
-          <tr><td>Acoustimass module</td><td>36.7 × 22.2 × 48.5 cm, 10.6 kg</td></tr>
-          <tr><td>Speaker finishes</td><td>Graphite Gray or Silver</td></tr>
-        </tbody></table>
-      </div>
-      <p style="font-size:12.5px; color:var(--ivory-dim); margin-top:16px;">Manufacturer specifications from the Bose product sheet and US retailers Abt and B&amp;H. Photos are of the same model from Bose / Abt Electronics, shown for reference; the item for sale is the owner's own set.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="bose-321-gs-series-2-qa" style="padding-top:20px; padding-bottom:40px;">
-  <div class="shell qa" data-qa="bose-321-gs-series-2" data-title="Bose 3·2·1 GS Series II">
-    <div class="eyebrow reveal">Questions, comments &amp; enquiries · Bose 3·2·1 GS Series II</div>
-    <h3 class="reveal" style="font-size:clamp(24px,3vw,32px); margin-top:10px;">Interested? Leave a message</h3>
-    <p class="reveal" style="color:var(--ivory-dim); font-size:14.5px; margin-top:8px;">Your name and comment appear here for everyone. Your phone number and email are <b>private</b>: they go only to the owner, who will contact you.</p>
-    <form class="qa-form qa-main card reveal" novalidate style="padding:20px;">
-      <div class="qa-2">
-        <input name="name" maxlength="50" placeholder="Your name *" autocomplete="name" aria-label="Your name">
-        <input name="phone" type="tel" maxlength="20" placeholder="Phone / WhatsApp (private)" autocomplete="tel" aria-label="Phone or WhatsApp number, private">
-        <input name="email" type="email" maxlength="120" placeholder="Email (private, optional)" autocomplete="email" aria-label="Email, private">
-      </div>
-      <textarea name="text" maxlength="1000" placeholder="Your question or offer, e.g. Can I see a demo? Does the remote come with it?" aria-label="Your comment"></textarea>
-      <input name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><button class="btn btn-accent" type="submit">Post</button><span class="qa-msg" role="status"></span></div>
-    </form>
-    <div class="qa-list" aria-live="polite" style="margin-top:22px;"></div>
-    <form class="card qa-login" hidden novalidate style="margin-top:18px; padding:18px;">
-      <div class="eyebrow">Owner sign in</div>
-      <input class="qa-pass" type="password" autocomplete="current-password" placeholder="Owner password" aria-label="Owner password" style="margin-top:10px;">
-      <div style="display:flex; gap:10px; align-items:center; margin-top:10px;"><button class="btn btn-accent" type="submit">Enter owner mode</button><span class="qa-msg qa-login-msg"></span></div>
-    </form>
-    <div style="text-align:center; margin-top:22px;"><button type="button" class="qa-owner-link" style="background:none; border:none; color:var(--ivory-dim); text-decoration:underline; cursor:pointer; font-size:12px;">Owner</button></div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="shell">
-    <div class="cs-grid"><div class="card cs-pt reveal"><div class="eyebrow" style="font-size:11px;">What it is</div><p>An online store bringing products from across India to one place, for shoppers in India.</p></div><div class="card cs-pt reveal"><div class="eyebrow" style="font-size:11px;">Who it is for</div><p>Shoppers who want good products at fair prices, and Indian sellers and makers who want to reach them.</p></div><div class="card cs-pt reveal"><div class="eyebrow" style="font-size:11px;">When</div><p>Launch date coming soon. Early-list members are told first.</p></div></div>
+    <div style="text-align:center; margin-top:14px;"><button type="button" id="ownLink" style="background:none; border:none; color:var(--ivory-dim); text-decoration:underline; cursor:pointer; font-size:12px;">Owner</button></div>
   </div>
 </section>
 
 <section class="section" style="padding-top:0;">
   <div class="shell">
     <form class="cs-form reveal" id="csForm" novalidate>
-      <div class="eyebrow">Early list</div>
-      <h3 style="font-size:24px; margin-top:10px;">Be the first to know when ShopIndia opens</h3>
+      <div class="eyebrow">New-listing alerts</div>
+      <h3 style="font-size:24px; margin-top:10px;">Get an alert when new items are listed</h3>
       <input id="csName" type="text" placeholder="Your name" autocomplete="name" aria-label="Your name">
       <input id="csEmail" type="email" placeholder="you@email.com" autocomplete="email" aria-label="Email">
       <input id="csPhone" type="tel" placeholder="WhatsApp number (optional)" autocomplete="tel" aria-label="WhatsApp number">
       <input class="hp-field" id="csHoney" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-accent" id="csSend" type="submit" style="width:100%; justify-content:center; margin-top:16px;">Join the early list</button>
+      <button class="btn btn-accent" id="csSend" type="submit" style="width:100%; justify-content:center; margin-top:16px;">Send me new listings</button>
       <div class="notice" id="csResult" style="display:none;"></div>
       <p style="font-size:12.5px; color:var(--ivory-dim); margin-top:14px;">Questions or partnership interest? <a href="contact.html?reason=ShopIndia" style="color:#E0562F;">Write to me</a> or WhatsApp <a href="https://wa.me/919136540798" target="_blank" rel="noopener" style="color:#E0562F;">+91 91365 40798</a>.</p>
     </form>
@@ -423,13 +174,14 @@
       const box = $('csResult');
       const err = VS.validate([{ el: $('csName'), req: true, label: 'Your name' }, { el: $('csEmail'), req: true, type: 'email', label: 'Email' }, { el: $('csPhone'), type: 'phone' }]);
       if (err) { box.style.display = 'block'; box.className = 'notice err'; box.textContent = err; return; }
-      const f = { name: $('csName').value.trim(), email: $('csEmail').value.trim(), phone: $('csPhone').value.trim(), interest: 'ShopIndia early list', _honey: $('csHoney').value };
-      const res = await VS.busy($('csSend'), 'Joining…', () => VS.submitRequest('contact', f, { prefix: 'EARLY', subject: 'ShopIndia early list — ' + f.name, autoresponse: 'You are on the ShopIndia early list. You will hear from me as soon as it opens. — Vishal Singh' }));
-      VS.showResult(box, res, { okTitle: 'You are on the list', okText: 'I will let you know as soon as ShopIndia opens.', summary: `ShopIndia early list\nName: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone}`, subject: 'ShopIndia early list' });
+      const f = { name: $('csName').value.trim(), email: $('csEmail').value.trim(), phone: $('csPhone').value.trim(), interest: 'ShopIndia new-listing alerts', _honey: $('csHoney').value };
+      const res = await VS.busy($('csSend'), 'Joining…', () => VS.submitRequest('contact', f, { prefix: 'EARLY', subject: 'ShopIndia alerts — ' + f.name, autoresponse: 'You are on the ShopIndia alerts list. You will hear about new listings. — Vishal Singh' }));
+      VS.showResult(box, res, { okTitle: 'You are on the list', okText: 'I will send you new ShopIndia listings.', summary: `ShopIndia alerts\nName: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone}`, subject: 'ShopIndia early list' });
     });
   })();
 </script>
-<script src="js/listing.js?v=1"></script>
+<script src="js/shop-data.js?v=1"></script>
+<script src="js/shopindia.js?v=1"></script>
 <script src="js/stats.js?v=29" defer></script>
 </body>
 </html>

@@ -9,7 +9,14 @@
 import { redis, configured, istDate, json } from "./_lib.mjs";
 
 const P = "vs:listing:";
-const LISTINGS = new Set(["skoda-superb-2nd-gen-mumbai", "benelli-tnt-600i-2015", "bose-321-gs-series-2"]);   // add a listing id here when a new listing is published
+const STATIC_IDS = new Set(["skoda-superb-2nd-gen-mumbai", "benelli-tnt-600i-2015", "bose-321-gs-series-2"]);   // sponsored items in js/shop-data.js
+// visitor/owner items from the marketplace (api/market.mjs) get a thread once approved
+async function listingExists(id) {
+  if (STATIC_IDS.has(id)) return true;
+  if (!/^[a-z0-9]{10}$/.test(id)) return false;
+  const [raw] = await redis([["HGET", "vs:mkt:items", id]]);
+  try { const it = JSON.parse(raw || "null"); return !!it && (it.status === "approved" || it.status === "sold"); } catch (e) { return false; }
+}
 const CID = /^[a-z0-9]{6,16}$/;
 const MAX_COMMENTS = 600;
 
@@ -35,7 +42,7 @@ const pub = ({ ip, phone, email, ...c }) => c;
 export async function GET(request) {
   if (!configured()) return json({ ok: false, reason: "storage-not-configured", comments: [] });
   const id = new URL(request.url).searchParams.get("id") || "";
-  if (!LISTINGS.has(id)) return json({ ok: false, reason: "no-such-listing", comments: [] }, 404);
+  if (!(await listingExists(id))) return json({ ok: false, reason: "no-such-listing", comments: [] }, 404);
   try { return json({ ok: true, comments: (await all(id)).map(pub) }); }
   catch (e) { return json({ ok: false, reason: "storage-error", comments: [] }, 500); }
 }
@@ -47,7 +54,7 @@ export async function POST(request) {
   const action = String(b.action || ""), owner = keyOk(b.key);
   if (action === "check") return owner ? json({ ok: true }) : json({ ok: false, reason: "wrong-key" }, 401);
   const listing = String(b.listing || "");
-  if (!LISTINGS.has(listing)) return json({ ok: false, reason: "no-such-listing" }, 404);
+  if (!(await listingExists(listing))) return json({ ok: false, reason: "no-such-listing" }, 404);
   const H = P + "c:" + listing;
 
   if (action === "comment" || action === "reply") {
