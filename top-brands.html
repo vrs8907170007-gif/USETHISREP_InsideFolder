@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/shop.css?v=2">
+<link rel="stylesheet" href="css/shop.css?v=3">
 <style>
   .tb-count{ display:flex; gap:12px; margin-top:22px; flex-wrap:wrap; }
   .tb-count div{ border:1px solid var(--line); border-radius:12px; padding:10px 16px; min-width:84px; text-align:center; background:rgba(255,255,255,.03); }
@@ -75,6 +75,15 @@
   </div>
 </section>
 
+<section class="section" id="updates" style="padding-top:10px; padding-bottom:10px;">
+  <div class="shell">
+    <div class="card reveal" style="padding:18px 22px;">
+      <div class="eyebrow">Latest bid updates</div>
+      <ul id="feed" style="list-style:none; padding:0; margin:10px 0 0; font-size:14px;"><li style="color:var(--ivory-dim);">No confirmed bids yet. Be the first.</li></ul>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="board" style="padding-top:20px;">
   <div class="shell">
     <div class="eyebrow reveal" style="margin-bottom:6px;">Open bids</div>
@@ -108,15 +117,20 @@
           <input type="file" id="logoFile" accept="image/*" hidden>
         </div>
         <input name="amount" type="number" min="999" step="1" inputmode="numeric" placeholder="Your bid in ₹ (minimum 999) *" aria-label="Bid amount in rupees">
+        <div id="payMethod" style="display:grid; gap:8px;">
+          <div style="font-size:13px; color:var(--ivory-dim);">How do you want to pay?</div>
+          <label class="ck" style="color:var(--ivory);"><input type="radio" name="method" value="upi" checked> <span><b>UPI QR</b> (GPay, PhonePe, Paytm…): pay, then add the UTR and screenshot. Your bid counts once the payment is confirmed, usually within a day.</span></label>
+          <label class="ck" style="color:var(--ivory);" id="cardOpt" hidden><input type="radio" name="method" value="card"> <span><b>Card / UPI / netbanking via Razorpay</b>: confirmed instantly.</span></label>
+        </div>
         <label class="ck"><input type="checkbox" name="agree"> I accept the Top Brands rules below, including that bids are paid now and refunded in full if they don't finish in the top 3. *</label>
-        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><button class="btn btn-accent" type="submit" id="bidBtn">Pay &amp; place bid</button><span class="qa-msg" id="bidMsg" role="status"></span></div>
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><button class="btn btn-accent" type="submit" id="bidBtn">Continue to payment</button><span class="qa-msg" id="bidMsg" role="status"></span></div>
       </form>
       <div id="bidDone" hidden></div>
     </div>
     <div class="reveal">
       <div class="card" style="padding:22px;" id="raise">
         <div class="eyebrow">Raise my bid</div>
-        <p class="sell-rules" style="margin-top:8px;">Enter the bid reference you got after paying (BD-…). You can add ₹100 or more at any time before bidding closes.</p>
+        <p class="sell-rules" style="margin-top:8px;">Enter the bid reference you got (BD-…). You can add ₹100 or more at any time before bidding closes, by UPI QR or card.</p>
         <form class="tb-form" id="raiseForm" novalidate style="margin-top:10px;">
           <input name="ref" maxlength="16" placeholder="BD-XXXXXXXX" aria-label="Bid reference" style="text-transform:uppercase;">
           <div id="raiseInfo" class="tb-hint"></div>
@@ -129,7 +143,8 @@
         <ul class="sell-rules" style="padding-left:18px; margin-top:10px;">
           <li><b>3 spots per category, for one calendar month.</b> Bids placed this month are for next month. Bidding closes at 11:59 pm IST on the last day of the month.</li>
           <li><b>Open bids.</b> Everyone sees the businesses and amounts. The highest total paid ranks #1; on a tie, the business that reached the amount first ranks higher.</li>
-          <li><b>Pay to bid.</b> Your bid is paid when you place it (card, UPI, netbanking). Raise it any time before the close by paying ₹100 or more.</li>
+          <li><b>Pay to bid.</b> Pay by UPI QR (add the UTR and a screenshot; the bid counts once the payment is confirmed) or, where available, by card / netbanking (confirmed instantly). Raise it any time before the close by paying ₹100 or more.</li>
+          <li><b>Only confirmed payments count.</b> Bids waiting for a payment check are shown as "payment being checked" and don't rank until confirmed.</li>
           <li><b>The order is fixed for the month.</b> A higher bid placed during a month counts from the next month; it never moves this month's Top Brands.</li>
           <li><b>Full refund if you don't make the top 3,</b> within 7 working days after bidding closes, to the same payment method.</li>
           <li>Any lawful business can bid. Brands for anything ShopIndia doesn't allow (weapons, drugs, alcohol, tobacco, adult content, counterfeit goods) will be removed and refunded. ShopIndia may remove a misleading listing.</li>
@@ -171,7 +186,8 @@
 <script src="js/backend.js"></script>
 <script src="js/card-pay.js"></script>
 <script src="js/shop-data.js?v=1"></script>
-<script src="js/top-brands.js?v=1"></script>
+<script src="js/upi-proof.js?v=1"></script>
+<script src="js/top-brands.js?v=2"></script>
 <script src="js/stats.js?v=29" defer></script>
 </body>
 </html>

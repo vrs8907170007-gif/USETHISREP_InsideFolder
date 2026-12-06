@@ -1,18 +1,24 @@
 // ShopIndia Top Brands — open monthly bidding for the top 3 paid slots in each category (top-brands.html).
 // Rules: bids placed during a month are for the NEXT month (the "bidding period"); the current month's slots ("live period")
-// were settled when that month began, so a new bid never changes the current order. Highest total paid ranks first;
-// on a tie, whoever reached the amount first ranks higher. Minimum first bid ₹999; raise any time with ₹100 or more.
-//   GET  /api/bids?board=1                -> open leaderboard for the bidding period (public fields, all categories)
-//   GET  /api/bids?live=1                 -> this month's Top Brands (top 3 per category, hidden ones removed)
-//   GET  /api/bids?logo=<id>&p=<YYYY-MM>  -> a bidder's logo (JPEG)
-//   POST { action:"place", bid:{category, business, tagline, website, phone, contactName, email}, logo?, payment:{payment_id, order_id} }
-//   POST { action:"raise", ref:"BD-…", payment:{payment_id, order_id} }
-//   Owner (key = WISDOM_KEY or STATS_KEY): { action:"owner-list", key, period? } · { action:"hide"|"unhide"|"refunded"|"delete", key, period, id }
-// Payments are checked directly with Razorpay (amount, status, our reference) and each payment ID can be used once.
+// were settled when that month began, so a new bid never changes the current order. Only CONFIRMED payments count:
+// highest confirmed total ranks first; on a tie, whoever's confirmed payment came first ranks higher.
+// Minimum first bid ₹999; raise any time before the close with ₹100 or more.
+// Two ways to pay:
+//   • Razorpay (card / UPI / netbanking) — checked with Razorpay at once and confirmed automatically.
+//   • UPI QR + UTR + screenshot — saved as "pending" until the owner approves it in owner mode (the page reads the
+//     screenshot and shows green / orange / red to help, but only the owner's approval confirms the money).
+//   GET  /api/bids?board=1 · ?live=1 · ?feed=1 · ?logo=<id>&p=<YYYY-MM>
+//   POST { action:"place", ref, bid:{…}, logo?, payment:{payment_id} }                 (Razorpay)
+//   POST { action:"place-upi", ref, bid:{…}, logo?, upi:{amount, utr, app, paidTo, check}, shot }
+//   POST { action:"raise", ref, payment:{payment_id} }  ·  { action:"raise-upi", ref, upi:{…}, shot }
+//   POST { action:"lookup", ref }
+//   Owner (key = WISDOM_KEY or STATS_KEY): owner-list · shot · approve-pay · reject-pay · hide · unhide · refunded · delete · orphan-refunded
 import { redis, configured, json } from "./_lib.mjs";
 
-const P = "vs:bids:", H = per => P + per, LOGO = (per, id) => P + "logo:" + per + ":" + id, REFK = ref => P + "ref:" + ref, PAYK = id => P + "pay:" + id;
+const P = "vs:bids:", H = per => P + per, LOGO = (per, id) => P + "logo:" + per + ":" + id, SHOT = (per, id, pid) => P + "shot:" + per + ":" + id + ":" + pid;
+const REFK = ref => P + "ref:" + ref, PAYK = id => P + "pay:" + id, UTRK = utr => P + "utr:" + utr, FEED = P + "feed";
 const CATS = ["cars", "bikes", "electronics", "mobiles", "computers", "furniture", "fashion", "books", "sports", "kids", "collectibles", "other"];
+const CATNAME = { cars: "Cars", bikes: "Motorcycles & Scooters", electronics: "Electronics & Appliances", mobiles: "Mobiles & Tablets", computers: "Computers & Laptops", furniture: "Furniture & Home", fashion: "Fashion & Accessories", books: "Books, Music & Hobbies", sports: "Sports & Fitness", kids: "Kids & Baby", collectibles: "Collectibles & Art", other: "Everything else" };
 const SLOTS = 3, MIN_BID = 999, MIN_RAISE = 100;
 const KEY_ID = process.env.RAZORPAY_KEY_ID || "rzp_live_U7WUXNtGrEkAH1", SECRET = process.env.RAZORPAY_KEY_SECRET || "";
 const RZP = process.env.RAZORPAY_API_BASE || "https://api.razorpay.com/v1";
@@ -23,7 +29,7 @@ const ym = (d) => d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStar
 const livePeriod = (t) => ym(ist(t));
 const biddingPeriod = (t) => { const d = ist(t); return ym(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))); };
 const closesAt = (t) => { const d = ist(t); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) - 330 * 60000; };   // 00:00 IST on the 1st
-const PERIOD = /^\d{4}-\d{2}$/, ID = /^[a-z0-9]{10}$/;
+const PERIOD = /^\d{4}-\d{2}$/, ID = /^[a-z0-9]{10}$/, REFRE = /^BD-[A-Z0-9]{6,12}$/;
 
 const ownerKey = () => process.env.WISDOM_KEY || process.env.STATS_KEY || "";
 function keyOk(k) {
@@ -34,23 +40,35 @@ function keyOk(k) {
 const rid = (n = 10, abc = "abcdefghijkmnpqrstuvwxyz23456789") => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => abc[b % abc.length]).join("");
 const line = (s, max) => String(s == null ? "" : s).replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 const parse = (x) => { try { return JSON.parse(x); } catch (e) { return null; } };
+const hgetall = (h) => { const out = []; if (Array.isArray(h)) for (let i = 0; i < h.length; i += 2) { const b = parse(h[i + 1]); if (b) out.push(b); } else if (h && typeof h === "object") for (const v of Object.values(h)) { const b = parse(v); if (b) out.push(b); } return out; };
 
-async function periodBids(per) {
-  const [h] = await redis([["HGETALL", H(per)]]);
-  const out = [];
-  if (Array.isArray(h)) for (let i = 0; i < h.length; i += 2) { const b = parse(h[i + 1]); if (b) out.push(b); }
-  else if (h && typeof h === "object") for (const v of Object.values(h)) { const b = parse(v); if (b) out.push(b); }
-  return out;
+// totals come only from confirmed payments; reachedAt = when the confirmed total was reached (time of the latest confirmed payment)
+function settle(bid) {
+  const ok = (bid.payments || []).filter(p => (p.status || "approved") === "approved");
+  bid.total = ok.reduce((s, p) => s + p.amount, 0);
+  bid.pendingTotal = (bid.payments || []).filter(p => p.status === "pending").reduce((s, p) => s + p.amount, 0);
+  bid.reachedAt = ok.length ? Math.max(...ok.map(p => p.at)) : 0;
+  return bid;
 }
+async function periodBids(per) { const [h] = await redis([["HGETALL", H(per)]]); return hgetall(h).map(settle); }
 const order = (a, b) => b.total - a.total || a.reachedAt - b.reachedAt;
 function ranked(bids, includeHidden) {
   const by = {};
-  for (const c of CATS) by[c] = bids.filter(b => b.category === c && (includeHidden || !b.hidden)).sort(order).map((b, i) => ({ ...b, rank: i + 1, winning: i < SLOTS }));
+  for (const c of CATS) {
+    const L = bids.filter(b => b.category === c && (includeHidden || !b.hidden));
+    const conf = L.filter(b => b.total > 0).sort(order).map((b, i) => ({ ...b, rank: i + 1, winning: i < SLOTS }));
+    const wait = L.filter(b => b.total === 0 && (includeHidden || b.pendingTotal > 0)).sort((a, b) => b.pendingTotal - a.pendingTotal).map(b => ({ ...b, rank: null, winning: false }));
+    by[c] = conf.concat(wait);
+  }
   return by;
 }
-const pub = ({ email, contactName, payments, ip, ...b }) => ({ ...b, raises: (payments || []).length - 1 });
+const pub = ({ email, contactName, payments, ip, ...b }) => ({ ...b, raises: Math.max(0, (payments || []).filter(p => (p.status || "approved") === "approved").length - 1) });
+const ownerView = (b) => ({ ...b, payments: (b.payments || []).map(({ ...p }) => p) });
 
-async function checkPayment(payment, ref) {
+async function feed(entry) { await redis([["LPUSH", FEED, JSON.stringify({ at: Date.now(), ...entry })], ["LTRIM", FEED, 0, 49]]); }
+async function rankOf(per, id) { const by = ranked(await periodBids(per), false); for (const c of CATS) { const f = by[c].find(x => x.id === id); if (f) return f.rank; } return null; }
+
+async function checkRazorpay(payment, ref) {
   if (!SECRET) return [null, "card-payments-not-configured"];
   const pid = String((payment && payment.payment_id) || "");
   if (!/^pay_\w+$/.test(pid)) return [null, "bad-payment"];
@@ -60,7 +78,30 @@ async function checkPayment(payment, ref) {
   if (p.currency !== "INR" || !p.notes || String(p.notes.ref || "") !== ref) return [null, "payment-mismatch"];
   const [fresh] = await redis([["SET", PAYK(pid), ref, "NX", "EX", 60 * 60 * 24 * 400]]);
   if (fresh !== "OK") return [null, "payment-already-used"];
-  return [{ id: pid, amount: Math.round((p.amount || 0) / 100), at: Date.now() }, null];
+  return [{ id: pid, method: "razorpay", status: "approved", amount: Math.round((p.amount || 0) / 100), at: Date.now() }, null];
+}
+async function checkUpi(upi, shot, ref, min) {
+  const u = upi || {}, amount = Math.round(Number(u.amount));
+  if (!Number.isFinite(amount) || amount < min || amount > 10000000) return [null, min === MIN_BID ? "below-minimum" : "below-raise"];
+  const utr = line(u.utr, 30).replace(/\s/g, "").toUpperCase();
+  if (!/^[A-Z0-9]{10,30}$/.test(utr)) return [null, "utr"];
+  if (typeof shot !== "string" || shot.length < 2000 || shot.length > 900000 || !/^[A-Za-z0-9+/=]+$/.test(shot) || !shot.startsWith("/9j/")) return [null, "screenshot"];
+  const [fresh] = await redis([["SET", UTRK(utr), ref, "NX", "EX", 60 * 60 * 24 * 400]]);
+  if (fresh !== "OK") return [null, "utr-already-used"];
+  const c = u.check || {};
+  const check = { flag: ["green", "orange", "red"].includes(c.flag) ? c.flag : "orange", note: line(c.note, 200), foundUtr: line(c.foundUtr, 40), foundAmount: Number(c.foundAmount) || null };
+  return [{ id: "upi_" + rid(8), method: "upi", status: "pending", amount, utr, app: line(u.app, 40), paidTo: line(u.paidTo, 60), at: Date.now(), check }, null];
+}
+function validBid(x) {
+  x = x || {};
+  const v = { category: String(x.category || ""), business: line(x.business, 60), tagline: line(x.tagline, 120), website: line(x.website, 200),
+    phone: line(x.phone, 20).replace(/[^\d+ -]/g, ""), contactName: line(x.contactName, 60), email: line(x.email, 120) };
+  if (!CATS.includes(v.category)) return [null, "category"];
+  if (v.business.length < 2) return [null, "business"];
+  if (v.website && !/^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/.test(v.website)) return [null, "website"];
+  if (v.phone.replace(/\D/g, "").length < 10) return [null, "phone"];
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) return [null, "email"];
+  return [v, null];
 }
 
 export async function GET(request) {
@@ -74,14 +115,18 @@ export async function GET(request) {
       if (!b64) return new Response("not found", { status: 404 });
       return new Response(Uint8Array.from(atob(b64), c => c.charCodeAt(0)), { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=86400" } });
     }
+    if (u.searchParams.get("feed")) {
+      const [L] = await redis([["LRANGE", FEED, 0, 19]]);
+      return json({ ok: true, feed: (L || []).map(parse).filter(Boolean) });
+    }
     if (u.searchParams.get("live")) {
       const lp = livePeriod(now), by = ranked(await periodBids(lp), false), top = {};
-      for (const c of CATS) top[c] = by[c].slice(0, SLOTS).map(pub);
+      for (const c of CATS) top[c] = by[c].filter(b => b.rank).slice(0, SLOTS).map(pub);
       return json({ ok: true, period: lp, slots: SLOTS, top }, 200, { "cache-control": "public, s-maxage=60" });
     }
     const bp = biddingPeriod(now), by = ranked(await periodBids(bp), false), board = {};
     for (const c of CATS) board[c] = by[c].map(pub);
-    return json({ ok: true, biddingFor: bp, live: livePeriod(now), closesAt: closesAt(now), slots: SLOTS, minBid: MIN_BID, minRaise: MIN_RAISE, board });
+    return json({ ok: true, biddingFor: bp, live: livePeriod(now), closesAt: closesAt(now), slots: SLOTS, minBid: MIN_BID, minRaise: MIN_RAISE, cardPay: Boolean(SECRET), board });
   } catch (e) { return json({ ok: false, reason: "storage-error" }, 500); }
 }
 
@@ -91,69 +136,88 @@ export async function POST(request) {
   if (!b || typeof b !== "object") return json({ ok: false, reason: "bad-request" }, 400);
   const action = String(b.action || ""), now = Date.now(), bp = biddingPeriod(now);
 
-  if (action === "place") {
-    const x = b.bid || {};
-    const v = { category: String(x.category || ""), business: line(x.business, 60), tagline: line(x.tagline, 120), website: line(x.website, 200),
-      phone: line(x.phone, 20).replace(/[^\d+ -]/g, ""), contactName: line(x.contactName, 60), email: line(x.email, 120) };
-    if (!CATS.includes(v.category)) return json({ ok: false, reason: "category" }, 400);
-    if (v.business.length < 2) return json({ ok: false, reason: "business" }, 400);
-    if (v.website && !/^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/.test(v.website)) return json({ ok: false, reason: "website" }, 400);
-    if (v.phone.replace(/\D/g, "").length < 10) return json({ ok: false, reason: "phone" }, 400);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) return json({ ok: false, reason: "email" }, 400);
+  if (action === "place" || action === "place-upi") {
+    const [v, verr] = validBid(b.bid); if (verr) return json({ ok: false, reason: verr }, 400);
     const logo = typeof b.logo === "string" && b.logo ? b.logo : "";
     if (logo && (logo.length > 200000 || !/^[A-Za-z0-9+/=]+$/.test(logo) || !logo.startsWith("/9j/"))) return json({ ok: false, reason: "logo" }, 400);
-    const ref = String(b.ref || "").toUpperCase(); if (!/^BD-[A-Z0-9]{6,12}$/.test(ref)) return json({ ok: false, reason: "bad-ref" }, 400);
+    const ref = String(b.ref || "").toUpperCase(); if (!REFRE.test(ref)) return json({ ok: false, reason: "bad-ref" }, 400);
     const [taken] = await redis([["EXISTS", REFK(ref)]]); if (Number(taken)) return json({ ok: false, reason: "ref-used" }, 409);
-    const [pay, err] = await checkPayment(b.payment, ref); if (err) return json({ ok: false, reason: err }, err === "card-payments-not-configured" ? 503 : 400);
-    if (pay.amount < MIN_BID) {
-      await redis([["HSET", P + "orphans", pay.id, JSON.stringify({ ...pay, ref, business: v.business, email: v.email, phone: v.phone, reason: "below minimum bid" })]]);
-      return json({ ok: false, reason: "below-minimum", paid: pay.amount, note: "Payment recorded; it will be refunded." }, 400);
-    }
+    let pay, err;
+    if (action === "place") {
+      [pay, err] = await checkRazorpay(b.payment, ref); if (err) return json({ ok: false, reason: err }, err === "card-payments-not-configured" ? 503 : 400);
+      if (pay.amount < MIN_BID) {
+        await redis([["HSET", P + "orphans", pay.id, JSON.stringify({ ...pay, ref, business: v.business, email: v.email, phone: v.phone, reason: "below minimum bid" })]]);
+        return json({ ok: false, reason: "below-minimum", paid: pay.amount }, 400);
+      }
+    } else { [pay, err] = await checkUpi(b.upi, b.shot, ref, MIN_BID); if (err) return json({ ok: false, reason: err }, 400); }
     const id = rid();
-    const bid = { id, ref, period: bp, ...v, total: pay.amount, reachedAt: now, createdAt: now, payments: [pay], hidden: false, refunded: false, hasLogo: !!logo };
+    const bid = settle({ id, ref, period: bp, ...v, createdAt: now, payments: [pay], hidden: false, refunded: false, hasLogo: !!logo });
     if (logo) await redis([["SET", LOGO(bp, id), logo]]);
+    if (pay.method === "upi") await redis([["SET", SHOT(bp, id, pay.id), b.shot]]);
     await redis([["HSET", H(bp), id, JSON.stringify(bid)], ["SET", REFK(ref), bp + "|" + id]]);
-    return json({ ok: true, ref, id, period: bp, total: bid.total });
+    if (pay.status === "approved") await feed({ type: "new", business: v.business, category: v.category, amount: pay.amount, total: bid.total, period: bp, rank: await rankOf(bp, id) });
+    return json({ ok: true, ref, id, period: bp, total: bid.total, pending: bid.pendingTotal, status: pay.status });
   }
 
-  if (action === "raise") {
-    const ref = String(b.ref || "").toUpperCase(); if (!/^BD-[A-Z0-9]{6,12}$/.test(ref)) return json({ ok: false, reason: "bad-ref" }, 400);
+  if (action === "raise" || action === "raise-upi") {
+    const ref = String(b.ref || "").toUpperCase(); if (!REFRE.test(ref)) return json({ ok: false, reason: "bad-ref" }, 400);
     const [loc] = await redis([["GET", REFK(ref)]]); if (!loc) return json({ ok: false, reason: "no-such-bid" }, 404);
     const [per, id] = String(loc).split("|");
     if (per !== bp) return json({ ok: false, reason: "bidding-closed" }, 409);
-    const [pay, err] = await checkPayment(b.payment, ref); if (err) return json({ ok: false, reason: err }, 400);
+    const [pay, err] = action === "raise" ? await checkRazorpay(b.payment, ref) : await checkUpi(b.upi, b.shot, ref, MIN_RAISE);
+    if (err) return json({ ok: false, reason: err }, 400);
     const [raw] = await redis([["HGET", H(per), id]]); const bid = parse(raw); if (!bid) return json({ ok: false, reason: "no-such-bid" }, 404);
-    bid.payments.push(pay); bid.total += pay.amount; bid.reachedAt = Date.now();
+    bid.payments.push(pay); settle(bid);
+    if (pay.method === "upi") await redis([["SET", SHOT(per, id, pay.id), b.shot]]);
     await redis([["HSET", H(per), id, JSON.stringify(bid)]]);
-    return json({ ok: true, ref, total: bid.total });
+    if (pay.status === "approved") await feed({ type: "raise", business: bid.business, category: bid.category, amount: pay.amount, total: bid.total, period: per, rank: await rankOf(per, id) });
+    return json({ ok: true, ref, total: bid.total, pending: bid.pendingTotal, status: pay.status });
   }
 
-  if (action === "lookup") {   // a bidder checks their own bid by reference
-    const ref = String(b.ref || "").toUpperCase(); if (!/^BD-[A-Z0-9]{6,12}$/.test(ref)) return json({ ok: false, reason: "bad-ref" }, 400);
+  if (action === "lookup") {
+    const ref = String(b.ref || "").toUpperCase(); if (!REFRE.test(ref)) return json({ ok: false, reason: "bad-ref" }, 400);
     const [loc] = await redis([["GET", REFK(ref)]]); if (!loc) return json({ ok: false, reason: "no-such-bid" }, 404);
     const [per, id] = String(loc).split("|"); const by = ranked(await periodBids(per), false);
     for (const c of CATS) { const f = by[c].find(x => x.id === id); if (f) return json({ ok: true, bid: pub(f), open: per === bp }); }
     return json({ ok: false, reason: "no-such-bid" }, 404);
   }
 
+  // ---------------- owner
   if (!keyOk(b.key)) return json({ ok: false, reason: "wrong-key" }, 401);
   if (action === "check") return json({ ok: true });
   const per = PERIOD.test(String(b.period || "")) ? b.period : bp;
   if (action === "owner-list") {
-    const periods = [...new Set([livePeriod(now), bp, per])];
-    const out = {};
-    for (const p of periods) { const by = ranked(await periodBids(p), true); out[p] = by; }
-    const [oh] = await redis([["HGETALL", P + "orphans"]]); const orphans = [];
-    if (Array.isArray(oh)) for (let i = 0; i < oh.length; i += 2) { const o = parse(oh[i + 1]); if (o) orphans.push(o); }
-    return json({ ok: true, live: livePeriod(now), biddingFor: bp, slots: SLOTS, periods: out, orphans });
+    const periods = [...new Set([livePeriod(now), bp, per])], out = {};
+    for (const p of periods) { const by = ranked(await periodBids(p), true); for (const c of CATS) by[c] = by[c].map(ownerView); out[p] = by; }
+    const [oh] = await redis([["HGETALL", P + "orphans"]]);
+    return json({ ok: true, live: livePeriod(now), biddingFor: bp, slots: SLOTS, periods: out, orphans: hgetall(oh) });
   }
   if (action === "orphan-refunded") { await redis([["HDEL", P + "orphans", String(b.id || "")]]); return json({ ok: true }); }
   const id = String(b.id || ""); if (!ID.test(id)) return json({ ok: false, reason: "bad-id" }, 400);
-  if (action === "delete") { const [raw] = await redis([["HGET", H(per), id]]); const bid = parse(raw);
-    await redis([["HDEL", H(per), id], ["DEL", LOGO(per, id)]].concat(bid ? [["DEL", REFK(bid.ref)]] : [])); return json({ ok: true }); }
-  const [raw] = await redis([["HGET", H(per), id]]); const bid = parse(raw); if (!bid) return json({ ok: false, reason: "not-found" }, 404);
+  if (action === "shot") {
+    const pid = String(b.payId || ""); if (!/^upi_[a-z0-9]{8}$/.test(pid)) return json({ ok: false, reason: "bad-id" }, 400);
+    const [s] = await redis([["GET", SHOT(per, id, pid)]]); return s ? json({ ok: true, shot: s }) : json({ ok: false, reason: "not-found" }, 404);
+  }
+  const [raw] = await redis([["HGET", H(per), id]]); const bid = parse(raw);
+  if (action === "delete") {
+    const dels = [["HDEL", H(per), id], ["DEL", LOGO(per, id)]];
+    if (bid) { dels.push(["DEL", REFK(bid.ref)]); for (const p of bid.payments || []) if (p.method === "upi") dels.push(["DEL", SHOT(per, id, p.id)]); }
+    await redis(dels); return json({ ok: true });
+  }
+  if (!bid) return json({ ok: false, reason: "not-found" }, 404);
+  if (action === "approve-pay" || action === "reject-pay") {
+    const p = (bid.payments || []).find(x => x.id === String(b.payId || "")); if (!p) return json({ ok: false, reason: "not-found" }, 404);
+    const was = p.status; p.status = action === "approve-pay" ? "approved" : "rejected"; p.reviewedAt = now;
+    if (p.status === "rejected" && p.utr) await redis([["DEL", UTRK(p.utr)]]);   // a rejected UTR can be submitted again after correction
+    settle(bid); await redis([["HSET", H(per), id, JSON.stringify(bid)]]);
+    if (p.status === "approved" && was !== "approved") {
+      const first = bid.payments.filter(x => x.status === "approved").length === 1;
+      await feed({ type: first ? "new" : "raise", business: bid.business, category: bid.category, amount: p.amount, total: bid.total, period: per, rank: await rankOf(per, id) });
+    }
+    return json({ ok: true, bid: ownerView(bid) });
+  }
   if (action === "hide") bid.hidden = true; else if (action === "unhide") bid.hidden = false;
   else if (action === "refunded") bid.refunded = !bid.refunded; else return json({ ok: false, reason: "unknown-action" }, 400);
   await redis([["HSET", H(per), id, JSON.stringify(bid)]]);
-  return json({ ok: true, bid });
+  return json({ ok: true, bid: ownerView(bid) });
 }
