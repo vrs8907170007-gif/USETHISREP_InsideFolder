@@ -9,8 +9,8 @@ document.documentElement.classList.add("js");
     ["Talk2Me", [["talk2me.html", "Talk2Me rooms"], ["talk2me.html#wisdom", "Daily Wisdom"]]],
     ["bookstore.html", "Bookstore"],
     ["numerology.html", "Numerology"],
-    ["ShopIndia", [["shopindia.html", "Buy & sell"], ["top-brands.html", "Top Brands · bid for #1"]]],
-    ["genxmall.html", "GenXMall"],
+    ["Shop", [["shopindia.html", "ShopIndia"], ["genxmall.html", "GenXMall"]]],
+    ["top-brands.html", "Top Brands"],
     ["contact.html", "Contact"],
   ];
 

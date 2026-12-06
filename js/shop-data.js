@@ -17,6 +17,34 @@ window.SHOPINDIA = (function(){
     { id: 'other',       name: 'Everything else',      icon: '📦' },
   ];
   const CONDITIONS = ['New', 'Like new', 'Good', 'Fair', 'For parts'];
+  // Top Brands (top-brands.html) has more categories than the marketplace: businesses and services as well as goods.
+  // Keep the ids in step with CATS in api/bids.mjs.
+  const BID_GROUPS = [
+    { name: 'Books & Authors', cats: [
+      { id: 'top-books', name: 'Top Books', icon: '📚' }, { id: 'publishers', name: 'Publishers & Bookstores', icon: '🏬' } ] },
+    { name: 'Food & Dining', cats: [
+      { id: 'restaurants', name: 'Restaurants', icon: '🍽️' }, { id: 'family-dining', name: 'Family Dining', icon: '👨‍👩‍👧' }, { id: 'tandoor', name: 'Tandoor & North Indian', icon: '🍢' },
+      { id: 'satvik-food', name: 'Pure Veg & Satvik Food', icon: '🥗' }, { id: 'cafes', name: 'Cafés & Bakeries', icon: '☕' }, { id: 'sweets', name: 'Sweets & Mithai', icon: '🍬' },
+      { id: 'catering', name: 'Catering', icon: '🍛' }, { id: 'tiffin', name: 'Cloud Kitchens & Tiffin', icon: '🥡' } ] },
+    { name: 'Clubs, Events & Weddings', cats: [
+      { id: 'clubs', name: 'Clubs & Lounges', icon: '🎶' }, { id: 'venues', name: 'Banquets & Event Venues', icon: '🏛️' }, { id: 'events', name: 'Event Management', icon: '🎪' },
+      { id: 'weddings', name: 'Wedding Services', icon: '💍' }, { id: 'music', name: 'DJs & Live Music', icon: '🎧' }, { id: 'photography', name: 'Photography & Video', icon: '📸' } ] },
+    { name: 'Spiritual & Satvik', cats: [
+      { id: 'rudraksh', name: 'Rudraksh & Gemstones', icon: '📿' }, { id: 'satvik-life', name: 'Satvik Living', icon: '🌿' }, { id: 'pooja', name: 'Pooja Samagri & Idols', icon: '🪔' },
+      { id: 'astrology', name: 'Astrology & Numerology', icon: '🔢' }, { id: 'yoga', name: 'Yoga & Meditation', icon: '🧘' }, { id: 'ayurveda', name: 'Ayurveda & Wellness', icon: '🌱' },
+      { id: 'vastu', name: 'Vastu & Feng Shui', icon: '🧭' }, { id: 'pilgrimage', name: 'Pilgrimage & Yatra Tours', icon: '🛕' } ] },
+    { name: 'Stay & Travel', cats: [
+      { id: 'hotels', name: 'Hotels & Resorts', icon: '🏨' }, { id: 'homestays', name: 'Homestays & Farmhouses', icon: '🏡' }, { id: 'travel', name: 'Travel & Tours', icon: '✈️' },
+      { id: 'cabs', name: 'Cabs & Self-drive', icon: '🚕' } ] },
+    { name: 'Health & Beauty', cats: [
+      { id: 'gyms', name: 'Gyms & Fitness', icon: '🏋️' }, { id: 'salons', name: 'Salons & Spa', icon: '💇' }, { id: 'clinics', name: 'Clinics & Diagnostics', icon: '🩺' } ] },
+    { name: 'Home, Work & Services', cats: [
+      { id: 'real-estate', name: 'Real Estate', icon: '🏢' }, { id: 'interiors', name: 'Interior Design', icon: '🛋️' }, { id: 'home-services', name: 'Home Services & Repairs', icon: '🔧' },
+      { id: 'packers', name: 'Packers & Movers', icon: '📦' }, { id: 'education', name: 'Education & Coaching', icon: '🎓' }, { id: 'finance', name: 'CA, Tax & Finance', icon: '📊' },
+      { id: 'legal', name: 'Lawyers & Legal', icon: '⚖️' }, { id: 'digital', name: 'Digital Marketing & IT', icon: '💡' }, { id: 'printing', name: 'Printing & Gifting', icon: '🎁' } ] },
+    { name: 'Shopping', cats: null },   // filled with the marketplace categories + Jewellery below
+  ];
+  const HOUSE = { business: 'Sanatani V', tagline: 'Numerology readings, Life Blueprints and books by Vishal Singh', website: 'numerology.html', more: 'bookstore.html', logo: 'assets/brand/sanatani-v-emblem.webp' };
   const OWNER_WA = '919136540798', OWNER_PHONE = '+91 91365 40798';
   const ABT = 'Bose / Abt Electronics', EVO = 'evo India', ACI = 'Autocar India';
 
@@ -99,7 +127,9 @@ window.SHOPINDIA = (function(){
     },
   ];
 
+  BID_GROUPS[BID_GROUPS.length - 1].cats = CATEGORIES.concat([{ id: 'jewellery', name: 'Jewellery', icon: '💎' }]);
+  const BID_CATEGORIES = BID_GROUPS.flatMap(g => g.cats.map(c => ({ ...c, group: g.name })));
   const inr = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
-  const cat = (id) => CATEGORIES.find(c => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
-  return { CATEGORIES, CONDITIONS, SPONSORED, OWNER_WA, OWNER_PHONE, inr, cat };
+  const cat = (id) => CATEGORIES.find(c => c.id === id) || BID_CATEGORIES.find(c => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
+  return { CATEGORIES, CONDITIONS, SPONSORED, OWNER_WA, OWNER_PHONE, BID_GROUPS, BID_CATEGORIES, HOUSE, inr, cat };
 })();

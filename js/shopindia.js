@@ -65,7 +65,7 @@
     if (!topBrands) return; const c = F.cat.value;
     const L = c ? (topBrands.top[c] || []).map(b => ({ ...b, cat: c })) : S.CATEGORIES.flatMap(k => (topBrands.top[k.id] || []).slice(0, 1).map(b => ({ ...b, cat: k.id })));
     $('topbrands').hidden = !L.length;
-    $('shTop').innerHTML = L.map(b => `<a class="tb-mini" href="${b.website ? esc(b.website) : 'https://wa.me/' + esc(String(b.phone || '').replace(/\D/g, '').replace(/^(\d{10})$/, '91$1'))}" target="_blank" rel="noopener sponsored"><span class="lab">Sponsored</span><span class="rk">#${b.rank}</span>${b.hasLogo ? `<img src="/api/bids?logo=${b.id}&p=${topBrands.period}" alt="">` : `<span class="lg">${S.cat(b.cat).icon}</span>`}<span style="min-width:0;"><b>${esc(b.business)}</b><span class="tg">${esc(S.cat(b.cat).name)}${b.tagline ? ' · ' + esc(b.tagline) : ''}</span></span></a>`).join('');
+    $('shTop').innerHTML = L.map(b => `<a class="tb-mini" href="${b.website ? esc(b.website) : 'https://wa.me/' + esc(String(b.phone || '').replace(/\D/g, '').replace(/^(\d{10})$/, '91$1'))}" target="_blank" rel="noopener sponsored"><span class="lab">Sponsored</span><span class="rk">#${b.pos || b.rank + 1}</span>${b.hasLogo ? `<img src="/api/bids?logo=${b.id}&p=${topBrands.period}" alt="">` : `<span class="lg">${S.cat(b.cat).icon}</span>`}<span style="min-width:0;"><b>${esc(b.business)}</b><span class="tg">${esc(S.cat(b.cat).name)}${b.tagline ? ' · ' + esc(b.tagline) : ''}</span></span></a>`).join('');
   }
   [F.cat].forEach(el => el.addEventListener('change', drawTop));
   $('shCats').addEventListener('click', () => setTimeout(drawTop, 0));

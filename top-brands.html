@@ -51,6 +51,38 @@
   .tb-hint{ font-size:13.5px; color:var(--gold); }
   .tb-ok{ border:1px solid #2f9e6a; background:rgba(47,158,106,.1); border-radius:12px; padding:16px; }
   .tb-ok code{ font-size:20px; font-weight:800; letter-spacing:.06em; color:#58d39a; }
+  .tb-books{ display:grid; grid-auto-flow:column; grid-auto-columns:78px; gap:10px; overflow-x:auto; margin-top:10px; padding-bottom:6px; }
+  .tb-books a{ display:block; color:var(--ivory); font-size:10.5px; line-height:1.25; }
+  .tb-books img{ width:78px; aspect-ratio:2/3; object-fit:cover; border-radius:6px; border:1px solid var(--line); display:block; margin-bottom:4px; background:#0b0c11; }
+  .tb-books span{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .tb-table{ table-layout:fixed; }
+  .tb-table th:nth-child(1){ width:58px; } .tb-table th:nth-child(3){ width:120px; } .tb-table th:nth-child(4){ width:150px; }
+  .tb-table td{ overflow:hidden; word-wrap:break-word; }
+  @media (max-width:600px){ .tb-table th:nth-child(1){ width:40px; } .tb-table th:nth-child(3){ width:78px; } .tb-table th:nth-child(4){ width:104px; } .tb-table td, .tb-table th{ padding:10px 4px; font-size:13px; } .tb-table .btn{ white-space:normal; line-height:1.2; } }
+  .tb-books{ max-width:100%; }
+  /* v53: live, busy page */
+  .tb-livebadge{ display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px; background:rgba(224,86,47,.16); border:1px solid rgba(224,86,47,.5); color:#FFB59A; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:14px; }
+  .tb-dot{ width:8px; height:8px; border-radius:50%; background:#FF5A36; box-shadow:0 0 0 0 rgba(255,90,54,.7); animation:tbpulse 1.6s infinite; }
+  @keyframes tbpulse{ 0%{ box-shadow:0 0 0 0 rgba(255,90,54,.7);} 70%{ box-shadow:0 0 0 10px rgba(255,90,54,0);} 100%{ box-shadow:0 0 0 0 rgba(255,90,54,0);} }
+  .tb-ticker{ overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:rgba(224,86,47,.07); white-space:nowrap; }
+  .tb-ticker .tr{ display:inline-block; padding:11px 0; animation:tbscroll 70s linear infinite; font-size:13.5px; }
+  .tb-ticker:hover .tr{ animation-play-state:paused; }
+  .tb-ticker span{ margin:0 26px; color:var(--ivory); } .tb-ticker span b{ color:var(--gold); }
+  @keyframes tbscroll{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+  @media (prefers-reduced-motion:reduce){ .tb-ticker .tr{ animation:none; } .tb-dot{ animation:none; } }
+  .tb-stats{ display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
+  @media (max-width:900px){ .tb-stats{ grid-template-columns:repeat(3,1fr); } } @media (max-width:480px){ .tb-stats{ grid-template-columns:repeat(2,1fr); } }
+  .tb-stats div{ border:1px solid var(--line); border-radius:14px; padding:14px; background:rgba(255,255,255,.03); }
+  .tb-stats b{ display:block; font-family:var(--font-display); font-size:26px; color:var(--gold); }
+  .tb-stats span{ font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ivory-dim); }
+  .tb-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; }
+  .tb-tile{ text-align:left; border:1px solid var(--line); border-radius:14px; padding:14px; background:rgba(255,255,255,.025); color:var(--ivory); cursor:pointer; font:inherit; transition:border-color .2s, transform .2s; }
+  .tb-tile:hover{ border-color:var(--shop); transform:translateY(-2px); }
+  .tb-tile .nm{ font-weight:700; font-size:14px; } .tb-tile .gp{ font-size:11px; color:var(--ivory-dim); text-transform:uppercase; letter-spacing:.06em; }
+  .tb-tile .lead{ font-size:12.5px; margin-top:8px; color:var(--ivory-dim); } .tb-tile .lead b{ color:var(--ivory); }
+  .tb-pips{ display:flex; gap:4px; margin-top:9px; } .tb-pips i{ flex:1; height:6px; border-radius:3px; background:rgba(255,255,255,.1); } .tb-pips i.h{ background:#7A4FE0; } .tb-pips i.on{ background:var(--shop); }
+  .tb-tile .cta{ font-size:12px; color:var(--shop); margin-top:8px; font-weight:700; }
+  .tb-flash{ animation:tbflash 1.2s ease; } @keyframes tbflash{ 0%{ background:rgba(224,86,47,.35);} 100%{ background:transparent;} }
 </style>
 </head>
 <body class="shop">
@@ -58,18 +90,36 @@
 <section class="sh-hero">
   <div class="glow"></div>
   <div class="shell">
+    <div class="tb-livebadge reveal"><span class="tb-dot"></span> Live bidding · outbid instantly</div>
     <div class="eyebrow reveal"><a href="shopindia.html" style="color:inherit;">ShopIndia</a> · Top Brands</div>
-    <h1 class="reveal">Put your brand at the top</h1>
-    <p class="reveal">Every category on ShopIndia has 3 Top Brand spots. Bidding is open: everyone can see the bids, and the highest bid each month takes spot #1. Minimum bid ₹999.</p>
+    <h1 class="reveal">Get your brand in the Top 10</h1>
+    <p class="reveal">Restaurants, clubs, tandoor, Rudraksh, Satvik living, Top Books and 50+ more categories each have a <b>Top 10</b>. #1 is our own brand, Sanatani V; spots #2 to #10 go to the highest bidders. <b>Outbid anyone and take their spot the moment your payment is confirmed.</b> Bids are open, so everyone sees them. Minimum bid ₹999, pay by UPI or card.</p>
     <div class="reveal" style="margin-top:18px; font-size:14px; color:var(--ivory-dim);" id="tbClose">Loading bidding period…</div>
     <div class="tb-count reveal" id="tbCount"></div>
     <div class="sh-cta reveal"><a class="btn btn-accent" href="#bid">Place a bid</a><a class="btn" href="#board">See the bids</a><a class="btn" href="#raise">Raise my bid</a></div>
   </div>
 </section>
 
+<div class="tb-ticker" aria-label="Live bidding updates"><div class="tr" id="ticker"></div></div>
+
+<section class="section" style="padding-top:34px; padding-bottom:10px;">
+  <div class="shell">
+    <div class="tb-stats reveal" id="tbStats"></div>
+  </div>
+</section>
+
+<section class="section" id="all" style="padding-top:20px; padding-bottom:20px;">
+  <div class="shell">
+    <div class="eyebrow reveal" style="margin-bottom:6px;">All categories · live right now <span style="color:var(--ivory-dim); text-transform:none; letter-spacing:0;">· updates every 30 seconds</span></div>
+    <h2 class="reveal" style="font-size:clamp(26px,3vw,36px); margin-bottom:6px;">Pick a category, take a spot</h2>
+    <p class="reveal" style="color:var(--ivory-dim); font-size:14px; margin-bottom:16px;"><span style="color:#7A4FE0;">■</span> #1 Sanatani V &nbsp; <span style="color:var(--shop);">■</span> taken &nbsp; <span style="color:rgba(255,255,255,.3);">■</span> open</p>
+    <div class="tb-grid" id="tbGrid"></div>
+  </div>
+</section>
+
 <section class="section" id="live" style="padding-bottom:20px;">
   <div class="shell">
-    <div class="eyebrow reveal" style="margin-bottom:6px;">Top Brands this month · Sponsored · Paid placement</div>
+    <div class="eyebrow reveal" style="margin-bottom:6px;">Top Brands right now · #1 our own brand · #2–#10 Sponsored · Paid placement</div>
     <h2 class="reveal" style="font-size:clamp(26px,3vw,36px); margin-bottom:18px;" id="liveTitle">This month's Top Brands</h2>
     <div id="liveWrap"></div>
   </div>
@@ -86,8 +136,8 @@
 
 <section class="section" id="board" style="padding-top:20px;">
   <div class="shell">
-    <div class="eyebrow reveal" style="margin-bottom:6px;">Open bids</div>
-    <h2 class="reveal" style="font-size:clamp(26px,3vw,36px); margin-bottom:18px;" id="boardTitle">Bids for next month</h2>
+    <div class="eyebrow reveal" style="margin-bottom:6px;">Top 10 by category · open bids</div>
+    <h2 class="reveal" style="font-size:clamp(26px,3vw,36px); margin-bottom:18px;" id="boardTitle">Live Top 10</h2>
     <div class="tb-tabs reveal" id="boardTabs" role="group" aria-label="Category"></div>
     <div id="boardWrap" class="reveal"></div>
   </div>
@@ -101,7 +151,7 @@
       <form class="tb-form" id="bidForm" novalidate>
         <select name="category" aria-label="Category"><option value="">Category you want to top *</option></select>
         <div class="tb-hint" id="bidHint"></div>
-        <input name="business" maxlength="60" placeholder="Business or brand name *" aria-label="Business or brand name">
+        <input name="business" maxlength="60" placeholder="Business, brand or book name *" aria-label="Business or brand name">
         <input name="tagline" maxlength="120" placeholder="One-line tagline (e.g. Certified pre-owned cars in Mumbai)" aria-label="Tagline">
         <div class="two">
           <input name="website" maxlength="200" placeholder="Website (https://…)" aria-label="Website">
@@ -122,7 +172,7 @@
           <label class="ck" style="color:var(--ivory);"><input type="radio" name="method" value="upi" checked> <span><b>UPI QR</b> (GPay, PhonePe, Paytm…): pay, then add the UTR and screenshot. Your bid counts once the payment is confirmed, usually within a day.</span></label>
           <label class="ck" style="color:var(--ivory);" id="cardOpt" hidden><input type="radio" name="method" value="card"> <span><b>Card / UPI / netbanking via Razorpay</b>: confirmed instantly.</span></label>
         </div>
-        <label class="ck"><input type="checkbox" name="agree"> I accept the Top Brands rules below, including that bids are paid now and refunded in full if they don't finish in the top 3. *</label>
+        <label class="ck"><input type="checkbox" name="agree"> I accept the Top Brands rules below, including that bids are paid now and refunded in full if they don't make the Top 10. *</label>
         <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;"><button class="btn btn-accent" type="submit" id="bidBtn">Continue to payment</button><span class="qa-msg" id="bidMsg" role="status"></span></div>
       </form>
       <div id="bidDone" hidden></div>
@@ -130,7 +180,7 @@
     <div class="reveal">
       <div class="card" style="padding:22px;" id="raise">
         <div class="eyebrow">Raise my bid</div>
-        <p class="sell-rules" style="margin-top:8px;">Enter the bid reference you got (BD-…). You can add ₹100 or more at any time before bidding closes, by UPI QR or card.</p>
+        <p class="sell-rules" style="margin-top:8px;">Enter the bid reference you got (BD-…). Add ₹100 or more at any time, by UPI QR or card, and move up the moment it's confirmed.</p>
         <form class="tb-form" id="raiseForm" novalidate style="margin-top:10px;">
           <input name="ref" maxlength="16" placeholder="BD-XXXXXXXX" aria-label="Bid reference" style="text-transform:uppercase;">
           <div id="raiseInfo" class="tb-hint"></div>
@@ -141,12 +191,12 @@
       <div class="card" style="padding:22px; margin-top:16px;">
         <div class="eyebrow">Top Brands rules</div>
         <ul class="sell-rules" style="padding-left:18px; margin-top:10px;">
-          <li><b>3 spots per category, for one calendar month.</b> Bids placed this month are for next month. Bidding closes at 11:59 pm IST on the last day of the month.</li>
-          <li><b>Open bids.</b> Everyone sees the businesses and amounts. The highest total paid ranks #1; on a tie, the business that reached the amount first ranks higher.</li>
-          <li><b>Pay to bid.</b> Pay by UPI QR (add the UTR and a screenshot; the bid counts once the payment is confirmed) or, where available, by card / netbanking (confirmed instantly). Raise it any time before the close by paying ₹100 or more.</li>
+          <li><b>A live Top 10 in every category.</b> #1 is our own brand, Sanatani V. Spots #2–#10 are the 9 paid spots. Bids count for the current calendar month; each month starts fresh at 12:00 am IST on the 1st.</li>
+          <li><b>Open bids.</b> Everyone sees the businesses and amounts. The highest confirmed total takes #2 (the top paid spot), the next #3, and so on to #10; on a tie, the one whose payment was confirmed first ranks higher.</li>
+          <li><b>Pay to bid.</b> Pay by UPI QR (add the UTR and a screenshot; the bid counts once the payment is confirmed) or, where available, by card / netbanking (confirmed instantly). Raise it any time by paying ₹100 or more.</li>
           <li><b>Only confirmed payments count.</b> Bids waiting for a payment check are shown as "payment being checked" and don't rank until confirmed.</li>
-          <li><b>The order is fixed for the month.</b> A higher bid placed during a month counts from the next month; it never moves this month's Top Brands.</li>
-          <li><b>Full refund if you don't make the top 3,</b> within 7 working days after bidding closes, to the same payment method.</li>
+          <li><b>Outbid instantly.</b> Anyone can outbid others at any time. The moment a higher payment is confirmed (card at once, UPI as soon as we check it), that business takes the higher spot and everyone below moves down one. Everyone sees the change in the live updates.</li>
+          <li><b>Full refund if you're not in the Top 10 when the month ends,</b> within 7 working days, to the same payment method. If you're outbid, raise your bid to win the spot back.</li>
           <li>Any lawful business can bid. Brands for anything ShopIndia doesn't allow (weapons, drugs, alcohol, tobacco, adult content, counterfeit goods) will be removed and refunded. ShopIndia may remove a misleading listing.</li>
           <li>Razorpay emails a payment receipt for every payment. For an invoice, email vsnonchalant@gmail.com with your bid reference.</li>
         </ul>
@@ -154,7 +204,7 @@
       <div class="card" style="padding:22px; margin-top:16px;" id="ranking">
         <div class="eyebrow">How ShopIndia ranks</div>
         <ol class="sell-rules" style="padding-left:18px; margin-top:10px;">
-          <li><b>Top Brands (paid placement):</b> the 3 spots at the top of a category, ordered by the amount paid, then by who paid first. Always labelled "Sponsored · Paid placement".</li>
+          <li><b>Top 10 in each category:</b> #1 is ShopIndia's own brand, Sanatani V (labelled "Featured · our own brand"). #2–#10 are paid placements, ordered by the amount paid, then by whose payment was confirmed first, and labelled "Sponsored · Paid placement".</li>
           <li><b>Sponsored listings:</b> items the site owner publishes, labelled "Sponsored", shown first.</li>
           <li><b>Everything else:</b> newest approved listing first, unless you sort by price. Sold items go to the end.</li>
         </ol>
@@ -185,9 +235,10 @@
 <script src="js/config.js"></script>
 <script src="js/backend.js"></script>
 <script src="js/card-pay.js"></script>
-<script src="js/shop-data.js?v=1"></script>
+<script src="js/catalog-data.js"></script>
+<script src="js/shop-data.js?v=2"></script>
 <script src="js/upi-proof.js?v=1"></script>
-<script src="js/top-brands.js?v=2"></script>
+<script src="js/top-brands.js?v=4"></script>
 <script src="js/stats.js?v=29" defer></script>
 </body>
 </html>
