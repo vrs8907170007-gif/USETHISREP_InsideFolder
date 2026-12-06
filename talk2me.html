@@ -118,6 +118,56 @@
     .bubble{ max-width:86%; }
   }
   .topic-chip{ cursor:pointer; background:none; font-family:var(--font-body); }
+
+  [hidden]{ display:none !important; }
+  /* ---- Daily Wisdom ---- */
+  .wz-head{ display:grid; grid-template-columns: 1fr 300px; gap:36px; align-items:center; margin-bottom:34px; }
+  @media (max-width:860px){ .wz-head{ grid-template-columns:1fr; } .wz-head video{ max-width:240px; order:-1; } }
+  .wz-head video{ width:100%; aspect-ratio:41/36; object-fit:cover; border-radius:16px; border:1px solid var(--line); background:#06070b; display:block; }
+  .wz-wrap{ max-width:780px; margin:0 auto; display:flex; flex-direction:column; gap:26px; }
+  .wz-post{ padding:28px 30px; }
+  .wz-post.latest{ border-color: rgba(212,175,106,.45); box-shadow:0 20px 60px rgba(212,175,106,.08); }
+  .wz-date{ font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ivory-dim); display:flex; gap:10px; align-items:center; }
+  .wz-today{ background:var(--gold); color:#0b0b10; padding:3px 9px; border-radius:999px; font-size:10.5px; }
+  .wz-post h3{ font-size:clamp(22px,2.6vw,30px); margin-top:10px; }
+  .wz-img{ width:100%; max-height:520px; object-fit:contain; background:#06070b; border-radius:12px; margin-top:16px; border:1px solid var(--line); }
+  .wz-text{ margin-top:14px; font-size:16px; line-height:1.75; color:var(--ivory); }
+  .wz-text p + p{ margin-top:12px; }
+  .wz-links{ margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:12.5px; }
+  .wz-links span{ color:var(--ivory-dim); margin-right:4px; }
+  .wz-links a{ border:1px solid var(--line); border-radius:999px; padding:5px 12px; }
+  .wz-links a:hover{ border-color:var(--gold); color:var(--gold); }
+  .wz-own{ display:flex; gap:8px; margin-top:16px; }
+  .wz-own .btn{ padding:7px 14px; font-size:11.5px; }
+  .wz-danger{ border-color: rgba(224,86,47,.6) !important; color: var(--flame) !important; }
+  .wz-disc{ margin-top:22px; border-top:1px solid var(--line); padding-top:18px; }
+  .wz-dh{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+  .wz-dh span{ color:var(--ivory-dim); margin-left:6px; }
+  .wz-none{ color:var(--ivory-dim); font-size:14px; }
+  .wz-c{ padding:12px 0; border-top:1px solid rgba(255,255,255,.05); }
+  .wz-c:first-of-type{ border-top:none; }
+  .wz-c.own{ background: rgba(212,175,106,.06); border-radius:10px; padding:12px 14px; }
+  .wz-ch{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:13.5px; }
+  .wz-badge{ font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; background:var(--gold); color:#0b0b10; padding:2px 7px; border-radius:999px; }
+  .wz-t{ color:var(--ivory-dim); font-size:12px; }
+  .wz-x{ margin-left:auto; background:none; border:1px solid rgba(224,86,47,.5); color:var(--flame); border-radius:999px; font-size:11px; padding:3px 10px; cursor:pointer; }
+  .wz-ct{ font-size:14.5px; line-height:1.6; margin-top:6px; color:var(--ivory); }
+  .wz-rbtn{ background:none; border:none; color:var(--violet); font-size:12.5px; font-weight:600; cursor:pointer; padding:6px 0 0; }
+  .wz-kids{ margin:8px 0 0 18px; padding-left:14px; border-left:2px solid var(--line); }
+  .wz-form{ margin-top:14px; display:flex; flex-direction:column; gap:10px; }
+  .wz-form input, .wz-form textarea, #wzCompose input, #wzCompose textarea, #wzLogin input{ width:100%; padding:12px 14px; border:1px solid var(--line); background:rgba(255,255,255,.03); border-radius:8px; font:inherit; font-size:14.5px; color:var(--ivory); }
+  .wz-form textarea{ min-height:84px; resize:vertical; }
+  .wz-fr{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .wz-fr .btn{ padding:9px 18px; font-size:12px; }
+  .wz-msg{ font-size:13px; color:var(--gold); }
+  .wz-asowner{ font-size:12.5px; color:var(--gold); }
+  .wz-foot{ text-align:center; margin-top:26px; font-size:12px; color:var(--ivory-dim); }
+  .wz-foot button{ background:none; border:none; color:var(--ivory-dim); text-decoration:underline; cursor:pointer; font-size:12px; }
+  #wzLogin, #wzOwnerBar{ max-width:780px; margin:18px auto 0; }
+  #wzCompose{ display:grid; gap:10px; }
+  #wzCompose textarea{ min-height:150px; }
+  .wz-grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:600px){ .wz-grid2{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -129,8 +179,52 @@
     <h1 class="reveal">Talk2Me</h1>
     <p class="reveal">A quiet corner of the site for registered visitors and friends to sit with me and talk — about consciousness, the Autobiography of God series, the ventures, or whatever's on your mind. Create a free account to message me privately or join an open room.</p>
     <div class="t2m-hero-cta reveal">
+      <a href="#wisdom" class="btn">Read Daily Wisdom</a>
       <a href="#room" class="btn btn-accent" id="heroCta">Join the room</a>
     </div>
+  </div>
+</section>
+
+<section class="section" id="wisdom">
+  <div class="shell">
+    <div class="wz-head">
+      <div>
+        <div class="eyebrow reveal">Daily Wisdom · Nonchalant</div>
+        <h2 class="reveal" style="font-size:clamp(30px,4vw,46px); margin-top:12px;">One note a day — and a conversation about it</h2>
+        <p class="reveal" style="color:var(--ivory-dim); font-size:16px; margin-top:14px; max-width:56ch;">The short wisdom notes I share every day on Instagram, Facebook, YouTube, X and LinkedIn, collected here. Read today's note, add your thoughts, and reply to each other. No account needed — just your name.</p>
+        <p class="reveal" style="font-size:12.5px; color:var(--ivory-dim); margin-top:12px;">Please keep it kind. I read every comment and may remove anything off-topic, abusive or promotional.</p>
+      </div>
+      <video class="reveal" src="assets/brand/nonchalant-intro.mp4" poster="assets/brand/nonchalant-intro-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Nonchalant logo animation"></video>
+    </div>
+    <div class="wz-wrap" id="wisdomList" aria-live="polite"><p class="wz-none" style="text-align:center;">Loading today's note…</p></div>
+
+    <div id="wzOwnerBar" class="card" hidden>
+      <div class="eyebrow">Owner mode</div>
+      <h3 id="wzComposeTitle" style="font-size:22px; margin:10px 0 14px;">Post today's note</h3>
+      <form id="wzCompose" novalidate>
+        <input type="hidden" name="id_">
+        <div class="wz-grid2"><input name="title" maxlength="140" placeholder="Title (e.g. the first line of today's post)" aria-label="Title"><input name="date" type="date" aria-label="Date"></div>
+        <textarea name="text" maxlength="4000" placeholder="The note, as posted on social media" aria-label="Note text"></textarea>
+        <input name="image" maxlength="400" placeholder="Image (optional): https:// link or assets/… path" aria-label="Image link">
+        <div class="wz-grid2">
+          <input name="l_instagram" placeholder="Instagram post link (optional)" aria-label="Instagram link">
+          <input name="l_facebook" placeholder="Facebook post link (optional)" aria-label="Facebook link">
+          <input name="l_youtube" placeholder="YouTube link (optional)" aria-label="YouTube link">
+          <input name="l_x" placeholder="X post link (optional)" aria-label="X link">
+          <input name="l_linkedin" placeholder="LinkedIn post link (optional)" aria-label="LinkedIn link">
+          <input name="l_threads" placeholder="Threads link (optional)" aria-label="Threads link">
+        </div>
+        <div class="wz-fr"><button class="btn btn-accent" type="submit">Publish note</button><span style="font-size:12.5px; color:var(--ivory-dim);">In owner mode every comment shows a Delete button, and your replies show as “Author”.</span></div>
+      </form>
+      <div class="notice" id="wzOwnerMsg" style="display:none; margin-top:12px;"></div>
+    </div>
+
+    <form id="wzLogin" class="card" hidden novalidate>
+      <div class="eyebrow">Owner sign in</div>
+      <input id="wzPass" type="password" autocomplete="current-password" placeholder="Owner password" aria-label="Owner password" style="margin-top:12px;">
+      <div class="wz-fr" style="margin-top:10px;"><button class="btn btn-accent" type="submit">Enter owner mode</button><span class="wz-msg" id="wzLoginMsg"></span></div>
+    </form>
+    <div class="wz-foot"><button type="button" id="wzOwnerLink">Owner</button></div>
   </div>
 </section>
 
@@ -240,6 +334,7 @@
 <script src="js/backend.js"></script>
 <script src="js/shell.js"></script>
 <script src="js/talk2me.js"></script>
+<script src="js/wisdom.js?v=1"></script>
 <script src="js/stats.js?v=29" defer></script>
 </body>
 </html>

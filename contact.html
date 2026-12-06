@@ -43,16 +43,32 @@
   input, select, textarea{ width:100%; padding:13px 15px; border:1px solid var(--line); background: rgba(255,255,255,0.03); border-radius:8px; font-family:var(--font-body); font-size:14.5px; color:var(--ivory); }
   input:focus, select:focus, textarea:focus{ outline:2px solid var(--gold); outline-offset:1px; border-color: transparent; }
   .confirm-box{ display:none; border:1px solid var(--gold); background: rgba(212,175,106,0.14); border-radius:10px; padding:20px; margin-top:20px; font-size:13.5px; color:var(--gold); }
+  .social-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  @media (max-width:860px){ .social-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:480px){ .social-grid{ grid-template-columns:1fr; } }
+  .soc{ display:block; border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:rgba(255,255,255,0.02); transition:border-color .2s, transform .2s; }
+  .soc:hover{ border-color:var(--gold); transform:translateY(-2px); }
+  .soc .k{ font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); }
+  .soc .v{ font-size:14px; font-weight:600; color:var(--ivory); margin-top:4px; word-break:break-word; }
+  .soc .d{ font-size:12px; color:var(--ivory-dim); margin-top:3px; }
+  .connect-wrap{ display:grid; grid-template-columns: 1fr 340px; gap:40px; align-items:start; }
+  @media (max-width:960px){ .connect-wrap{ grid-template-columns:1fr; } }
+  .poster-card img{ width:100%; border-radius:12px; border:1px solid var(--line); display:block; }
+  .con-hero .shell{ display:flex; align-items:center; justify-content:space-between; gap:28px; }
+  .con-hero .me{ width:150px; height:150px; flex-shrink:0; }
+  @media (max-width:600px){ .con-hero .me{ width:96px; height:96px; } }
 </style>
 </head>
 <body>
 
 <section class="con-hero">
   <div class="glow"></div>
-  <div class="shell">
+  <div class="shell"><div>
     <div class="eyebrow reveal">Get In Touch</div>
     <h1 class="reveal">Contact</h1>
     <p class="reveal" style="max-width:60ch; margin-top:16px; color:var(--ivory-dim); font-size:16.5px;">For collaborations, bookings, press, or just to say hello — reach me directly.</p>
+  </div>
+    <img class="me reveal" src="assets/brand/vishal-round.webp" alt="Vishal R. Singh" width="150" height="150">
   </div>
 </section>
 
@@ -66,20 +82,20 @@
           <div><a href="mailto:vsnonchalant@gmail.com">vsnonchalant@gmail.com</a><div class="sub">Email — general enquiries</div></div>
         </div>
         <div class="contact-line">
-          <div class="icon">☎</div>
-          <div><a href="tel:+918369578225">+91 83695 78225</a><div class="sub">Primary phone</div></div>
+          <div class="icon">✉</div>
+          <div><a href="mailto:p.svishal@gmail.com">p.svishal@gmail.com</a><div class="sub">Email — alternate</div></div>
         </div>
         <div class="contact-line">
           <div class="icon">☎</div>
-          <div><a href="tel:+919136540798">+91 91365 40798</a><div class="sub">Alternate phone</div></div>
+          <div><a href="tel:+919136540798">+91 91365 40798</a><div class="sub">Phone &amp; WhatsApp — official</div></div>
+        </div>
+        <div class="contact-line">
+          <div class="icon">☎</div>
+          <div><a href="tel:+918369578225">+91 83695 78225</a><div class="sub">Phone &amp; WhatsApp — personal</div></div>
         </div>
         <div class="contact-line">
           <div class="icon">✆</div>
-          <div><a href="https://wa.me/918369578225?text=Hi%20Vishal%2C%20I%20found%20you%20through%20your%20website." target="_blank" rel="noopener">Chat on WhatsApp</a><div class="sub">Fastest reply</div></div>
-        </div>
-        <div class="contact-line">
-          <div class="icon">in</div>
-          <div><a href="https://linkedin.com/in/nonchalantvs" target="_blank" rel="noopener">linkedin.com/in/nonchalantvs</a><div class="sub">LinkedIn</div></div>
+          <div><a href="https://wa.me/919136540798?text=Hi%20Vishal%2C%20I%20found%20you%20through%20your%20website." target="_blank" rel="noopener">WhatsApp — official</a> · <a href="https://wa.me/918369578225?text=Hi%20Vishal%2C%20I%20found%20you%20through%20your%20website." target="_blank" rel="noopener">personal</a><div class="sub">Fastest reply</div></div>
         </div>
       </div>
 
@@ -118,6 +134,8 @@
             <option>Pandora City enquiry</option>
             <option>Forever FYRE enquiry</option>
             <option>Books</option>
+            <option>Numerology reading</option>
+            <option>ShopIndia / GenXMall</option>
             <option>Press or collaboration</option>
             <option>Something else</option>
           </select></div>
@@ -130,6 +148,38 @@
         <button class="btn btn-accent" style="width:100%; justify-content:center;" id="contactSend" type="submit">Send message</button>
         <div class="notice" id="contactResult" style="display:none;"></div>
       </form>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="connect" style="padding-top:0;">
+  <div class="shell connect-wrap">
+    <div>
+      <div class="eyebrow reveal">Connect · Follow · Explore</div>
+      <h2 class="reveal" style="font-size:clamp(26px,3.4vw,38px); margin:12px 0 22px;">Every handle, in one place</h2>
+      <div class="social-grid reveal">
+        <a class="soc" href="https://www.facebook.com/p.svishal" target="_blank" rel="noopener"><div class="k">Facebook</div><div class="v">facebook.com/p.svishal</div><div class="d">Personal</div></a>
+        <a class="soc" href="https://www.facebook.com/tipsymonkeeofficial" target="_blank" rel="noopener"><div class="k">Facebook</div><div class="v">facebook.com/tipsymonkeeofficial</div><div class="d">Tipsy Monkee</div></a>
+        <a class="soc" href="https://www.instagram.com/p.svishal" target="_blank" rel="noopener"><div class="k">Instagram</div><div class="v">instagram.com/p.svishal</div><div class="d">Personal</div></a>
+        <a class="soc" href="https://www.instagram.com/tipsy_monkee" target="_blank" rel="noopener"><div class="k">Instagram</div><div class="v">instagram.com/tipsy_monkee</div><div class="d">Tipsy Monkee</div></a>
+        <a class="soc" href="https://www.youtube.com/@vsnonchalant" target="_blank" rel="noopener"><div class="k">YouTube</div><div class="v">youtube.com/@vsnonchalant</div><div class="d">Nonchalant · V Blog</div></a>
+        <a class="soc" href="https://x.com/nonchalantvs" target="_blank" rel="noopener"><div class="k">X / Twitter</div><div class="v">x.com/nonchalantvs</div><div class="d">Daily wisdom</div></a>
+        <a class="soc" href="https://www.linkedin.com/in/nonchalantvs" target="_blank" rel="noopener"><div class="k">LinkedIn</div><div class="v">linkedin.com/in/nonchalantvs</div><div class="d">Career &amp; work</div></a>
+        <a class="soc" href="https://www.amazon.com/author/sanataniv" target="_blank" rel="noopener"><div class="k">Amazon Author</div><div class="v">amazon.com/author/sanataniv</div><div class="d">Sanatani V</div></a>
+        <a class="soc" href="https://www.amazon.com/author/vishalsinghsanatani" target="_blank" rel="noopener"><div class="k">Amazon Author</div><div class="v">amazon.com/author/vishalsinghsanatani</div><div class="d">Vishal Singh Sanatani</div></a>
+        <a class="soc" href="https://www.amazon.com/author/sanatanguruvishalsingh" target="_blank" rel="noopener"><div class="k">Amazon Author</div><div class="v">amazon.com/author/sanatanguruvishalsingh</div><div class="d">Sanatan Guru Vishal Singh</div></a>
+        <a class="soc" href="index.html"><div class="k">Website</div><div class="v">vsofficial.vercel.app</div><div class="d">Official website</div></a>
+        <a class="soc" href="numerology.html"><div class="k">Numerology</div><div class="v">vsofficial.vercel.app/numerology.html</div><div class="d">Readings &amp; Life Blueprint</div></a>
+        <a class="soc" href="bookstore.html"><div class="k">Bookstore</div><div class="v">vsofficial.vercel.app/bookstore.html</div><div class="d">Signed copies, 40% off in India</div></a>
+        <a class="soc" href="talk2me.html#wisdom"><div class="k">Daily Wisdom</div><div class="v">Talk2Me · Daily Wisdom</div><div class="d">Read &amp; join the discussion</div></a>
+        <a class="soc" href="https://wa.me/919136540798" target="_blank" rel="noopener"><div class="k">WhatsApp — official</div><div class="v">+91 91365 40798</div><div class="d">Business &amp; consulting</div></a>
+        <a class="soc" href="https://wa.me/918369578225" target="_blank" rel="noopener"><div class="k">WhatsApp — personal</div><div class="v">+91 83695 78225</div><div class="d">Personal</div></a>
+      </div>
+    </div>
+    <div class="poster-card reveal">
+      <img src="assets/brand/sanatani-v-awakening-poster.webp" alt="Sanatani V — To know yourself truly is Awakening. Poster with all of Vishal's social handles and WhatsApp numbers" loading="lazy" width="1024" height="1536">
+      <a class="btn" href="assets/brand/sanatani-v-awakening-poster.jpg" download style="width:100%; justify-content:center; margin-top:12px; font-size:12px;">Download the poster</a>
     </div>
   </div>
 </section>

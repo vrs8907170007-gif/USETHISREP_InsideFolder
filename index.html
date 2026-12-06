@@ -210,8 +210,51 @@
         </div>
       </article>
 
+      <article class="ocard card reveal">
+        <a class="ocard-video" href="talk2me.html#wisdom" aria-label="Open Daily Wisdom"><img src="assets/brand/nonchalant-cover.webp" alt="" loading="lazy" style="object-position:center 45%;"><div class="clip-label">Daily Wisdom</div></a>
+        <div class="ocard-body">
+          <div class="eyebrow">10 · Daily notes</div>
+          <h3>Daily Wisdom</h3>
+          <p>The short notes I share on social media every day, in one place, with a discussion thread under each.</p>
+          <a href="talk2me.html#wisdom" class="go">Read today's note →</a>
+        </div>
+      </article>
+
+      <article class="ocard card reveal">
+        <a class="ocard-video" href="shopindia.html" aria-label="Open ShopIndia and GenXMall"><div class="ocard-glyph" aria-hidden="true">🛍️</div><div class="clip-label">Coming soon</div></a>
+        <div class="ocard-body">
+          <div class="eyebrow">11 · Coming soon</div>
+          <h3>ShopIndia &amp; GenXMall</h3>
+          <p>Two new shopping platforms in the works. Join the early list on either page.</p>
+          <a href="shopindia.html" class="go">ShopIndia →</a> &nbsp; <a href="genxmall.html" class="go">GenXMall →</a>
+        </div>
+      </article>
+
     </div>
   </div>
+</section>
+
+<section class="section-tight brand-band" aria-label="Sanatani V with Nonchalant">
+  <style>
+    .brand-band .bb{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    @media (max-width:700px){ .brand-band .bb{ grid-template-columns:1fr; } }
+    .brand-band figure{ margin:0; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#06070b; position:relative; }
+    .brand-band video{ width:100%; aspect-ratio:41/36; object-fit:cover; display:block; }
+    .brand-band figcaption{ position:absolute; left:14px; top:12px; font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); background:rgba(6,7,11,.6); padding:5px 9px; border-radius:999px; }
+  </style>
+  <div class="shell">
+    <div class="eyebrow reveal" style="text-align:center;">Presented by Sanatani V · with Nonchalant</div>
+    <div class="bb reveal" style="margin-top:18px;">
+      <figure><video src="assets/brand/sanatani-v-intro.mp4" poster="assets/brand/sanatani-v-intro-poster.jpg" muted loop playsinline preload="none" aria-label="Sanatani V logo animation"></video><figcaption>Presented by</figcaption></figure>
+      <figure><video src="assets/brand/nonchalant-intro.mp4" poster="assets/brand/nonchalant-intro-poster.jpg" muted loop playsinline preload="none" aria-label="Nonchalant logo animation"></video><figcaption>With</figcaption></figure>
+    </div>
+  </div>
+  <script>
+    (function(){ var vs=document.querySelectorAll('.brand-band video'); if(!('IntersectionObserver' in window)) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); } else v.pause(); }); },{threshold:.35});
+      vs.forEach(function(v){ io.observe(v); }); })();
+  </script>
 </section>
 
 <section class="quote-band section-tight">

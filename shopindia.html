@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopIndia — Coming soon · Vishal Singh</title>
+<meta name="description" content="ShopIndia is coming soon from Vishal Singh. Join the early list to hear first when it opens.">
+<meta name="theme-color" content="#0B0D12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vishal Singh">
+<meta property="og:title" content="ShopIndia — Coming soon · Vishal Singh">
+<meta property="og:description" content="ShopIndia is coming soon from Vishal Singh. Join the early list to hear first when it opens.">
+<meta property="og:image" content="https://vsofficial.vercel.app/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="css/base.css">
+<style>
+  body{ --accent:#E0562F; }
+  .cs-hero{ position:relative; overflow:hidden; padding:96px 0 70px; border-bottom:1px solid var(--line); text-align:center; }
+  .cs-hero .glow{ width:720px; height:720px; background:var(--flame); top:-360px; left:50%; transform:translateX(-50%); }
+  .cs-badge{ display:inline-block; font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#0b0b10; background:#E0562F; padding:7px 14px; border-radius:999px; }
+  .cs-hero h1{ font-size:clamp(44px,7vw,92px); margin-top:18px; }
+  .cs-hero .em{ font-size:56px; }
+  .cs-hero p{ max-width:58ch; margin:18px auto 0; color:var(--ivory-dim); font-size:17px; }
+  .cs-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  @media (max-width:860px){ .cs-grid{ grid-template-columns:1fr; } }
+  .cs-pt p{ margin-top:10px; color:var(--ivory-dim); font-size:14.5px; }
+  .cs-form{ max-width:560px; margin:0 auto; border:1px solid var(--line); border-radius:16px; padding:30px; background:linear-gradient(180deg,var(--stage-2),var(--stage-3)); }
+  .cs-form input{ width:100%; padding:13px 15px; border:1px solid var(--line); background:rgba(255,255,255,.03); border-radius:8px; font:inherit; color:var(--ivory); margin-top:10px; }
+  .cs-form input:focus{ outline:2px solid #E0562F; border-color:transparent; }
+</style>
+</head>
+<body>
+
+<section class="cs-hero">
+  <div class="glow"></div>
+  <div class="shell">
+    <div class="em reveal" aria-hidden="true">🛍️</div>
+    <span class="cs-badge reveal">Coming soon</span>
+    <h1 class="reveal">ShopIndia</h1>
+    <div class="eyebrow reveal" style="margin-top:10px;">From India, for India</div>
+    <p class="reveal">A new online shopping platform from Vishal Singh is on its way. Join the early list and you will hear first when the doors open.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="cs-grid"><div class="card cs-pt reveal"><div class="eyebrow" style="font-size:11px;">What it is</div><p>An online store bringing products from across India to one place, for shoppers in India.</p></div><div class="card cs-pt reveal"><div class="eyebrow" style="font-size:11px;">Who it is for</div><p>Shoppers who want good products at fair prices, and Indian sellers and makers who want to reach them.</p></div><div class="card cs-pt reveal"><div class="eyebrow" style="font-size:11px;">When</div><p>Launch date coming soon. Early-list members are told first.</p></div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="shell">
+    <form class="cs-form reveal" id="csForm" novalidate>
+      <div class="eyebrow">Early list</div>
+      <h3 style="font-size:24px; margin-top:10px;">Be the first to know when ShopIndia opens</h3>
+      <input id="csName" type="text" placeholder="Your name" autocomplete="name" aria-label="Your name">
+      <input id="csEmail" type="email" placeholder="you@email.com" autocomplete="email" aria-label="Email">
+      <input id="csPhone" type="tel" placeholder="WhatsApp number (optional)" autocomplete="tel" aria-label="WhatsApp number">
+      <input class="hp-field" id="csHoney" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-accent" id="csSend" type="submit" style="width:100%; justify-content:center; margin-top:16px;">Join the early list</button>
+      <div class="notice" id="csResult" style="display:none;"></div>
+      <p style="font-size:12.5px; color:var(--ivory-dim); margin-top:14px;">Questions or partnership interest? <a href="contact.html?reason=ShopIndia" style="color:#E0562F;">Write to me</a> or WhatsApp <a href="https://wa.me/919136540798" target="_blank" rel="noopener" style="color:#E0562F;">+91 91365 40798</a>.</p>
+    </form>
+  </div>
+</section>
+
+<script src="js/shell.js"></script>
+<script src="js/config.js"></script>
+<script src="js/backend.js"></script>
+<script>
+  (function(){
+    const $ = (id) => document.getElementById(id);
+    VS.prefill({ name: $('csName'), email: $('csEmail'), phone: $('csPhone') });
+    $('csForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const box = $('csResult');
+      const err = VS.validate([{ el: $('csName'), req: true, label: 'Your name' }, { el: $('csEmail'), req: true, type: 'email', label: 'Email' }, { el: $('csPhone'), type: 'phone' }]);
+      if (err) { box.style.display = 'block'; box.className = 'notice err'; box.textContent = err; return; }
+      const f = { name: $('csName').value.trim(), email: $('csEmail').value.trim(), phone: $('csPhone').value.trim(), interest: 'ShopIndia early list', _honey: $('csHoney').value };
+      const res = await VS.busy($('csSend'), 'Joining…', () => VS.submitRequest('contact', f, { prefix: 'EARLY', subject: 'ShopIndia early list — ' + f.name, autoresponse: 'You are on the ShopIndia early list. You will hear from me as soon as it opens. — Vishal Singh' }));
+      VS.showResult(box, res, { okTitle: 'You are on the list', okText: 'I will let you know as soon as ShopIndia opens.', summary: `ShopIndia early list\nName: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone}`, subject: 'ShopIndia early list' });
+    });
+  })();
+</script>
+<script src="js/stats.js?v=29" defer></script>
+</body>
+</html>

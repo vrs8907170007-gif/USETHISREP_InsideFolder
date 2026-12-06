@@ -5,8 +5,8 @@ document.documentElement.classList.add("js");
   const NAV = [
     ["index.html", "Home"],
     ["Story", [["about.html", "About Me"], ["accomplishments.html", "Accomplishments"], ["experience.html", "Experience & Work"]]],
-    ["Ventures", [["pandora-city.html", "Pandora City"], ["forever-fyre.html", "Forever FYRE"]]],
-    ["talk2me.html", "Talk2Me"],
+    ["Ventures", [["pandora-city.html", "Pandora City"], ["forever-fyre.html", "Forever FYRE"], ["shopindia.html", "ShopIndia · soon"], ["genxmall.html", "GenXMall · soon"]]],
+    ["Talk2Me", [["talk2me.html", "Talk2Me rooms"], ["talk2me.html#wisdom", "Daily Wisdom"]]],
     ["gallery.html", "Certificates"],
     ["contribution.html", "Contribution"],
     ["bookstore.html", "Bookstore"],
@@ -21,7 +21,8 @@ document.documentElement.classList.add("js");
   }
 
   function navLink(href, label, cur){
-    return `<a href="${href}" class="${href === cur ? "active" : ""}"${href === cur ? ' aria-current="page"' : ""}>${label}</a>`;
+    const on = href === cur && !href.includes("#");
+    return `<a href="${href}" class="${on ? "active" : ""}"${on ? ' aria-current="page"' : ""}>${label}</a>`;
   }
 
   function buildHeader(){
@@ -30,7 +31,7 @@ document.documentElement.classList.add("js");
     header.className = "site-header";
     const items = NAV.map(([a, b]) => {
       if (Array.isArray(b)) {
-        const active = b.some(([href]) => href === cur);
+        const active = b.some(([href]) => href.split("#")[0] === cur);
         return `<div class="nav-group${active ? " has-active" : ""}">
           <button type="button" aria-expanded="false">${a}</button>
           <div class="nav-menu">${b.map(([href, label]) => navLink(href, label, cur)).join("")}</div>
@@ -40,7 +41,7 @@ document.documentElement.classList.add("js");
     }).join("");
     header.innerHTML = `
       <div class="shell">
-        <a href="index.html" class="brand">Vishal Singh <span>/ journal</span></a>
+        <a href="index.html" class="brand"><img src="assets/brand/sanatani-v-emblem-96.webp" alt="" width="34" height="23" style="display:inline-block;height:24px;width:auto;vertical-align:-5px;margin-right:9px;">Vishal Singh <span>/ journal</span></a>
         <nav class="main-nav" id="mainNav" aria-label="Main">${items}</nav>
         <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
       </div>`;
@@ -133,6 +134,16 @@ document.documentElement.classList.add("js");
       name: "LinkedIn",
       url: "https://www.linkedin.com/in/nonchalantvs?utm_source=share_via&utm_content=profile&utm_medium=member_android",
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="7.5" y1="10" x2="7.5" y2="17"/><circle cx="7.5" cy="6.8" r="0.9" fill="currentColor" stroke="none"/><path d="M11.5 17v-4.5c0-1.5 1-2.5 2.5-2.5s2.5 1 2.5 2.5V17"/><line x1="11.5" y1="10" x2="11.5" y2="17"/></svg>`
+    },
+    {
+      name: "X — nonchalantvs",
+      url: "https://x.com/nonchalantvs",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l16 16M20 4L4 20"/></svg>`
+    },
+    {
+      name: "WhatsApp — official",
+      url: "https://wa.me/919136540798",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 1.8 1.7 3.3 3.5 4l1-1 2 1-.5 1.5c-3 .2-6.2-3-6-6l1.5-.5 1 2z" stroke-width="1.2"/></svg>`
     }
   ];
 
@@ -147,6 +158,9 @@ document.documentElement.classList.add("js");
           <a href="library.html">Library</a>
           <a href="gallery.html">Certificates</a>
           <a href="talk2me.html">Talk2Me</a>
+          <a href="talk2me.html#wisdom">Daily Wisdom</a>
+          <a href="shopindia.html">ShopIndia</a>
+          <a href="genxmall.html">GenXMall</a>
           <a href="admin.html" rel="nofollow">Owner login</a>
         </div>
         <div class="footer-links footer-legal">
