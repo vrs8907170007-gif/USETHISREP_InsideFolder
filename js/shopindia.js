@@ -58,6 +58,19 @@
   $('shSearch').addEventListener('submit', (e) => { e.preventDefault(); render(); $('browse').scrollIntoView({ behavior:'smooth' }); });
   $('shCats').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; F.cat.value = F.cat.value === b.dataset.cat ? '' : b.dataset.cat; render(); $('browse').scrollIntoView({ behavior:'smooth' }); });
 
+  // ---- Top Brands (paid placement, top-brands.html): this month's top 3 of the chosen category, or each category's #1
+  let topBrands = null;
+  async function loadTop(){ try { const r = await (await fetch('/api/bids?live=1')).json(); if (r.ok) { topBrands = r; drawTop(); } } catch (e) {} }
+  function drawTop(){
+    if (!topBrands) return; const c = F.cat.value;
+    const L = c ? (topBrands.top[c] || []).map(b => ({ ...b, cat: c })) : S.CATEGORIES.flatMap(k => (topBrands.top[k.id] || []).slice(0, 1).map(b => ({ ...b, cat: k.id })));
+    $('topbrands').hidden = !L.length;
+    $('shTop').innerHTML = L.map(b => `<a class="tb-mini" href="${b.website ? esc(b.website) : 'https://wa.me/' + esc(String(b.phone || '').replace(/\D/g, '').replace(/^(\d{10})$/, '91$1'))}" target="_blank" rel="noopener sponsored"><span class="lab">Sponsored</span><span class="rk">#${b.rank}</span>${b.hasLogo ? `<img src="/api/bids?logo=${b.id}&p=${topBrands.period}" alt="">` : `<span class="lg">${S.cat(b.cat).icon}</span>`}<span style="min-width:0;"><b>${esc(b.business)}</b><span class="tg">${esc(S.cat(b.cat).name)}${b.tagline ? ' · ' + esc(b.tagline) : ''}</span></span></a>`).join('');
+  }
+  [F.cat].forEach(el => el.addEventListener('change', drawTop));
+  $('shCats').addEventListener('click', () => setTimeout(drawTop, 0));
+  loadTop();
+
   async function load(){
     let api = [];
     try { const r = await fetch(API + '?list=1&t=' + Math.floor(Date.now() / 30000)); const j = await r.json(); api = (j.items || []).map(norm); } catch (e) {}

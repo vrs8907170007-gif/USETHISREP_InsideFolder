@@ -54,7 +54,13 @@ async function booksTotal(origin, lines) {
 }
 
 const clean = (s, n = 80) => String(s || "").replace(/[\r\n<>]/g, " ").trim().slice(0, n);
-const REFOK = /^(NM|BK)-[A-Z0-9-]{4,24}$/;
+const REFOK = /^(NM|BK|BD)-[A-Z0-9-]{4,24}$/;
+/* ---- ShopIndia Top Brands bids (top-brands.html): the bidder chooses the amount; api/bids.mjs checks the minimum and records it ---- */
+function bidTotal(amount) {
+  const a = Math.round(Number(amount));
+  if (!Number.isFinite(a) || a < 100 || a > 10000000) return null;
+  return { total: a, label: "ShopIndia Top Brands bid" };
+}
 
 export async function GET() {
   return json({ enabled: Boolean(SECRET), key: KEY_ID });
@@ -68,7 +74,7 @@ export async function POST(request) {
     const ref = String(b.ref || "").toUpperCase();
     if (!REFOK.test(ref)) return json({ ok: false, error: "bad-ref" }, 400);
     const origin = new URL(request.url).origin;
-    const t = b.kind === "books" ? await booksTotal(origin, b.lines) : b.kind === "numerology" ? numerologyTotal(b.pkg, b.addons) : null;
+    const t = b.kind === "books" ? await booksTotal(origin, b.lines) : b.kind === "numerology" ? numerologyTotal(b.pkg, b.addons) : b.kind === "bid" && ref.startsWith("BD-") ? bidTotal(b.amount) : null;
     if (!t || !(t.total >= 1)) return json({ ok: false, error: "bad-items" }, 400);
     if (b.expect && Number(b.expect) !== t.total) return json({ ok: false, error: "price-changed", amount: t.total }, 409);
     const r = await fetch(API + "/orders", {

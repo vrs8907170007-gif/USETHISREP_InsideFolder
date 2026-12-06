@@ -9,7 +9,7 @@ document.documentElement.classList.add("js");
     ["Talk2Me", [["talk2me.html", "Talk2Me rooms"], ["talk2me.html#wisdom", "Daily Wisdom"]]],
     ["bookstore.html", "Bookstore"],
     ["numerology.html", "Numerology"],
-    ["shopindia.html", "ShopIndia"],
+    ["ShopIndia", [["shopindia.html", "Buy & sell"], ["top-brands.html", "Top Brands · bid for #1"]]],
     ["genxmall.html", "GenXMall"],
     ["contact.html", "Contact"],
   ];
@@ -159,6 +159,7 @@ document.documentElement.classList.add("js");
           <a href="talk2me.html">Talk2Me</a>
           <a href="talk2me.html#wisdom">Daily Wisdom</a>
           <a href="shopindia.html">ShopIndia</a>
+          <a href="top-brands.html">Top Brands</a>
           <a href="genxmall.html">GenXMall</a>
           <a href="admin.html" rel="nofollow">Owner login</a>
         </div>

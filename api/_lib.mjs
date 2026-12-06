@@ -69,7 +69,7 @@ export const PAGES = {
   "/order.html": "Book order status", "/contribution.html": "Contribution", "/gallery.html": "Certificates",
   "/library.html": "Library", "/talk2me.html": "Talk2Me", "/contact.html": "Contact", "/privacy.html": "Privacy policy",
   "/terms.html": "Terms", "/refund-policy.html": "Refund policy", "/shipping-policy.html": "Shipping policy",
-  "/shopindia.html": "ShopIndia", "/shopindia-item.html": "ShopIndia item", "/genxmall.html": "GenXMall (coming soon)"
+  "/shopindia.html": "ShopIndia", "/shopindia-item.html": "ShopIndia item", "/top-brands.html": "Top Brands (bidding)", "/genxmall.html": "GenXMall (coming soon)"
 };
 export function cleanPath(p) {
   p = String(p || "").split("?")[0].split("#")[0].toLowerCase();

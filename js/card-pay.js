@@ -1,6 +1,6 @@
 /* card-pay.js — "Pay by card" through Razorpay Checkout (cards incl. international, UPI, netbanking, wallets).
    VSPay.enabled()  → Promise<boolean>   (true only when the server has the Razorpay secret)
-   VSPay.pay({kind:'numerology'|'books', ref, pkg, addons, lines, expect, name, email, phone, description})
+   VSPay.pay({kind:'numerology'|'books'|'bid', ref, amount (bids only), pkg, addons, lines, expect, name, email, phone, description})
      → Promise<{payment_id, order_id, method, amount, international}>  (verified on the server) — rejects with Error(message)
    The amount is always computed on the server (/api/pay); the browser cannot change it. */
 (function () {
@@ -21,7 +21,7 @@
     },
     async pay(o) {
       await loadLib();
-      const ord = await post({ action: "order", kind: o.kind, ref: o.ref, pkg: o.pkg, addons: o.addons, lines: o.lines, expect: o.expect, name: o.name, email: o.email, phone: o.phone });
+      const ord = await post({ action: "order", kind: o.kind, ref: o.ref, pkg: o.pkg, addons: o.addons, lines: o.lines, amount: o.amount, expect: o.expect, name: o.name, email: o.email, phone: o.phone });
       if (!ord.ok) {
         if (ord.error === "price-changed") throw new Error("The price has changed. Please reload the page and try again.");
         throw new Error("Card payment is not available right now. Please pay by UPI, or try again in a few minutes.");
