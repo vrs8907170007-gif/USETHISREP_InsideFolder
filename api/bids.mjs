@@ -13,7 +13,7 @@
 //   POST { action:"raise", ref, payment:{payment_id} }  ·  { action:"raise-upi", ref, upi:{…}, shot }
 //   POST { action:"lookup", ref }
 //   Owner (key = WISDOM_KEY or STATS_KEY): owner-list · shot · approve-pay · reject-pay · hide · unhide · refunded · delete · orphan-refunded
-import { redis, configured, json } from "./_lib.mjs";
+import { redis, configured, json , waAlert } from "./_lib.mjs";
 
 const P = "vs:bids:", H = per => P + per, LOGO = (per, id) => P + "logo:" + per + ":" + id, SHOT = (per, id, pid) => P + "shot:" + per + ":" + id + ":" + pid;
 const REFK = ref => P + "ref:" + ref, PAYK = id => P + "pay:" + id, UTRK = utr => P + "utr:" + utr, FEED = P + "feed";
@@ -65,6 +65,12 @@ function ranked(bids, includeHidden) {
 const pub = ({ email, contactName, payments, ip, ...b }) => ({ ...b, raises: Math.max(0, (payments || []).filter(p => (p.status || "approved") === "approved").length - 1) });
 const ownerView = (b) => ({ ...b, payments: (b.payments || []).map(({ ...p }) => p) });
 
+const SITE = "https://vsofficial.vercel.app";
+const inr = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+const FLAGW = { green: "🟢 GREEN", orange: "🟠 ORANGE", red: "🔴 RED" };
+function alertPending(kind, bid, pay) {
+  return waAlert(`🔔 Top Brands: ${kind} needs your approval\n${bid.business} · ${bid.category}\nAmount: ${inr(pay.amount)} (UPI, UTR …${String(pay.utr || "").slice(-4)})\nCheck: ${FLAGW[(pay.check || {}).flag] || "🟠 ORANGE"}${pay.check && pay.check.note ? " – " + pay.check.note : ""}\nApprove or reject: ${SITE}/top-brands.html#owner`);
+}
 async function feed(entry) { await redis([["LPUSH", FEED, JSON.stringify({ at: Date.now(), ...entry })], ["LTRIM", FEED, 0, 49]]); }
 // who a confirmed payment moved past: compare the category's order before and after
 async function catOrder(per, cat) { return ranked(await periodBids(per), false)[cat].filter(x => x.rank).map(x => ({ id: x.id, business: x.business, pos: x.pos })); }
@@ -163,6 +169,8 @@ export async function POST(request) {
     if (pay.method === "upi") await redis([["SET", SHOT(bp, id, pay.id), b.shot]]);
     await redis([["HSET", H(bp), id, JSON.stringify(bid)], ["SET", REFK(ref), bp + "|" + id]]);
     if (pay.status === "approved") await announce(bp, bid, "new", pay.amount, before);
+    if (pay.status === "pending") await alertPending("NEW BID", bid, pay);
+    else await waAlert(`✅ Top Brands: new card bid ${inr(pay.amount)} from ${bid.business} (${bid.category}). Confirmed automatically.`);
     return json({ ok: true, ref, id, period: bp, total: bid.total, pending: bid.pendingTotal, status: pay.status });
   }
 
@@ -178,6 +186,8 @@ export async function POST(request) {
     if (pay.method === "upi") await redis([["SET", SHOT(per, id, pay.id), b.shot]]);
     await redis([["HSET", H(per), id, JSON.stringify(bid)]]);
     if (pay.status === "approved") await announce(per, bid, "raise", pay.amount, before);
+    if (pay.status === "pending") await alertPending("RAISE", bid, pay);
+    else await waAlert(`✅ Top Brands: ${bid.business} raised by ${inr(pay.amount)} by card (${bid.category}). Confirmed automatically.`);
     return json({ ok: true, ref, total: bid.total, pending: bid.pendingTotal, status: pay.status });
   }
 

@@ -120,3 +120,15 @@ export function bookSummary(hashArr, unlisted, updated) {
   return { books, total, amazonTotal, directTotal, updated: updated || "2026-12-03" };
 }
 export const BOOK_CMDS = () => [["HGETALL", K.bookAmazon], ["GET", K.bookAmazonUnlisted], ["GET", K.bookUpdated]];
+
+// WhatsApp alert to the owner via CallMeBot (free). Needs CALLMEBOT_KEY in Vercel; OWNER_WHATSAPP defaults to 919136540798.
+// Never throws and never blocks the visitor for long: a failed alert is ignored (the email report still goes out).
+export async function waAlert(text) {
+  const key = process.env.CALLMEBOT_KEY, phone = (process.env.OWNER_WHATSAPP || "919136540798").replace(/\D/g, "");
+  if (!key) return false;
+  try {
+    const u = "https://api.callmebot.com/whatsapp.php?phone=" + phone + "&text=" + encodeURIComponent(String(text).slice(0, 900)) + "&apikey=" + encodeURIComponent(key);
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);
+    const r = await fetch(u, { signal: ctl.signal }); clearTimeout(t); return r.ok;
+  } catch (e) { return false; }
+}

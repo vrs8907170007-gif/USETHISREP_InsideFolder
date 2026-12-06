@@ -9,7 +9,7 @@
 //     { action:"approve"|"reject"|"sold"|"unsold"|"renew"|"delete", key, id }
 //     { action:"owner-post", key, item, images }         -> the owner's own item, approved and Sponsored at once
 // Storage: Upstash Redis — vs:mkt:items (hash id -> JSON), vs:mkt:img:<id> (hash n -> base64 JPEG).
-import { redis, configured, istDate, json } from "./_lib.mjs";
+import { redis, configured, istDate, json , waAlert } from "./_lib.mjs";
 
 const P = "vs:mkt:", ITEMS = P + "items", IMG = id => P + "img:" + id;
 const CATS = ["cars", "bikes", "electronics", "mobiles", "computers", "furniture", "fashion", "books", "sports", "kids", "collectibles", "other"];
@@ -115,6 +115,7 @@ export async function POST(request) {
     const [n] = await redis([["INCR", day]]); await redis([["EXPIRE", day, 90000]]);
     if (Number(n) > 5) return json({ ok: false, reason: "slow-down" }, 429);
     const it = await save(v, { status: "pending", sponsored: false, ip });
+    await waAlert(`🛒 ShopIndia: new listing waiting for approval\n${v.title} · ₹${Number(v.price || 0).toLocaleString("en-IN")} · ${v.city || ""}\nApprove: https://vsofficial.vercel.app/shopindia.html#owner`);
     return json({ ok: true, id: it.id });
   }
 
