@@ -123,10 +123,24 @@
   .sc-media .sc-teaser{ position:absolute; inset:0; width:100%; height:100%; aspect-ratio:2/3; object-fit:contain; background:rgba(8,8,14,.88);
     border-radius:6px; opacity:0; transition:opacity .25s ease; pointer-events:none; }
   .sc-media.playing .sc-teaser{ opacity:1; pointer-events:auto; }
-  .sc-teaser-badge{ position:absolute; left:8px; bottom:8px; z-index:2; border:0; cursor:pointer; font:700 10.5px/1 Inter,system-ui,sans-serif;
-    letter-spacing:.08em; text-transform:uppercase; color:#0b0b10; background:var(--gold,#D4AF6A); border-radius:999px; padding:6px 10px;
-    box-shadow:0 4px 14px rgba(0,0,0,.45); }
-  .sc-media.playing .sc-teaser-badge{ background:rgba(245,241,232,.92); }
+  .sc-media{ cursor:pointer; border-radius:6px; overflow:hidden; }
+  .sc-media .cover-play-overlay{ position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center; background: rgba(11,13,18,0); transition: background .25s ease; pointer-events:none; }
+  .sc-media:hover .cover-play-overlay, .sc-media:focus-visible .cover-play-overlay{ background: rgba(11,13,18,0.25); }
+  .sc-media .cover-play-btn{ width:52px; height:52px; border-radius:50%; background: rgba(245,241,232,0.92); color: var(--stage); display:flex; align-items:center; justify-content:center; font-size:18px; opacity:0; transform: scale(0.85); transition: all .25s ease; }
+  .sc-media:hover .cover-play-btn, .sc-media:focus-visible .cover-play-btn{ opacity:1; transform: scale(1); }
+  .sc-media .cover-teaser-label{ position:absolute; z-index:2; bottom:10px; left:0; right:0; text-align:center; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color: var(--ivory); opacity:0; transition: opacity .25s ease; text-shadow: 0 1px 4px rgba(0,0,0,0.8); pointer-events:none; }
+  .sc-media:hover .cover-teaser-label, .sc-media:focus-visible .cover-teaser-label{ opacity:1; }
+  @media (hover: none){ .sc-media .cover-play-btn{ opacity:.9; transform:scale(.9); } }
+  /* PiP-style teaser player, same as the Contribution page */
+  .teaser-modal-backdrop{ display:none; position:fixed; inset:0; background: rgba(6,7,10,0.82); z-index:200; align-items:center; justify-content:center; padding:24px; }
+  .teaser-modal-backdrop.open{ display:flex; }
+  .teaser-modal{ position:relative; width:min(420px, 100%); background: var(--stage-2); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
+  .teaser-modal video{ width:100%; display:block; background:#000; aspect-ratio:16/9; }
+  .teaser-modal-head{ display:flex; align-items:center; justify-content:space-between; padding:14px 18px; border-bottom:1px solid var(--line); }
+  .teaser-modal-head span{ font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ivory-dim); }
+  .teaser-close{ width:28px; height:28px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--ivory); font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .teaser-close:hover{ border-color:var(--violet); color:var(--violet); }
+  .teaser-modal-foot{ padding:14px 18px; font-size:12.5px; color:var(--ivory-dim); }
 </style>
 </head>
 <body>
@@ -163,6 +177,18 @@
   </div>
 </section>
 
+<!-- TEASER MODAL (PiP-style) — same as the Contribution page -->
+<div class="teaser-modal-backdrop" id="teaserBackdrop" role="dialog" aria-modal="true" aria-label="Book teaser">
+  <div class="teaser-modal">
+    <div class="teaser-modal-head">
+      <span id="teaserTitle">Teaser</span>
+      <button class="teaser-close" id="teaserClose" aria-label="Close teaser">✕</button>
+    </div>
+    <video id="teaserVideo" controls playsinline preload="none"></video>
+    <div class="teaser-modal-foot" id="teaserFoot"></div>
+  </div>
+</div>
+
 <script src="js/config.js"></script>
 <script src="js/backend.js"></script>
 <script src="js/catalog-data.js"></script>
@@ -179,7 +205,7 @@
   function card(b, region){
     const firstFmt = region === 'IN' ? (Object.entries(b.formats).find(([k, f]) => f.status !== 'off') || [])[0] : 'ebook';
     const cov = `<div class="sc-cover-wrap">${SHOP.cover(b, 'sc-cover', firstFmt)}</div>`;
-    const media = b.teaser ? `<div class="sc-media" data-teaser="${esc(b.teaser)}">${cov}<button type="button" class="sc-teaser-badge" aria-label="Play the teaser video for ${esc(b.title)}">▶ Teaser</button></div>` : cov;
+    const media = b.teaser ? `<div class="sc-media" role="button" tabindex="0" data-teaser="${esc(b.teaser)}" data-title="${esc(b.title)}" data-status="${b.status === 'soon' ? 'soon' : 'sale'}" aria-label="Play teaser for ${esc(b.title)}">${cov}<div class="cover-play-overlay"><div class="cover-play-btn">▶</div></div><div class="cover-teaser-label">Play teaser</div></div>` : cov;
     const head = `${media}<h3>${esc(b.title)}</h3>${b.subtitle ? `<div class="sc-sub">${esc(b.subtitle)}</div>` : ''}`;
     if (b.status !== 'sale') {
       return `<article class="store-card soon" id="book-${b.id}" data-id="${b.id}">${head}<span class="soon-badge">Coming soon</span>
@@ -241,37 +267,39 @@
   });
   document.querySelectorAll('.region-toggle button').forEach(b => b.addEventListener('click', () => { SHOP.setRegion(b.dataset.region); render(); }));
   // abroad: show the matching format's cover while hovering its Amazon button
-  // ---- Teaser video over the cover: plays muted on mouse-over; the "▶ Teaser" button plays it with sound (phones, keyboard)
+  // ---- Teasers, same pattern as the Contribution page: mouse-over plays a silent preview on the cover;
+  //      click / tap / Enter opens the shared pop-up player with sound.
   const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const teaserVid = (m) => {
     let v = m.querySelector('video.sc-teaser');
     if (!v) { v = document.createElement('video'); v.className = 'sc-teaser'; v.src = m.dataset.teaser; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
-      v.setAttribute('aria-hidden', 'true'); m.appendChild(v); }
+      v.setAttribute('aria-hidden', 'true'); m.insertBefore(v, m.querySelector('.cover-play-overlay')); }
     return v;
   };
-  const stopTeaser = (m) => { const v = m.querySelector('video.sc-teaser'); m.classList.remove('playing'); const b = m.querySelector('.sc-teaser-badge'); if (b) b.textContent = '▶ Teaser'; if (v) { v.pause(); v.muted = true; v.controls = false; } };
-  const playTeaser = (m, withSound) => {
-    document.querySelectorAll('.sc-media.playing').forEach(x => { if (x !== m) stopTeaser(x); });
-    const v = teaserVid(m); v.muted = !withSound; v.controls = !!withSound;
-    if (withSound) { v.removeAttribute('aria-hidden'); }
-    m.classList.add('playing'); const b = m.querySelector('.sc-teaser-badge'); if (b) b.textContent = '■ Stop';
-    const p = v.play(); if (p && p.catch) p.catch(() => {});
-  };
+  const stopPreview = (m) => { m.classList.remove('playing'); const v = m.querySelector('video.sc-teaser'); if (v) v.pause(); };
   grid.addEventListener('pointerover', e => {
     if (e.pointerType !== 'mouse' || calm) return;
     const m = e.target.closest('.sc-media'); if (!m || m.contains(e.relatedTarget)) return;
-    if (!m.classList.contains('playing')) playTeaser(m, false);
+    const v = teaserVid(m); m.classList.add('playing'); const p = v.play(); if (p && p.catch) p.catch(() => {});
   });
   grid.addEventListener('pointerout', e => {
     if (e.pointerType !== 'mouse') return;
-    const m = e.target.closest('.sc-media'); if (!m || m.contains(e.relatedTarget)) return;
-    const v = m.querySelector('video.sc-teaser'); if (v && v.muted) stopTeaser(m);   // a teaser started with sound keeps playing
+    const m = e.target.closest('.sc-media'); if (!m || m.contains(e.relatedTarget)) return; stopPreview(m);
   });
-  grid.addEventListener('click', e => {
-    const b = e.target.closest('.sc-teaser-badge'); if (!b) return; e.preventDefault();
-    const m = b.closest('.sc-media'), v = m.querySelector('video.sc-teaser');
-    if (m.classList.contains('playing') && v && !v.muted) stopTeaser(m); else playTeaser(m, true);
-  });
+  const tbd = document.getElementById('teaserBackdrop'), tvid = document.getElementById('teaserVideo');
+  const closeT = () => { tbd.classList.remove('open'); tvid.pause(); };
+  const openT = (m) => {
+    stopPreview(m);
+    document.getElementById('teaserTitle').textContent = m.dataset.title + ' — Teaser';
+    document.getElementById('teaserFoot').textContent = m.dataset.status === 'sale' ? 'Out now — choose a format below the cover to buy.' : 'Coming soon — tap Notify me on this book to hear the day it launches.';
+    if (tvid.getAttribute('src') !== m.dataset.teaser) tvid.setAttribute('src', m.dataset.teaser);
+    tbd.classList.add('open'); tvid.currentTime = 0; tvid.play().catch(() => {});
+  };
+  grid.addEventListener('click', e => { const m = e.target.closest('.sc-media'); if (!m) return; e.preventDefault(); openT(m); });
+  grid.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const m = e.target.closest('.sc-media'); if (!m) return; e.preventDefault(); openT(m); });
+  document.getElementById('teaserClose').addEventListener('click', closeT);
+  tbd.addEventListener('click', e => { if (e.target === tbd) closeT(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeT(); });
   grid.addEventListener('mouseover', e => { const a = e.target.closest('.amz-btn[data-fmt]'); if (!a) return; const c = a.closest('.store-card'), bk = SHOP.book(cat, c.dataset.id); const w = c.querySelector('.sc-cover-wrap'); const next = SHOP.coverSrc(bk, a.dataset.fmt); const img = w.querySelector('img'); if (next && img && img.getAttribute('src') !== next) w.innerHTML = SHOP.cover(bk, 'sc-cover', a.dataset.fmt); });
   window.addEventListener('hashchange', () => cat && render());
   SHOP.catalog().then(c => { cat = c; chips(); render(); }).catch(() => { grid.innerHTML = '<p style="color:var(--ivory-dim);">The bookstore couldn\'t load. Please refresh the page.</p>'; });

@@ -4,14 +4,13 @@ document.documentElement.classList.add("js");
 (function(){
   const NAV = [
     ["index.html", "Home"],
-    ["Story", [["about.html", "About Me"], ["accomplishments.html", "Accomplishments"], ["experience.html", "Experience & Work"]]],
-    ["Ventures", [["pandora-city.html", "Pandora City"], ["forever-fyre.html", "Forever FYRE"], ["shopindia.html", "ShopIndia · soon"], ["genxmall.html", "GenXMall · soon"]]],
+    ["Story", [["about.html", "About Me"], ["accomplishments.html", "Accomplishments"], ["experience.html", "Experience & Work"], ["gallery.html", "Certificates"], ["contribution.html", "Contribution"], ["library.html", "Library"]]],
+    ["Ventures", [["pandora-city.html", "Pandora City"], ["forever-fyre.html", "Forever FYRE"]]],
     ["Talk2Me", [["talk2me.html", "Talk2Me rooms"], ["talk2me.html#wisdom", "Daily Wisdom"]]],
-    ["gallery.html", "Certificates"],
-    ["contribution.html", "Contribution"],
     ["bookstore.html", "Bookstore"],
     ["numerology.html", "Numerology"],
-    ["library.html", "Library"],
+    ["shopindia.html", "ShopIndia"],
+    ["genxmall.html", "GenXMall"],
     ["contact.html", "Contact"],
   ];
 
