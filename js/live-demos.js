@@ -71,16 +71,19 @@
   function render(){
     $('ldGrid').innerHTML = D.map(d => { const p = pkg(d.pkg) || PK[0]; return `
       <article class="ld-item ld-row reveal" id="demo-${esc(d.id)}">
-        <div class="ld-card" role="button" tabindex="0" data-card="${esc(d.id)}" aria-label="${esc(d.title)}: tap to preview, tap again to open the site">
+        <div class="ld-card" role="button" tabindex="0" data-card="${esc(d.id)}" aria-label="${esc(d.title)}: click to see the tools used, click again to open the site">
           <div class="ld-inner">
             <div class="ld-face ld-front">
               <img src="${esc(d.shot)}" alt="Screenshot of ${esc(d.title)}" loading="eager">
-              <div class="ld-tag"><span class="ld-pill">${esc(new URL(d.url).host)}</span><span class="ld-pill go">Tap to preview ↻</span></div>
+              <div class="ld-tag"><span class="ld-pill">${esc(new URL(d.url).host)}</span><span class="ld-pill go"><span class="ld-full">Click to see how it's built</span><span class="ld-short">How it's built</span> ↻</span></div>
             </div>
             <div class="ld-face ld-back">
-              <div class="ld-load">Loading live preview…</div>
-              <iframe class="ld-frame" title="Live preview of ${esc(d.title)}" tabindex="-1" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
-              <div class="ld-hint"><span>Live preview</span><span class="ld-pill go">Tap again to open the site ↗</span></div>
+              <div class="ld-built">
+                <div class="eyebrow" style="font-size:11px;">Built with</div>
+                <h4>${esc(d.title)}</h4>
+                <div class="ld-btools">${d.tools.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+              </div>
+              <div class="ld-hint"><span>${d.tools.length} tools &amp; services</span><span class="ld-pill go">Click again to open the site ↗</span></div>
             </div>
           </div>
         </div>
@@ -122,28 +125,28 @@
     showCounts();
   }
 
-  // ---------- flip: tap 1 = flip + live preview; tap 2 = flip back + open the site in its own window
-  function fit(card){ const f = card.querySelector('.ld-frame'); if (f) f.style.transform = `scale(${card.clientWidth / 1280})`; }
-  addEventListener('resize', () => document.querySelectorAll('.ld-card').forEach(fit));
+  // ---------- flip: click 1 = slow flip to the tools used; mouse leaves the frame = flip back;
+  //                  click 2 (while flipped) = flip back + open the site in a new window
+  const unflip = (c) => c.classList.remove('flipped');
   document.addEventListener('click', (e) => {
-    const card = e.target.closest('[data-card]'); if (!card) return;
+    const card = e.target.closest('[data-card]');
+    document.querySelectorAll('.ld-card.flipped').forEach(c => { if (c !== card) unflip(c); });   // a tap elsewhere resets (touch screens)
+    if (!card) return;
     const d = D.find(x => x.id === card.dataset.card); if (!d) return;
-    if (!card.classList.contains('flipped')) {
-      document.querySelectorAll('.ld-card.flipped').forEach(c => { if (c !== card) c.classList.remove('flipped'); });
-      const f = card.querySelector('.ld-frame');
-      if (!f.getAttribute('src')) { f.addEventListener('load', () => { const l = card.querySelector('.ld-load'); if (l) l.remove(); }, { once: true }); f.src = d.preview || d.url; }
-      fit(card); card.classList.add('flipped');
-    } else {
-      card.classList.remove('flipped');
-      const w = Math.min(1280, screen.availWidth - 40), h = Math.min(860, screen.availHeight - 60);
-      const win = window.open(d.url, 'livedemo', `popup=yes,width=${w},height=${h},left=${Math.max(0, (screen.availWidth - w) / 2)},top=30`);
-      if (!win) { window.open(d.url, '_blank', 'noopener'); return; }
-      try { win.focus(); } catch (er) {}
-      // when the visitor closes that window, bring them back to this demo
-      const t = setInterval(() => { if (win.closed) { clearInterval(t); const it = $('demo-' + d.id); if (it) it.scrollIntoView({ behavior:'smooth', block:'center' }); window.focus(); } }, 700);
-    }
+    if (!card.classList.contains('flipped')) { card.classList.add('flipped'); return; }
+    unflip(card);
+    const w = Math.min(1280, screen.availWidth - 40), h = Math.min(860, screen.availHeight - 60);
+    const win = window.open(d.url, 'livedemo', `popup=yes,width=${w},height=${h},left=${Math.max(0, (screen.availWidth - w) / 2)},top=30`);
+    if (!win) { window.open(d.url, '_blank', 'noopener'); return; }
+    try { win.focus(); } catch (er) {}
+    // when the visitor closes that window, bring them back to this demo
+    const t = setInterval(() => { if (win.closed) { clearInterval(t); const it = $('demo-' + d.id); if (it) it.scrollIntoView({ behavior:'smooth', block:'center' }); window.focus(); } }, 700);
   });
-
+  // mouse leaving the frame resets it (real mouse only: touch screens fire a fake mouseout right after a tap)
+  let lastPointer = 'mouse';
+  document.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType || 'mouse'; }, true);
+  document.addEventListener('pointerout', (e) => { if (e.pointerType !== 'mouse' || lastPointer !== 'mouse') return; const c = e.target.closest && e.target.closest('[data-card]'); if (c && c.classList.contains('flipped') && !c.contains(e.relatedTarget)) unflip(c); });
+  document.addEventListener('focusout', (e) => { const c = e.target.closest && e.target.closest('[data-card]'); if (c) unflip(c); });
   document.addEventListener('keydown', (e) => { const c = e.target.closest && e.target.closest('[data-card]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); } });
 
   // ---------- order counter

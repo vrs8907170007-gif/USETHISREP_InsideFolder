@@ -65,6 +65,34 @@
   .own-order .ac{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
   .own-order .ac button{ font-size:12px; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--ivory); cursor:pointer; }
   @media (prefers-reduced-motion:reduce){ .ld-inner{ transition-duration:.01s; } }
+  .ld-built{ position:absolute; inset:0; padding:22px 22px 60px; background:radial-gradient(ellipse at 30% 20%, #1b2547, #0b1020 75%); display:flex; flex-direction:column; justify-content:center; }
+  .ld-built h4{ font-family:var(--font-display); font-size:clamp(20px,2.2vw,26px); color:var(--ivory); margin:4px 0 14px; }
+  .ld-btools{ display:flex; flex-wrap:wrap; gap:8px; }
+  .ld-btools span{ font-size:13px; font-weight:600; border:1px solid rgba(233,196,106,.55); background:rgba(233,196,106,.10); color:#f5ecd7; border-radius:999px; padding:6px 12px; opacity:0; transform:translateY(8px); transition:opacity .5s, transform .5s; }
+  .ld-card.flipped .ld-btools span{ opacity:1; transform:none; }
+  .ld-card.flipped .ld-btools span:nth-child(1){ transition-delay:0.96s; }
+  .ld-card.flipped .ld-btools span:nth-child(2){ transition-delay:1.02s; }
+  .ld-card.flipped .ld-btools span:nth-child(3){ transition-delay:1.08s; }
+  .ld-card.flipped .ld-btools span:nth-child(4){ transition-delay:1.14s; }
+  .ld-card.flipped .ld-btools span:nth-child(5){ transition-delay:1.20s; }
+  .ld-card.flipped .ld-btools span:nth-child(6){ transition-delay:1.26s; }
+  .ld-card.flipped .ld-btools span:nth-child(7){ transition-delay:1.32s; }
+  .ld-card.flipped .ld-btools span:nth-child(8){ transition-delay:1.38s; }
+  .ld-card.flipped .ld-btools span:nth-child(9){ transition-delay:1.44s; }
+  .ld-card.flipped .ld-btools span:nth-child(10){ transition-delay:1.50s; }
+  .ld-card.flipped .ld-btools span:nth-child(11){ transition-delay:1.56s; }
+  .ld-card.flipped .ld-btools span:nth-child(12){ transition-delay:1.62s; }
+  .ld-card.flipped .ld-btools span:nth-child(13){ transition-delay:1.68s; }
+  .ld-card.flipped .ld-btools span:nth-child(14){ transition-delay:1.74s; }
+  .ld-card.flipped .ld-btools span:nth-child(15){ transition-delay:1.80s; }
+  @media (max-width:560px){
+    .ld-card{ aspect-ratio:4/3.3; }
+    .ld-built{ padding:14px 14px 50px; } .ld-built h4{ font-size:18px; margin:2px 0 10px; }
+    .ld-btools{ gap:5px; } .ld-btools span{ font-size:11.5px; padding:4px 9px; }
+    .ld-pill{ font-size:11px; padding:5px 10px; } .ld-back .ld-hint{ padding:9px 10px; font-size:12px; }
+    .ld-front .ld-full{ display:none; } .ld-front .ld-short{ display:inline; }
+  }
+  .ld-front .ld-short{ display:none; }
   /* v57: packages, quote, demo rows */
   .ld-pk-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:24px; }
   @media (max-width:1000px){ .ld-pk-grid{ grid-template-columns:repeat(2,1fr); } } @media (max-width:640px){ .ld-pk-grid{ grid-template-columns:1fr; } }
@@ -152,7 +180,7 @@
   <div class="shell">
     <div class="eyebrow reveal">Live demos</div>
     <h2 class="reveal" style="font-size:clamp(28px,3.4vw,42px); margin:8px 0 6px;">See our work, live</h2>
-    <p class="reveal" style="color:var(--ivory-dim); font-size:14.5px; max-width:760px;"><b>Tap a frame</b> to flip it and see a live preview. <b>Tap again</b> to open the real site in its own window; close that window to come back here.</p>
+    <p class="reveal" style="color:var(--ivory-dim); font-size:14.5px; max-width:760px;"><b>Click a frame</b> to flip it and see the tools it was built with. <b>Click again</b> to open the real site in a new window; close that window to come back here. Move away and the frame turns back.</p>
     <div class="ld-rows" id="ldGrid"></div>
   </div>
 </section>
@@ -214,7 +242,7 @@
 <script src="js/upi-proof.js?v=2"></script>
 <script src="js/listing.js?v=2"></script>
 <script src="js/demos-data.js?v=2"></script>
-<script src="js/live-demos.js?v=3"></script>
+<script src="js/live-demos.js?v=6"></script>
 <script src="js/stats.js?v=29" defer></script>
 </body>
 </html>
