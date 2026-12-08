@@ -16,7 +16,7 @@ import { redis, configured, json, waAlert } from "./_lib.mjs";
 const P = "vs:gx:", PRODUCTS = P + "products", IMG = (id) => P + "img:" + id, ORDERS = P + "orders";
 const SHOT = (id) => P + "shot:" + id, REFK = (r) => P + "ref:" + r, UTRK = (u) => P + "utr:" + u;
 const ID = /^[a-z0-9]{10}$/, REF = /^GX-[A-Z0-9]{6}$/;
-export const GX_CATEGORIES = ["gadgets", "home-kitchen", "fashion", "beauty", "fitness", "kids-toys", "auto", "spiritual-gifts", "office", "pets"];
+export const GX_CATEGORIES = ["gadgets", "home-kitchen", "fashion", "tees-jeans", "office-wear", "blazers", "beauty", "fitness", "kids-toys", "auto", "spiritual-gifts", "office", "pets"];
 const SOURCES = ["indiamart", "alibaba", "other-india", "other-abroad"];
 const MIN_MULT = 5, MAX_MULT = 10, MAX_IMAGES = 6, MAX_IMG_CHARS = 450000;
 const SITE = "https://vsofficial.vercel.app";
