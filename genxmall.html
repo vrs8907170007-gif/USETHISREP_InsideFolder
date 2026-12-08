@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GenXMall — Coming soon · Vishal Singh</title>
-<meta name="description" content="GenXMall is coming soon from Vishal Singh. Join the early list to hear first when it opens.">
+<title>GenXMall — trending finds delivered to your door · Vishal Singh</title>
+<meta name="description" content="GenXMall: trending gadgets, home, fashion, beauty, fitness and gift finds, delivered to your door across India. Pay by UPI, track your order online.">
 <meta name="theme-color" content="#0B0D12">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vishal Singh">
-<meta property="og:title" content="GenXMall — Coming soon · Vishal Singh">
-<meta property="og:description" content="GenXMall is coming soon from Vishal Singh. Join the early list to hear first when it opens.">
+<meta property="og:title" content="GenXMall — trending finds delivered to your door">
+<meta property="og:description" content="GenXMall: trending gadgets, home, fashion, beauty, fitness and gift finds, delivered to your door across India. Pay by UPI, track your order online.">
 <meta property="og:image" content="https://vsofficial.vercel.app/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -18,60 +18,157 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shop.css?v=3">
 <style>
-  body{ --accent:#7A4FE0; }
-  .cs-hero{ position:relative; overflow:hidden; padding:96px 0 70px; border-bottom:1px solid var(--line); text-align:center; }
-  .cs-hero .glow{ width:720px; height:720px; background:var(--violet); top:-360px; left:50%; transform:translateX(-50%); }
-  .cs-badge{ display:inline-block; font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#0b0b10; background:#7A4FE0; padding:7px 14px; border-radius:999px; }
-  .cs-hero h1{ font-size:clamp(44px,7vw,92px); margin-top:18px; }
-  .cs-hero .em{ font-size:56px; }
-  .cs-hero p{ max-width:58ch; margin:18px auto 0; color:var(--ivory-dim); font-size:17px; }
-  .cs-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  @media (max-width:860px){ .cs-grid{ grid-template-columns:1fr; } }
-  .cs-pt p{ margin-top:10px; color:var(--ivory-dim); font-size:14.5px; }
+  body{ --accent:#7A4FE0; --gx:#9B6BFF; }
+  .gx-hero{ position:relative; overflow:hidden; padding:70px 0 40px; border-bottom:1px solid var(--line); }
+  .gx-hero .glow{ width:760px; height:760px; background:var(--violet); top:-380px; right:-200px; }
+  .gx-hero h1{ font-size:clamp(40px,6vw,78px); }
+  .gx-hero p{ max-width:62ch; color:var(--ivory-dim); font-size:16.5px; margin-top:14px; }
+  .gx-bar{ display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+  .gx-bar input{ flex:1; min-width:220px; padding:13px 16px; border:1px solid var(--line); background:rgba(255,255,255,.04); border-radius:999px; color:var(--ivory); font:inherit; }
+  .gx-trust{ display:flex; gap:10px 22px; flex-wrap:wrap; margin-top:18px; font-size:13px; color:var(--ivory-dim); }
+  .gx-trust b{ color:var(--ivory); }
+  .gx-cats{ display:flex; gap:8px; flex-wrap:wrap; }
+  .gx-cats button{ border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--ivory); border-radius:999px; padding:9px 14px; font:inherit; font-size:13.5px; cursor:pointer; }
+  .gx-cats button[aria-pressed=true]{ background:var(--gx); border-color:var(--gx); color:#0b0b10; font-weight:700; }
+  .gx-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:18px; margin-top:22px; }
+  .gx-card{ border:1px solid var(--line); border-radius:16px; overflow:hidden; background:rgba(255,255,255,.025); cursor:pointer; display:flex; flex-direction:column; text-align:left; color:inherit; font:inherit; padding:0; transition:border-color .2s, transform .2s; }
+  .gx-card:hover{ border-color:var(--gx); transform:translateY(-2px); }
+  .gx-card img{ width:100%; aspect-ratio:1; object-fit:cover; background:#fff; display:block; }
+  .gx-card .b{ padding:12px 14px 14px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .gx-card h3{ font-family:inherit; font-size:14.5px; font-weight:600; line-height:1.35; }
+  .gx-price{ font-family:var(--font-display); font-size:22px; color:var(--gold); }
+  .gx-meta{ font-size:12px; color:var(--ivory-dim); }
+  .gx-empty{ border:1px dashed var(--line); border-radius:16px; padding:40px 20px; text-align:center; color:var(--ivory-dim); margin-top:22px; }
+  .gx-cartbtn{ position:fixed; left:18px; bottom:18px; z-index:60; display:flex; align-items:center; gap:8px; background:var(--gx); color:#0b0b10; border:none; border-radius:999px; padding:12px 18px; font:inherit; font-weight:800; font-size:14px; cursor:pointer; box-shadow:0 10px 30px rgba(0,0,0,.45); }
+  .gx-cartbtn[hidden]{ display:none; }
+  .gx-modal{ position:fixed; inset:0; z-index:250; background:rgba(6,7,10,.86); display:flex; align-items:flex-start; justify-content:center; overflow:auto; padding:24px 14px; }
+  .gx-modal .card{ width:min(880px,100%); padding:22px; background:var(--stage-2); }
+  .gx-modal.sm .card{ width:min(560px,100%); }
+  .gx-modal input, .gx-modal textarea, .gx-modal select{ width:100%; padding:11px 13px; border:1px solid var(--line); background:rgba(255,255,255,.04); border-radius:10px; color:var(--ivory); font:inherit; }
+  .gx-modal select{ background:#14161d; }
+  .gx-pd{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width:760px){ .gx-pd{ grid-template-columns:1fr; } }
+  .gx-pd .main{ width:100%; aspect-ratio:1; object-fit:contain; background:#fff; border-radius:12px; }
+  .gx-thumbs{ display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; } .gx-thumbs img{ width:62px; height:62px; object-fit:cover; border-radius:8px; cursor:pointer; border:2px solid transparent; background:#fff; } .gx-thumbs img[aria-pressed=true]{ border-color:var(--gx); }
+  .gx-qty{ display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:999px; overflow:hidden; } .gx-qty button{ background:none; border:none; color:var(--ivory); font-size:18px; width:38px; height:38px; cursor:pointer; } .gx-qty span{ min-width:28px; text-align:center; }
+  .gx-line{ display:grid; grid-template-columns:56px 1fr auto; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); }
+  .gx-line img{ width:56px; height:56px; object-fit:cover; border-radius:8px; background:#fff; }
+  .gx-2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; } @media (max-width:520px){ .gx-2{ grid-template-columns:1fr; } }
+  .gx-steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; } @media (max-width:860px){ .gx-steps{ grid-template-columns:1fr 1fr; } }
+  .gx-steps div{ border:1px solid var(--line); border-radius:14px; padding:14px; } .gx-steps b{ display:block; color:var(--gx); } .gx-steps span{ font-size:13px; color:var(--ivory-dim); display:block; margin-top:4px; }
+  .gx-pol{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; } @media (max-width:860px){ .gx-pol{ grid-template-columns:1fr; } }
+  .gx-pol div{ border:1px solid var(--line); border-radius:14px; padding:14px 16px; font-size:13.5px; color:var(--ivory-dim); } .gx-pol b{ display:block; color:var(--ivory); margin-bottom:4px; }
+  .gx-tl{ list-style:none; margin:14px 0 0; padding:0; } .gx-tl li{ padding:8px 0 8px 18px; border-left:2px solid var(--gx); font-size:13.5px; } .gx-tl li small{ color:var(--ivory-dim); display:block; }
+  .gx-own{ border:1px solid var(--line); border-radius:14px; padding:16px; margin-top:12px; font-size:13.5px; background:rgba(255,255,255,.02); }
+  .gx-own .ac{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; } .gx-own .ac button, .gx-own .ac a{ font-size:12px; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--ivory); cursor:pointer; text-decoration:none; }
+  .gx-own pre{ white-space:pre-wrap; font:inherit; background:rgba(0,0,0,.25); border-radius:10px; padding:10px; margin-top:8px; }
+  .gx-pf{ display:grid; gap:10px; } .gx-pf label{ font-size:12.5px; color:var(--ivory-dim); display:block; } .gx-pf input, .gx-pf select, .gx-pf textarea{ width:100%; margin-top:4px; padding:10px 12px; border:1px solid var(--line); background:#14161d; border-radius:10px; color:var(--ivory); font:inherit; }
+  .gx-tabs{ display:flex; gap:8px; margin-top:12px; } .gx-tabs button{ border:1px solid var(--line); background:none; color:var(--ivory); border-radius:999px; padding:8px 14px; cursor:pointer; font:inherit; } .gx-tabs button[aria-pressed=true]{ background:var(--gx); color:#0b0b10; border-color:var(--gx); font-weight:700; }
   .cs-form{ max-width:560px; margin:0 auto; border:1px solid var(--line); border-radius:16px; padding:30px; background:linear-gradient(180deg,var(--stage-2),var(--stage-3)); }
   .cs-form input{ width:100%; padding:13px 15px; border:1px solid var(--line); background:rgba(255,255,255,.03); border-radius:8px; font:inherit; color:var(--ivory); margin-top:10px; }
-  .cs-form input:focus{ outline:2px solid #7A4FE0; border-color:transparent; }
 </style>
 </head>
 <body>
 
-<section class="cs-hero">
+<section class="gx-hero">
   <div class="glow"></div>
   <div class="shell">
-    <div class="em reveal" aria-hidden="true">✨</div>
-    <span class="cs-badge reveal">Coming soon</span>
-    <h1 class="reveal">GenXMall</h1>
-    <div class="eyebrow reveal" style="margin-top:10px;">The mall for the next generation</div>
-    <p class="reveal">A new kind of shopping destination from Vishal Singh is being built. Join the early list and be first through the door.</p>
+    <div class="eyebrow reveal" style="color:var(--gx);">GenXMall · trending finds</div>
+    <h1 class="reveal">The mall for the next generation</h1>
+    <p class="reveal">Handpicked trending products from tested, verified suppliers, delivered to your door anywhere in India. Pay by UPI, track your order here, and get help on WhatsApp.</p>
+    <div class="gx-bar reveal"><input id="gxSearch" type="search" placeholder="Search products…" aria-label="Search products"><a class="btn" href="#track">Track my order</a></div>
+    <div class="gx-trust reveal"><span>🚚 <b>Free delivery</b> across India</span><span>🔒 <b>UPI</b> payment</span><span>📦 <b>Track</b> every order</span><span>↩️ <b>Replacement</b> for damaged or wrong items</span></div>
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="shop" style="padding-top:34px;">
   <div class="shell">
-    <div class="cs-grid"><div class="card cs-pt reveal"><div class="eyebrow" style="font-size:11px;">What it is</div><p>A modern shopping mall concept, online first, designed around how the new generation shops.</p></div><div class="card cs-pt reveal"><div class="eyebrow" style="font-size:11px;">Who it is for</div><p>Young shoppers, creators and brands who want more than a checkout page.</p></div><div class="card cs-pt reveal"><div class="eyebrow" style="font-size:11px;">When</div><p>Launch date coming soon. Early-list members are told first.</p></div></div>
+    <div class="gx-cats" id="gxCats"></div>
+    <div id="gxGrid" class="gx-grid" aria-live="polite"></div>
   </div>
 </section>
 
-<section class="section" style="padding-top:0;">
+<section class="section" style="padding-top:10px;">
+  <div class="shell">
+    <div class="eyebrow reveal">How it works</div>
+    <div class="gx-steps reveal" style="margin-top:14px;">
+      <div><b>1 · Add to cart</b><span>Pick your products and quantities.</span></div>
+      <div><b>2 · Pay by UPI</b><span>Scan the QR, then add the UTR and payment screenshot.</span></div>
+      <div><b>3 · We dispatch</b><span>Your order ships straight from our supplier's warehouse to you.</span></div>
+      <div><b>4 · Track &amp; confirm</b><span>Follow it here with your order number, and confirm when it arrives.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="track" style="padding-top:10px;">
+  <div class="shell" style="max-width:720px;">
+    <div class="card reveal" style="padding:24px 26px;">
+      <div class="eyebrow">Track my order</div>
+      <form id="trackForm" class="gx-2" style="margin-top:12px;" novalidate>
+        <input name="ref" placeholder="Order number (GX-…)" maxlength="9" style="padding:12px 14px; border:1px solid var(--line); background:rgba(255,255,255,.04); border-radius:10px; color:var(--ivory); font:inherit;">
+        <input name="phone" type="tel" placeholder="Phone number used to order" maxlength="14" style="padding:12px 14px; border:1px solid var(--line); background:rgba(255,255,255,.04); border-radius:10px; color:var(--ivory); font:inherit;">
+        <button class="btn btn-accent" type="submit" style="justify-content:center;">Track</button><span id="trackMsg" style="font-size:13px; color:var(--shop); align-self:center;"></span>
+      </form>
+      <div id="trackOut"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="policies" style="padding-top:10px;">
+  <div class="shell">
+    <div class="eyebrow reveal">Shipping, returns &amp; seller details</div>
+    <div class="gx-pol reveal" style="margin-top:14px;">
+      <div><b>Delivery</b>Free delivery across India. Products from Indian suppliers usually arrive in 3–7 days; imported products in 15–30 days. Each product shows its own delivery time and country of origin.</div>
+      <div><b>Replacement &amp; refunds</b>If an item arrives damaged, defective or wrong, WhatsApp us within 7 days of delivery with an unboxing video or photos and we replace it or refund you. If we can't ship your order, you get a full refund to your UPI account.</div>
+      <div><b>Cancellation</b>You can cancel for a full refund until the order is placed with our supplier (status "Order placed with supplier"). After that, the replacement policy applies.</div>
+      <div><b>Prices</b>All prices are final and include delivery. No hidden charges at checkout.</div>
+      <div><b>Seller</b>GenXMall by Vishal Singh, Mumbai, Maharashtra. Products are sourced from verified suppliers in India and abroad and shipped directly to you.</div>
+      <div><b>Help &amp; complaints</b>WhatsApp <a id="gxWaPol" target="_blank" rel="noopener" style="color:var(--gx);">+91 83695 78225</a> or email <a href="mailto:vsnonchalant@gmail.com" style="color:var(--gx);">vsnonchalant@gmail.com</a>. We reply within 24 hours and resolve complaints within 30 days.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px;">
   <div class="shell">
     <form class="cs-form reveal" id="csForm" novalidate>
-      <div class="eyebrow">Early list</div>
-      <h3 style="font-size:24px; margin-top:10px;">Be the first to know when GenXMall opens</h3>
+      <div class="eyebrow">New-arrival alerts</div>
+      <h3 style="font-size:24px; margin-top:10px;">Hear first when new trending products arrive</h3>
       <input id="csName" type="text" placeholder="Your name" autocomplete="name" aria-label="Your name">
       <input id="csEmail" type="email" placeholder="you@email.com" autocomplete="email" aria-label="Email">
       <input id="csPhone" type="tel" placeholder="WhatsApp number (optional)" autocomplete="tel" aria-label="WhatsApp number">
       <input class="hp-field" id="csHoney" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-accent" id="csSend" type="submit" style="width:100%; justify-content:center; margin-top:16px;">Join the early list</button>
+      <button class="btn btn-accent" id="csSend" type="submit" style="width:100%; justify-content:center; margin-top:16px;">Get new-arrival alerts</button>
       <div class="notice" id="csResult" style="display:none;"></div>
       <p style="font-size:12.5px; color:var(--ivory-dim); margin-top:14px;">Questions or partnership interest? <a href="contact.html?reason=GenXMall" style="color:#7A4FE0;">Write to me</a> or WhatsApp <a href="https://wa.me/919136540798" target="_blank" rel="noopener" style="color:#7A4FE0;">+91 91365 40798</a>.</p>
     </form>
   </div>
 </section>
 
+<section class="section" style="padding-top:0;">
+  <div class="shell">
+    <div id="ownPanel" hidden>
+      <div class="eyebrow">Owner · GenXMall</div>
+      <div class="gx-tabs"><button type="button" data-otab="orders" aria-pressed="true">Orders</button><button type="button" data-otab="products" aria-pressed="false">Products</button><button type="button" data-otab="add" aria-pressed="false">+ Add product</button></div>
+      <div id="ownBody"></div>
+    </div>
+    <form class="card" id="ownLogin" hidden novalidate style="max-width:460px; margin:26px auto 0; padding:18px;">
+      <div class="eyebrow">Owner sign in</div>
+      <input id="ownPass" type="password" autocomplete="current-password" placeholder="Owner password" aria-label="Owner password" style="margin-top:10px; width:100%; padding:12px 14px; border:1px solid var(--line); background:rgba(255,255,255,.04); border-radius:10px; color:var(--ivory); font:inherit;">
+      <div style="display:flex; gap:10px; align-items:center; margin-top:10px;"><button class="btn btn-accent" type="submit">Enter owner mode</button><span id="ownLoginMsg" style="font-size:13px; color:var(--shop);"></span></div>
+    </form>
+    <div style="text-align:center; margin-top:14px;"><button type="button" id="ownLink" style="background:none; border:none; color:var(--ivory-dim); text-decoration:underline; cursor:pointer; font-size:12px;">Owner</button></div>
+  </div>
+</section>
+
+<button type="button" class="gx-cartbtn" id="gxCartBtn" hidden aria-label="Open cart">🛒 <span id="gxCartCount">0</span> · <span id="gxCartTotal">₹0</span></button>
+
 <script src="js/shell.js"></script>
 <script src="js/config.js"></script>
 <script src="js/backend.js"></script>
+<script src="js/upi-proof.js?v=2"></script>
+<script src="js/genxmall.js?v=1"></script>
 <script>
   (function(){
     const $ = (id) => document.getElementById(id);
@@ -81,7 +178,7 @@
       const box = $('csResult');
       const err = VS.validate([{ el: $('csName'), req: true, label: 'Your name' }, { el: $('csEmail'), req: true, type: 'email', label: 'Email' }, { el: $('csPhone'), type: 'phone' }]);
       if (err) { box.style.display = 'block'; box.className = 'notice err'; box.textContent = err; return; }
-      const f = { name: $('csName').value.trim(), email: $('csEmail').value.trim(), phone: $('csPhone').value.trim(), interest: 'GenXMall early list', _honey: $('csHoney').value };
+      const f = { name: $('csName').value.trim(), email: $('csEmail').value.trim(), phone: $('csPhone').value.trim(), interest: 'GenXMall new-arrival alerts', _honey: $('csHoney').value };
       const res = await VS.busy($('csSend'), 'Joining…', () => VS.submitRequest('contact', f, { prefix: 'EARLY', subject: 'GenXMall early list — ' + f.name, autoresponse: 'You are on the GenXMall early list. You will hear from me as soon as it opens. — Vishal Singh' }));
       VS.showResult(box, res, { okTitle: 'You are on the list', okText: 'I will let you know as soon as GenXMall opens.', summary: `GenXMall early list\nName: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone}`, subject: 'GenXMall early list' });
     });
