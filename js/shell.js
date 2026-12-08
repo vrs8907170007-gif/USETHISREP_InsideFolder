@@ -6,13 +6,12 @@ document.documentElement.classList.add("js");
     ["index.html", "Home"],
     ["Story", [["about.html", "About Me"], ["accomplishments.html", "Accomplishments"], ["experience.html", "Experience & Work"], ["gallery.html", "Certificates"], ["contribution.html", "Contribution"], ["library.html", "Library"]]],
     ["Ventures", [["pandora-city.html", "Pandora City"], ["forever-fyre.html", "Forever FYRE"]]],
-    ["Talk2Me", [["talk2me.html", "Talk2Me rooms"], ["talk2me.html#wisdom", "Daily Wisdom"]]],
     ["bookstore.html", "Bookstore"],
     ["numerology.html", "Numerology"],
     ["Shop", [["shopindia.html", "ShopIndia"], ["genxmall.html", "GenXMall"]]],
     ["top-brands.html", "Top Brands"],
     ["live-demos.html", "Live Demos"],
-    ["contact.html", "Contact"],
+    ["Talk2Me", [["talk2me.html", "Talk2Me rooms"], ["talk2me.html#wisdom", "Daily Wisdom"], ["contact.html", "Contact"]]],
   ];
 
   function currentFile(){
