@@ -14,7 +14,7 @@ window.LIVE_DEMOS = [
     url: 'https://vsofficial.vercel.app/',
     preview: 'index.html',
     shot: 'assets/demos/vsofficial.webp',
-    price: 24999, advance: 7499, delivery: '21 days',
+    pkg: 'complete-store',
     specs: [
       '25+ pages: story, career, gallery, certificates, ventures, contact',
       'Bookstore with hover teaser videos and Amazon links',
@@ -33,7 +33,7 @@ window.LIVE_DEMOS = [
     url: 'https://vsofficial.vercel.app/shopindia.html',
     preview: 'shopindia.html',
     shot: 'assets/demos/shopindia.webp',
-    price: 14999, advance: 4499, delivery: '14 days',
+    pkg: 'complete-store',
     specs: [
       '12 categories, search and filters',
       'Visitors post items with photos; nothing goes live until you approve',
@@ -51,7 +51,7 @@ window.LIVE_DEMOS = [
     url: 'https://vsofficial.vercel.app/top-brands.html',
     preview: 'top-brands.html',
     shot: 'assets/demos/top-brands.webp',
-    price: 19999, advance: 5999, delivery: '14 days',
+    pkg: 'complete-store',
     specs: [
       'Open bidding with instant re-ranking when a higher bid is confirmed',
       '53 categories in 8 groups, Top 10 per category',
@@ -69,7 +69,7 @@ window.LIVE_DEMOS = [
     url: 'https://vsofficial.vercel.app/numerology.html',
     preview: 'numerology.html',
     shot: 'assets/demos/numerology.webp',
-    price: 12999, advance: 3999, delivery: '10 days',
+    pkg: 'smart-automation',
     specs: [
       'Free instant calculator to bring in visitors',
       'Packages with add-ons and a guided booking form',
@@ -87,7 +87,7 @@ window.LIVE_DEMOS = [
     url: 'https://vsofficial.vercel.app/bookstore.html',
     preview: 'bookstore.html',
     shot: 'assets/demos/bookstore.webp',
-    price: 9999, advance: 2999, delivery: '7 days',
+    pkg: 'ai-store-upi',
     specs: [
       'Book grid with covers, series and hover teaser videos',
       'Amazon links for every format',
@@ -98,3 +98,52 @@ window.LIVE_DEMOS = [
     tools: ['HTML5', 'CSS3', 'JavaScript', 'Vercel Functions', 'Razorpay', 'FormSubmit', 'Claude AI']
   }
 ];
+
+/* ===========================================================
+   PACKAGES, ADD-ONS, AMC — prices in ₹, before GST.
+   advance = 30% of the order total, paid by UPI QR to book.
+   =========================================================== */
+window.LD_PACKAGES = [
+  { id:'starter', no:1, name:'Starter Business Website', price:6999, delivery:'5 days', market:'₹8,000–15,000',
+    lead:'A clean, fast website that puts your business on the map.',
+    features:['5 responsive pages: About, Team, Products/Services, Offers, Contact','Colour theme matched to your brand','Mobile-first design and basic on-page SEO','Contact form and WhatsApp click-to-chat','Free deployment with SSL (https)'] },
+  { id:'ai-ready', no:2, name:'AI-Ready Website', price:12999, delivery:'7 days', market:'₹15,000–25,000', popular:true,
+    lead:'Everything in Starter, plus an assistant that answers visitors for you.',
+    features:['Everything in Starter','AI FAQ assistant trained on your business information','Live WhatsApp chat button','Google Maps, social links and reviews section','Choice of 50+ curated designs'] },
+  { id:'smart-automation', no:3, name:'Smart Automation Website', price:19999, delivery:'10 days', market:'₹25,000–45,000',
+    lead:'Collect leads and reply to them automatically, day and night.',
+    features:['Everything in AI-Ready','Lead forms saved to Google Sheets','Instant auto-reply to every visitor (email / WhatsApp)','Weekly lead report emailed from your own Gmail','Visitor analytics'] },
+  { id:'ai-store-upi', no:4, name:'AI Store – UPI', price:24999, delivery:'14 days', market:'₹25,000–35,000',
+    lead:'Sell online with UPI and no payment-gateway fees.',
+    features:['Everything in Smart Automation','Product catalogue (up to 50 items) and cart','UPI QR checkout with automatic UTR + screenshot check','Order emails and WhatsApp alerts','Owner order panel'] },
+  { id:'complete-store', no:5, name:'Complete E-commerce Store', price:44999, delivery:'21 days', market:'₹50,000–1,00,000',
+    lead:'A full online store with cards, netbanking, EMI and order management.',
+    features:['Everything in AI Store – UPI','Razorpay (cards, netbanking, UPI, EMI) or Shopify','Product database, inventory and order management','Customer accounts, coupons and GST invoices','Gateway fees (about 2% per sale) paid by you at actuals'] },
+  { id:'ai-concierge', no:6, name:'AI Concierge Website', price:99999, from:true, delivery:'from 30 days', market:'₹2,00,000–8,00,000',
+    lead:'A world-class, fully AI-driven website that sells for you.',
+    features:['Custom design with high-end motion and visual effects','AI concierge that greets visitors, answers, advises what to buy and guides them to the right service','Appointment booking and payments inside the chat','Hands over to you on WhatsApp when a human is needed','Hindi + English, with a dashboard of every conversation'] }
+];
+window.LD_ADDONS = [
+  { id:'micro-anim', name:'Micro-animation (CSS / Lottie)', price:1499, unit:'each' },
+  { id:'anim-2d', name:'2D animation / animated banner', price:3499, unit:'each' },
+  { id:'anim-3d', name:'3D animation / 3D product view', price:6499, unit:'each' },
+  { id:'page', name:'Extra page', price:699, unit:'per page' },
+  { id:'dropdown', name:'Dropdown menu page', price:699, unit:'per page' },
+  { id:'form', name:'Extra form', price:999, unit:'per form' },
+  { id:'logo', name:'Logo design (3 options)', price:1499, unit:'one-time' },
+  { id:'gbp', name:'Google Business Profile setup', price:999, unit:'one-time' },
+  { id:'seo', name:'SEO starter pack (sitemap, schema, 10 keywords)', price:1999, unit:'one-time' },
+  { id:'lang', name:'Hindi / Marathi version (up to 5 pages)', price:1999, unit:'per language' },
+  { id:'blog', name:'Blog / news section', price:2999, unit:'one-time' },
+  { id:'booking', name:'Appointment / booking calendar', price:2999, unit:'one-time' },
+  { id:'products', name:'Product upload', price:999, unit:'per 25 products' },
+  { id:'email', name:'Professional email (you@yourbrand.com)', price:999, unit:'setup' },
+  { id:'copy', name:'Copywriting', price:499, unit:'per page' }
+];
+window.LD_AMC = [
+  { id:'amc-basic', name:'Care', price:499, points:['Security and uptime checks','1 small change a month','WhatsApp support, reply within 4 working hours'] },
+  { id:'amc-plus', name:'Care Plus', price:999, points:['Everything in Care','4 small changes a month','Monthly visitor report','AI assistant usage at cost'] },
+  { id:'amc-pro', name:'Care Pro', price:1999, points:['Everything in Care Plus','Unlimited small changes','24x7 WhatsApp + phone support','Priority fixes the same day'] }
+];
+window.LD_EXPRESS = 0.25;   // 72-hour delivery: +25% of the package
+window.LD_ADVANCE = 0.30;   // booking advance

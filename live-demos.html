@@ -65,6 +65,47 @@
   .own-order .ac{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
   .own-order .ac button{ font-size:12px; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--ivory); cursor:pointer; }
   @media (prefers-reduced-motion:reduce){ .ld-inner{ transition-duration:.01s; } }
+  /* v57: packages, quote, demo rows */
+  .ld-pk-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:24px; }
+  @media (max-width:1000px){ .ld-pk-grid{ grid-template-columns:repeat(2,1fr); } } @media (max-width:640px){ .ld-pk-grid{ grid-template-columns:1fr; } }
+  .ld-pk{ position:relative; display:flex; flex-direction:column; border:1px solid var(--line); border-radius:18px; padding:22px; background:rgba(255,255,255,.025); }
+  .ld-pk.pop{ border-color:var(--gold); background:linear-gradient(170deg, rgba(212,175,106,.14), rgba(255,255,255,.02)); box-shadow:0 14px 40px rgba(212,175,106,.12); }
+  .ld-pk .badge{ position:absolute; top:-12px; left:22px; background:linear-gradient(180deg,#e9c46a,#d4af37); color:#0b1020; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; border-radius:999px; padding:5px 12px; }
+  .ld-pk .no{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ivory-dim); }
+  .ld-pk h3{ font-size:22px; margin-top:4px; }
+  .ld-pk .lead{ font-size:13.5px; color:var(--ivory-dim); margin-top:6px; min-height:38px; }
+  .ld-pk .pr{ margin-top:12px; } .ld-pk .pr b{ font-family:var(--font-display); font-size:34px; color:var(--gold); font-weight:600; }
+  .ld-pk .pr small{ display:block; font-size:12px; color:var(--ivory-dim); margin-top:2px; } .ld-pk .pr s{ opacity:.8; }
+  .ld-pk ul{ margin:14px 0 16px 18px; font-size:13.5px; line-height:1.65; flex:1; }
+  .ld-pk .row{ display:flex; gap:8px; flex-wrap:wrap; } .ld-pk .row .btn{ font-size:12.5px; padding:9px 14px; }
+  .ld-quote{ display:grid; grid-template-columns:1.4fr 1fr; gap:30px; padding:26px 28px; }
+  @media (max-width:860px){ .ld-quote{ grid-template-columns:1fr; } }
+  .ld-lab{ display:block; font-size:13px; color:var(--ivory-dim); font-weight:600; }
+  .ld-lab select, .ld-lab input{ display:block; width:100%; margin-top:6px; padding:11px 12px; border:1px solid var(--line); background:#14161d; border-radius:10px; color:var(--ivory); font:inherit; font-weight:400; }
+  .ld-addon-list{ display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin-top:8px; }
+  @media (max-width:560px){ .ld-addon-list{ grid-template-columns:1fr; } }
+  .ld-addon{ display:flex; align-items:center; gap:8px; font-size:13px; border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+  .ld-addon span{ flex:1; } .ld-addon em{ font-style:normal; color:var(--gold); font-size:12px; white-space:nowrap; }
+  .ld-addon input[type=number]{ width:52px; padding:5px 6px; border:1px solid var(--line); background:#14161d; border-radius:8px; color:var(--ivory); font:inherit; }
+  .ld-check{ display:flex; gap:8px; align-items:center; font-size:13.5px; margin-top:12px; }
+  .ld-quote-sum{ border:1px solid rgba(212,175,106,.45); border-radius:16px; padding:20px; background:rgba(212,175,106,.06); align-self:start; position:sticky; top:90px; }
+  .ld-quote-sum table{ width:100%; font-size:13.5px; border-collapse:collapse; } .ld-quote-sum td{ padding:5px 0; vertical-align:top; } .ld-quote-sum td:last-child{ text-align:right; white-space:nowrap; padding-left:10px; }
+  .ld-quote-sum .tot td{ border-top:1px solid var(--line); padding-top:10px; font-weight:700; font-size:15px; }
+  .ld-quote-sum .adv b{ font-family:var(--font-display); font-size:30px; color:var(--gold); }
+  .ld-rows{ display:grid; gap:34px; margin-top:26px; }
+  .ld-row{ display:grid; grid-template-columns:1.15fr 1fr; gap:30px; align-items:start; }
+  @media (max-width:900px){ .ld-row{ grid-template-columns:1fr; gap:16px; } }
+  .ld-side{ display:flex; flex-direction:column; gap:12px; }
+  .ld-rate{ border:1px solid rgba(212,175,106,.45); border-radius:14px; padding:14px 16px; background:rgba(212,175,106,.06); display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }
+  .ld-rate .k{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ivory-dim); } .ld-rate .v{ font-weight:700; } .ld-rate b{ font-family:var(--font-display); font-size:26px; color:var(--gold); }
+  .ld-two{ display:grid; grid-template-columns:1.2fr 1fr; gap:24px; align-items:start; }
+  @media (max-width:900px){ .ld-two{ grid-template-columns:1fr; } }
+  .ld-table{ width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px; } .ld-table td{ padding:8px 0; border-bottom:1px solid var(--line); } .ld-table td:last-child{ text-align:right; white-space:nowrap; color:var(--gold); padding-left:10px; } .ld-table small{ color:var(--ivory-dim); }
+  .ld-amc{ display:grid; gap:12px; margin-top:12px; }
+  .ld-amc div{ border:1px solid var(--line); border-radius:12px; padding:12px 14px; } .ld-amc b{ font-size:15px; } .ld-amc em{ float:right; font-style:normal; color:var(--gold); font-weight:700; } .ld-amc p{ font-size:12.5px; color:var(--ivory-dim); margin-top:4px; }
+  .ld-terms{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:14px; }
+  @media (max-width:800px){ .ld-terms{ grid-template-columns:1fr; } }
+  .ld-terms div{ border:1px solid var(--line); border-radius:12px; padding:12px 14px; } .ld-terms b{ display:block; color:var(--gold); font-size:14px; } .ld-terms span{ font-size:13px; color:var(--ivory-dim); display:block; margin-top:4px; }
 </style>
 </head>
 <body class="shop">
@@ -73,30 +114,84 @@
   <div class="glow"></div>
   <div class="shell">
     <div class="eyebrow reveal">Live Demos · websites we build</div>
-    <h1 class="reveal">See it live. Order yours.</h1>
-    <p class="reveal">Real websites we have built and run, with their features, the tools behind them and what a site like it costs. <b>Tap a card</b> to flip it and see a live preview; <b>tap again</b> to open the site in its own window. Close that window to come back here.</p>
+    <h1 class="reveal">Websites that sell for you. Built in days.</h1>
+    <p class="reveal">Pick a package, see real sites we have built running live, and book yours with a 30% advance by UPI. Prices are about 30% below the Indian market rate, with no hidden costs.</p>
     <div class="ld-stats reveal" id="ldStats"></div>
-    <div class="sh-cta reveal"><a class="btn btn-accent" href="#demos">See the demos</a><a class="btn" id="heroWa" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+    <div class="sh-cta reveal"><a class="btn btn-accent" href="#packages">See packages</a><a class="btn" href="#quote">Get an instant quote</a><a class="btn ld-wa" id="heroMock" target="_blank" rel="noopener">Free homepage mockup in 24 hrs</a></div>
   </div>
 </section>
 
-<section class="section" id="demos" style="padding-top:40px;">
+<section class="section" id="packages" style="padding-top:44px;">
   <div class="shell">
-    <div class="ld-grid" id="ldGrid"></div>
+    <div class="eyebrow reveal">Packages</div>
+    <h2 class="reveal" style="font-size:clamp(28px,3.4vw,42px); margin:8px 0 6px;">Choose your website</h2>
+    <p class="reveal" style="color:var(--ivory-dim); font-size:14.5px; max-width:760px;">All prices are one-time and before GST. Domain about ₹600–900 a year at actuals; hosting ₹0 on Cloudflare Pages. Book with 30% now; pay the rest after you approve the finished site.</p>
+    <div class="ld-pk-grid" id="ldPackages"></div>
+  </div>
+</section>
+
+<section class="section" id="quote" style="padding-top:20px;">
+  <div class="shell">
+    <div class="card reveal ld-quote">
+      <div>
+        <div class="eyebrow">Instant quote</div>
+        <h2 style="font-size:clamp(26px,3vw,36px); margin:8px 0 14px;">Build your price</h2>
+        <label class="ld-lab">Package<select id="qPkg"></select></label>
+        <div class="ld-lab" style="margin-top:14px;">Add-ons</div>
+        <div class="ld-addon-list" id="qAddons"></div>
+        <label class="ld-check"><input type="checkbox" id="qExpress"> Express delivery in 72 hours (+25% of the package)</label>
+        <label class="ld-lab" style="margin-top:12px;">Monthly care plan (optional)<select id="qAmc"></select></label>
+        <label class="ld-lab" style="margin-top:12px;">Referral code (optional)<input id="qRef" maxlength="30" placeholder="Name or phone of the person who referred you"></label>
+      </div>
+      <div class="ld-quote-sum" id="qSum"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="demos" style="padding-top:20px;">
+  <div class="shell">
+    <div class="eyebrow reveal">Live demos</div>
+    <h2 class="reveal" style="font-size:clamp(28px,3.4vw,42px); margin:8px 0 6px;">See our work, live</h2>
+    <p class="reveal" style="color:var(--ivory-dim); font-size:14.5px; max-width:760px;"><b>Tap a frame</b> to flip it and see a live preview. <b>Tap again</b> to open the real site in its own window; close that window to come back here.</p>
+    <div class="ld-rows" id="ldGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="addons" style="padding-top:20px;">
+  <div class="shell">
+    <div class="ld-two">
+      <div class="card reveal" style="padding:24px 26px;">
+        <div class="eyebrow">Add-ons</div>
+        <table class="ld-table" id="ldAddonTable"></table>
+      </div>
+      <div class="reveal">
+        <div class="card" style="padding:24px 26px;">
+          <div class="eyebrow">Monthly care plans</div>
+          <p style="color:var(--ivory-dim); font-size:13.5px; margin-top:6px;">Keep your site safe, updated and supported. Cancel any time.</p>
+          <div class="ld-amc" id="ldAmc"></div>
+        </div>
+        <div class="card" style="padding:22px 26px; margin-top:20px;">
+          <div class="eyebrow">Refer &amp; save</div>
+          <p style="font-size:14.5px; margin-top:8px;">Refer a business owner: when they order, <b>you both get ₹500 off</b>. Already have a website from us? <a href="top-brands.html" style="color:var(--gold);">Get it listed in Top Brands</a>.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="section" style="padding-top:10px;">
-  <div class="shell" style="max-width:900px;">
+  <div class="shell" style="max-width:980px;">
     <div class="card reveal" style="padding:24px 28px;">
-      <div class="eyebrow">How ordering works</div>
-      <ol style="margin:12px 0 0 18px; line-height:1.8; font-size:14.5px;">
-        <li>Pick a demo and tap <b>Order this</b>. Tell us your business and what you need.</li>
-        <li>Pay the booking advance by <b>UPI QR</b> and add your UTR and payment screenshot.</li>
-        <li>We check the payment (usually within a day) and WhatsApp you to start. The advance counts towards the full price; the balance is paid on delivery.</li>
-        <li>If we can't take up your project, the advance is refunded in full.</li>
-      </ol>
-      <p style="margin-top:12px; font-size:13.5px; color:var(--ivory-dim);">Questions first? Chat with Vishal on WhatsApp: <a id="waText" target="_blank" rel="noopener" style="color:var(--gold);">+91 83695 78225</a></p>
+      <div class="eyebrow">How it works &amp; our promises</div>
+      <div class="ld-terms">
+        <div><b>1 · Free mockup</b><span>WhatsApp us your business details and get a homepage mockup within 24 hours, free.</span></div>
+        <div><b>2 · Book with 30%</b><span>Pay the advance by UPI QR. Full refund if we can't start your project.</span></div>
+        <div><b>3 · Approve, then pay</b><span>Pay the balance only after you approve the finished site. We put it live with SSL.</span></div>
+        <div><b>Support</b><span>WhatsApp support with a reply within 4 working hours. 24x7 support comes with Care Pro.</span></div>
+        <div><b>Changes</b><span>2 small changes a month free for the first 3 months; after that, a care plan.</span></div>
+        <div><b>No hidden costs</b><span>Domain about ₹600–900 a year, hosting ₹0, payment-gateway fees about 2% per sale, AI usage at cost. GST extra.</span></div>
+      </div>
+      <p style="margin-top:14px; font-size:13.5px; color:var(--ivory-dim);">Questions first? Chat with Vishal on WhatsApp: <a id="waText" target="_blank" rel="noopener" style="color:var(--gold);">+91 83695 78225</a></p>
     </div>
     <div class="own-panel" id="ownPanel" hidden style="margin-top:30px;">
       <div class="eyebrow">Owner · Live Demos orders</div>
@@ -118,8 +213,8 @@
 <script src="js/backend.js"></script>
 <script src="js/upi-proof.js?v=2"></script>
 <script src="js/listing.js?v=2"></script>
-<script src="js/demos-data.js?v=1"></script>
-<script src="js/live-demos.js?v=1"></script>
+<script src="js/demos-data.js?v=2"></script>
+<script src="js/live-demos.js?v=3"></script>
 <script src="js/stats.js?v=29" defer></script>
 </body>
 </html>
