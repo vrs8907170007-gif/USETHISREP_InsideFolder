@@ -9,7 +9,8 @@
 import { redis, configured, istDate, json } from "./_lib.mjs";
 
 const P = "vs:listing:";
-const STATIC_IDS = new Set(["skoda-superb-2nd-gen-mumbai", "benelli-tnt-600i-2015", "bose-321-gs-series-2"]);   // sponsored items in js/shop-data.js
+const STATIC_IDS = new Set(["skoda-superb-2nd-gen-mumbai", "benelli-tnt-600i-2015", "bose-321-gs-series-2",
+  "demo-vsofficial", "demo-shopindia", "demo-top-brands", "demo-numerology", "demo-bookstore"]);   // + Live Demos comment threads (js/demos-data.js)   // sponsored items in js/shop-data.js
 // visitor/owner items from the marketplace (api/market.mjs) get a thread once approved
 async function listingExists(id) {
   if (STATIC_IDS.has(id)) return true;

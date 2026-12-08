@@ -11,6 +11,7 @@ document.documentElement.classList.add("js");
     ["numerology.html", "Numerology"],
     ["Shop", [["shopindia.html", "ShopIndia"], ["genxmall.html", "GenXMall"]]],
     ["top-brands.html", "Top Brands"],
+    ["live-demos.html", "Live Demos"],
     ["contact.html", "Contact"],
   ];
 
@@ -160,6 +161,7 @@ document.documentElement.classList.add("js");
           <a href="talk2me.html#wisdom">Daily Wisdom</a>
           <a href="shopindia.html">ShopIndia</a>
           <a href="top-brands.html">Top Brands</a>
+          <a href="live-demos.html">Live Demos</a>
           <a href="genxmall.html">GenXMall</a>
           <a href="admin.html" rel="nofollow">Owner login</a>
         </div>

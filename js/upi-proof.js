@@ -88,7 +88,7 @@
           <label style="font-size:13px;color:var(--ivory-dim);">Payment screenshot * (the success screen showing amount and UTR)<input name="shot" type="file" accept="image/*" style="display:block;margin-top:6px;color:var(--ivory);"></label>
           <div data-res style="font-size:13.5px;"></div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;"><button class="btn btn-accent" type="submit" data-go>Check &amp; submit</button><span data-msg style="font-size:13px;color:var(--shop);"></span></div>
-          <p style="font-size:12px;color:var(--ivory-dim);">Your screenshot is read on this device to check the UTR and amount. The bid counts once the payment is confirmed in our account, usually within a day.</p>
+          <p style="font-size:12px;color:var(--ivory-dim);">Your screenshot is read on this device to check the UTR and amount. ${esc(o.note || 'The bid counts once the payment is confirmed in our account, usually within a day.')}</p>
         </form></div>`;
       document.body.appendChild(d); document.body.style.overflow = 'hidden';
       const close = (err) => { d.remove(); document.body.style.overflow = ''; if (err) reject(err); };
