@@ -13,7 +13,7 @@
     cart:'Your cart is empty.', 'item-gone':'One item in your cart is no longer available. It has been removed; please check your cart.', amount:'The cart total changed. Please check your cart and pay again.',
     utr:'Please enter the UPI transaction ID (UTR).', 'utr-used':'That UTR has already been used for an order. Please check the transaction ID.', shot:'Please add a payment screenshot.', agree:'Please tick the box to continue.',
     'not-found':'No order found with that number and phone.', 'not-shipped':'You can confirm once the order has shipped.', 'wrong-key':'Wrong password.', 'not-configured':'The shop is being set up. Please WhatsApp us to order.',
-    title:'Please enter a product name.', category:'Please choose a category.', cost:'Please enter the supplier cost price.', mult:'Markup must be between 5x and 10x.', source:'Please choose the supplier source.', supplierUrl:'Please paste the supplier product link (https://…).', origin:'Please enter the country of origin.', photo:'Please add at least one photo.', image:'One photo could not be used. Please try another.' };
+    title:'Please enter a product name.', category:'Please choose a category.', cost:'Please enter the supplier cost price.', mult:'Markup must be between 5x and 10x (or enter a fixed price).', price:'The customer price must be at least your cost.', options:'Check the options: each line needs a name, a price and a cost, and the price must be at least the cost.', source:'Please choose the supplier source.', supplierUrl:'Please paste the supplier product link (https://…).', origin:'Please enter the country of origin.', photo:'Please add at least one photo.', image:'One photo could not be used. Please try another.' };
   const why = (e) => WHY[e.reason] || 'Something went wrong. Please try again, or WhatsApp us.';
   const CATS = [['all','All','✨'],['gadgets','Gadgets & Accessories','🎧'],['home-kitchen','Home & Kitchen','🏠'],['fashion','Fashion & Jewellery','👗'],['beauty','Beauty & Personal Care','💄'],['fitness','Fitness & Outdoor','🏋️'],['kids-toys','Kids & Toys','🧸'],['auto','Car & Bike Accessories','🚗'],['spiritual-gifts','Spiritual & Gifts','🪔'],['office','Office & Stationery','🖊️'],['pets','Pet Supplies','🐾']];
   const catName = (id) => (CATS.find(c => c[0] === id) || [, id])[1];
@@ -36,7 +36,7 @@
     const g = $('gxGrid'); g.className = 'gx-grid';
     g.innerHTML = list.length ? list.map(p => `<button type="button" class="gx-card" data-p="${p.id}">
       <img src="${img(p.id, 0)}" alt="${esc(p.title)}" loading="lazy">
-      <div class="b"><h3>${esc(p.title)}</h3><div class="gx-price">${inr(p.price)}</div>
+      <div class="b"><h3>${esc(p.title)}</h3><div class="gx-price">${p.options ? 'From ' : ''}${inr(p.price)}</div>
       <div class="gx-meta">${p.stock ? `Free delivery · ${esc(p.deliveryDays)}` : 'Out of stock'}${p.abroad ? ' · imported' : ''}</div></div></button>`).join('')
       : '<p style="color:var(--ivory-dim);">No products match. Try another category or search.</p>';
   }
@@ -53,11 +53,13 @@
     return { m, close };
   }
   function productModal(p){
-    let qty = 1;
+    let qty = 1, opt = p.options ? p.options.choices[0].name : '';
+    const optPrice = () => p.options ? (p.options.choices.find(c => c.name === opt) || p.options.choices[0]).price : p.price;
     const { m, close } = modal(`<div class="gx-pd">
       <div><img class="main" src="${img(p.id, 0)}" alt="${esc(p.title)}"><div class="gx-thumbs">${Array.from({ length: p.images }, (_, n) => `<img src="${img(p.id, n)}" alt="" data-n="${n}" aria-pressed="${n === 0}">`).join('')}</div></div>
       <div><div class="eyebrow" style="color:var(--gx);">${esc(catName(p.category))}</div><h2 style="font-size:clamp(24px,3vw,32px); margin-top:6px;">${esc(p.title)}</h2>
-        <div class="gx-price" style="font-size:34px; margin-top:10px;">${inr(p.price)}</div>
+        <div class="gx-price" data-pp style="font-size:34px; margin-top:10px;">${inr(optPrice())}</div>
+        ${p.options ? `<label style="display:block; margin-top:12px; font-size:13.5px;">${esc(p.options.label)} <select data-opt style="margin-top:6px; padding:9px 12px; border-radius:8px; background:#14161d; color:var(--ivory); border:1px solid var(--line); font:inherit; width:100%; max-width:320px;">${p.options.choices.map(c => `<option value="${esc(c.name)}">${esc(c.name)} — ${inr(c.price)}</option>`).join('')}</select></label>` : ''}
         <div class="gx-meta" style="margin-top:4px;">Inclusive of delivery · ${esc(p.deliveryDays)} · Country of origin: ${esc(p.origin)}${p.abroad ? ' · ships from abroad' : ''}</div>
         ${p.highlights && p.highlights.length ? `<ul style="margin:14px 0 0 18px; font-size:14px; line-height:1.7;">${p.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
         ${p.stock ? `<div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:18px;"><div class="gx-qty"><button type="button" data-q="-1" aria-label="Less">−</button><span data-qv>1</span><button type="button" data-q="1" aria-label="More">+</button></div>
@@ -65,12 +67,13 @@
         <a class="btn" style="margin-top:12px; background:#1f9d55; border-color:#1f9d55; color:#fff;" target="_blank" rel="noopener" href="${wa(`Hi, I have a question about "${p.title}" on GenXMall (${location.origin}/genxmall.html#p-${p.id}).`)}">Ask on WhatsApp</a>
       </div></div>
       ${p.description ? `<div style="white-space:pre-wrap; margin-top:20px; font-size:14.5px; line-height:1.7; color:var(--ivory-dim);">${esc(p.description)}</div>` : ''}`);
-    const main = m.querySelector('.main');
+    const main = m.querySelector('.main'), sel = m.querySelector('[data-opt]');
+    if (sel) sel.addEventListener('change', () => { opt = sel.value; m.querySelector('[data-pp]').textContent = inr(optPrice()); });
     m.querySelector('.gx-thumbs').addEventListener('click', (e) => { const t = e.target.closest('[data-n]'); if (!t) return; main.src = img(p.id, t.dataset.n); m.querySelectorAll('.gx-thumbs img').forEach(x => x.setAttribute('aria-pressed', x === t)); });
     m.addEventListener('click', (e) => {
       const d = e.target.closest('[data-q]'); if (d) { qty = Math.max(1, Math.min(10, qty + Number(d.dataset.q))); m.querySelector('[data-qv]').textContent = qty; return; }
-      if (e.target.closest('[data-add]')) { addToCart(p.id, qty); close(); toast(`Added to cart: ${p.title}`); return; }
-      if (e.target.closest('[data-buy]')) { addToCart(p.id, qty); close(); cartModal(); }
+      if (e.target.closest('[data-add]')) { addToCart(p.id, qty, opt); close(); toast(`Added to cart: ${p.title}${opt ? ' (' + opt + ')' : ''}`); return; }
+      if (e.target.closest('[data-buy]')) { addToCart(p.id, qty, opt); close(); cartModal(); }
     });
   }
   function toast(t){ const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:300;background:#14161d;border:1px solid var(--gx);color:var(--ivory);padding:10px 16px;border-radius:999px;font-size:13.5px;'; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
@@ -78,10 +81,12 @@
   // ---------- cart (kept in this browser)
   let cart = []; try { cart = JSON.parse(store.get(CART_KEY) || '[]'); } catch (e) { cart = []; }
   const saveCart = () => { store.set(CART_KEY, JSON.stringify(cart)); renderCartBtn(); };
-  const lines = () => cart.map(l => ({ ...l, p: products.find(x => x.id === l.id) })).filter(l => l.p);
-  const total = () => lines().reduce((t, l) => t + l.p.price * l.qty, 0);
-  function addToCart(id, qty){ const l = cart.find(x => x.id === id); if (l) l.qty = Math.min(10, l.qty + qty); else cart.push({ id, qty }); saveCart(); }
-  function pruneCart(){ const before = cart.length; cart = cart.filter(l => products.some(p => p.id === l.id && p.stock)); if (cart.length !== before) saveCart(); }
+  const lk = (l) => l.id + '|' + (l.opt || '');
+  const choiceOf = (p, opt) => p && p.options ? p.options.choices.find(c => c.name === opt) : null;
+  const lines = () => cart.map(l => { const p = products.find(x => x.id === l.id), ch = choiceOf(p, l.opt); return { ...l, k: lk(l), p, unit: ch ? ch.price : p && p.price, name: p ? p.title + (ch ? ` — ${p.options.label}: ${ch.name}` : '') : '' }; }).filter(l => l.p);
+  const total = () => lines().reduce((t, l) => t + l.unit * l.qty, 0);
+  function addToCart(id, qty, opt){ opt = opt || ''; const l = cart.find(x => x.id === id && (x.opt || '') === opt); if (l) l.qty = Math.min(10, l.qty + qty); else cart.push({ id, qty, opt }); saveCart(); }
+  function pruneCart(){ const before = cart.length; cart = cart.filter(l => products.some(p => p.id === l.id && p.stock && (!p.options || choiceOf(p, l.opt)))); if (cart.length !== before) saveCart(); }
   function renderCartBtn(){ const n = lines().reduce((t, l) => t + l.qty, 0); $('gxCartBtn').hidden = !n; $('gxCartCount').textContent = n; $('gxCartTotal').textContent = inr(total()); }
   $('gxCartBtn').addEventListener('click', () => cartModal());
   function cartModal(){
@@ -89,16 +94,16 @@
     const draw = () => {
       const L = lines();
       m.querySelector('[data-body]').innerHTML = L.length ? `<div class="eyebrow">Your cart</div>
-        ${L.map(l => `<div class="gx-line"><img src="${img(l.id, 0)}" alt=""><div><div style="font-size:14px; font-weight:600;">${esc(l.p.title)}</div><div class="gx-meta">${inr(l.p.price)} each · ${esc(l.p.deliveryDays)}</div>
-          <div class="gx-qty" style="margin-top:6px;"><button type="button" data-cq="-1" data-id="${l.id}" aria-label="Less">−</button><span>${l.qty}</span><button type="button" data-cq="1" data-id="${l.id}" aria-label="More">+</button></div></div>
-          <div style="text-align:right;"><div style="font-weight:700;">${inr(l.p.price * l.qty)}</div><button type="button" data-rm="${l.id}" style="background:none; border:none; color:var(--ivory-dim); text-decoration:underline; cursor:pointer; font-size:12px; margin-top:6px;">Remove</button></div></div>`).join('')}
+        ${L.map(l => `<div class="gx-line"><img src="${img(l.id, 0)}" alt=""><div><div style="font-size:14px; font-weight:600;">${esc(l.name)}</div><div class="gx-meta">${inr(l.unit)} each · ${esc(l.p.deliveryDays)}</div>
+          <div class="gx-qty" style="margin-top:6px;"><button type="button" data-cq="-1" data-id="${esc(l.k)}" aria-label="Less">−</button><span>${l.qty}</span><button type="button" data-cq="1" data-id="${esc(l.k)}" aria-label="More">+</button></div></div>
+          <div style="text-align:right;"><div style="font-weight:700;">${inr(l.unit * l.qty)}</div><button type="button" data-rm="${esc(l.k)}" style="background:none; border:none; color:var(--ivory-dim); text-decoration:underline; cursor:pointer; font-size:12px; margin-top:6px;">Remove</button></div></div>`).join('')}
         <div style="display:flex; justify-content:space-between; margin-top:14px; font-size:16px;"><b>Total (free delivery)</b><b style="color:var(--gold);">${inr(total())}</b></div>
         <button type="button" class="btn btn-accent" data-checkout style="width:100%; justify-content:center; margin-top:16px;">Checkout · pay by UPI</button>` : '<p>Your cart is empty.</p>';
     };
     draw();
     m.addEventListener('click', (e) => {
-      const q = e.target.closest('[data-cq]'); if (q) { const l = cart.find(x => x.id === q.dataset.id); l.qty = Math.max(1, Math.min(10, l.qty + Number(q.dataset.cq))); saveCart(); draw(); return; }
-      const r = e.target.closest('[data-rm]'); if (r) { cart = cart.filter(x => x.id !== r.dataset.rm); saveCart(); draw(); return; }
+      const q = e.target.closest('[data-cq]'); if (q) { const l = cart.find(x => lk(x) === q.dataset.id); l.qty = Math.max(1, Math.min(10, l.qty + Number(q.dataset.cq))); saveCart(); draw(); return; }
+      const r = e.target.closest('[data-rm]'); if (r) { cart = cart.filter(x => lk(x) !== r.dataset.rm); saveCart(); draw(); return; }
       if (e.target.closest('[data-checkout]')) { close(); checkout(); }
     });
   }
@@ -136,9 +141,9 @@
       try { paid = await window.VSUpi.pay({ amount, ref, title: 'GenXMall order · ' + L.reduce((t, l) => t + l.qty, 0) + ' item(s)', note: 'Your order is confirmed once the payment shows in our account, usually within a few hours. You will get the order number to track it.' }); }
       catch (er) { return; }
       let res;
-      try { res = await post({ action:'order', website: f.website.value, agree: true, cart: cart.map(l => ({ id: l.id, qty: l.qty })), customer: v, upi: paid.upi, shot: paid.shot }); }
+      try { res = await post({ action:'order', website: f.website.value, agree: true, cart: cart.map(l => ({ id: l.id, qty: l.qty, opt: l.opt || '' })), customer: v, upi: paid.upi, shot: paid.shot }); }
       catch (er) { if (er.reason === 'item-gone') { load(); } done('Order not placed', esc(why(er)) + (er.reason === 'amount' ? '' : ` Your UPI transaction ID was <b>${esc(paid.upi.utr)}</b>; WhatsApp us if money left your account.`), ''); return; }
-      try { if (VS.submitRequest) await VS.submitRequest('genxmall-order', { order: res.ref, total: inr(res.total), items: L.map(l => `${l.qty} × ${l.p.title} (${inr(l.p.price)})`).join('; '), name: v.name, phone: v.phone, email: v.email,
+      try { if (VS.submitRequest) await VS.submitRequest('genxmall-order', { order: res.ref, total: inr(res.total), items: L.map(l => `${l.qty} × ${l.name} (${inr(l.unit)})`).join('; '), name: v.name, phone: v.phone, email: v.email,
         ship_to: `${v.address}${v.landmark ? ', ' + v.landmark : ''}, ${v.city}, ${v.state} ${v.pin}`, note: v.note, utr: paid.upi.utr, app: paid.upi.app, paid_to: paid.upi.paidTo, check: paid.upi.check.flag + ' – ' + paid.upi.check.note, supplier_links: 'see owner mode: ' + location.origin + '/genxmall.html#owner' },
         { ref: res.ref, subject: 'GENXMALL order — ' + res.ref + ' — ' + inr(res.total) + ' — ' + v.name + ' — ' + v.pin }); } catch (er) {}
       cart = []; saveCart();
@@ -215,7 +220,7 @@
     $('ownBody').innerHTML = `<p style="margin-top:12px; color:var(--ivory-dim); font-size:13.5px;">${list.length} product(s) · ${list.filter(p => p.active).length} live</p>` + (list.length ? list.map(p => `<div class="gx-own" data-pid="${p.id}" style="display:grid; grid-template-columns:70px 1fr; gap:12px;">
       <img src="${img(p.id, 0)}" alt="" style="width:70px; height:70px; object-fit:cover; border-radius:8px; background:#fff;">
       <div><b>${esc(p.title)}</b> ${p.active ? '' : '<span style="color:var(--shop);">(hidden)</span>'} ${p.stock ? '' : '<span style="color:var(--shop);">(out of stock)</span>'}
-        <div class="gx-meta" style="margin-top:4px;">${esc(catName(p.category))} · cost ${inr(p.cost)} × ${p.mult} = <b style="color:var(--gold);">${inr(p.price)}</b> · profit ${inr(p.price - p.cost)} · ${esc(p.source)} · ${esc(p.deliveryDays)}</div>
+        <div class="gx-meta" style="margin-top:4px;">${esc(catName(p.category))} · ${p.options ? `${esc(p.options.label)}: ${p.options.choices.map(c => `${esc(c.name)} ${inr(c.price)} (cost ${inr(c.cost)})`).join(' · ')}` : `cost ${inr(p.cost)}${p.mult ? ' × ' + p.mult : ''} = <b style="color:var(--gold);">${inr(p.price)}</b> · profit ${inr(p.price - p.cost)}`} · ${esc(p.source)} · ${esc(p.deliveryDays)}</div>
         <div class="ac"><button type="button" data-pa="edit">Edit</button><a href="${esc(p.supplierUrl)}" target="_blank" rel="noopener">Supplier ↗</a><a href="#p-${p.id}" data-pa="view">View in shop</a><button type="button" data-pa="del">Delete</button></div></div></div>`).join('') : '<p style="color:var(--ivory-dim);">No products yet. Use “+ Add product”.</p>');
     $('ownBody').onclick = async (e) => {
       const box = e.target.closest('[data-pid]'), a = e.target.closest('[data-pa]'); if (!box || !a) return; const p = list.find(x => x.id === box.dataset.pid);
@@ -240,7 +245,10 @@
         <label>Supplier source *<select name="source"><option value="">Choose…</option>${[['indiamart','IndiaMart (India)'],['other-india','Other Indian supplier'],['alibaba','Alibaba (imported)'],['other-abroad','Other overseas supplier']].map(s => `<option value="${s[0]}"${p.source === s[0] ? ' selected' : ''}>${s[1]}</option>`).join('')}</select></label></div>
       <div class="gx-2"><label>Supplier name<input name="supplier" maxlength="80" value="${esc(p.supplier || '')}"></label><label>Supplier product link * (never shown to customers)<input name="supplierUrl" maxlength="400" placeholder="https://…" value="${esc(p.supplierUrl || '')}"></label></div>
       <div class="gx-2"><label>Your cost per piece, delivered to customer (₹) *<input name="cost" type="number" min="1" value="${esc(p.cost || '')}"></label>
-        <label>Markup: <b data-mv>${p.mult}x</b><input name="mult" type="range" min="5" max="10" step="0.5" value="${p.mult}"></label></div>
+        <label>Markup: <b data-mv>${p.mult || 5}x</b><input name="mult" type="range" min="5" max="10" step="0.5" value="${p.mult || 5}"></label></div>
+      <label>Or a fixed customer price (₹) — overrides the markup<input name="price" type="number" min="1" value="${esc(!p.mult && !p.options && p.price ? p.price : '')}"></label>
+      <div class="gx-2"><label>Options name (e.g. Ring size)<input name="optLabel" maxlength="30" value="${esc(p.options ? p.options.label : '')}"></label>
+        <label>Options — one per line: name | price | cost<textarea name="optLines" rows="3" placeholder="6 | 3499 | 2215">${esc(p.options ? p.options.choices.map(c => `${c.name} | ${c.price} | ${c.cost}`).join('\n') : '')}</textarea></label></div>
       <div data-price style="font-size:14px;"></div>
       <div class="gx-2"><label>Country of origin * (required by law)<input name="origin" maxlength="40" placeholder="India / China / …" value="${esc(p.origin || '')}"></label><label>Delivery time (blank = automatic)<input name="deliveryDays" maxlength="20" placeholder="3–7 days or 15–30 days" value="${esc(p.deliveryDays || '')}"></label></div>
       <label>Highlights (one per line, up to 6)<textarea name="highlights" rows="4">${esc((p.highlights || []).join('\n'))}</textarea></label>
@@ -249,15 +257,16 @@
       <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:13.5px;"><label style="display:flex; gap:6px; align-items:center;"><input type="checkbox" name="active" style="width:auto;"${p.active ? ' checked' : ''}> Live in the shop</label><label style="display:flex; gap:6px; align-items:center;"><input type="checkbox" name="stock" style="width:auto;"${p.stock !== false ? ' checked' : ''}> In stock</label></div>
       <div style="display:flex; gap:10px; align-items:center;"><button class="btn btn-accent" type="submit">${p.id ? 'Save changes' : 'Add to GenXMall'}</button><span data-m style="font-size:13px; color:var(--shop);"></span></div></form>`;
     const f = $('ownBody').querySelector('form');
-    const price = () => { const c = Number(f.cost.value), m = Number(f.mult.value); f.querySelector('[data-mv]').textContent = m + 'x'; if (!c) { f.querySelector('[data-price]').textContent = ''; return; } const pr = Math.ceil((Math.ceil(c * m) + 1) / 10) * 10 - 1; f.querySelector('[data-price]').innerHTML = `Customer price <b style="color:var(--gold); font-size:18px;">${inr(pr)}</b> · your profit ${inr(pr - c)} per piece`; };
-    f.cost.addEventListener('input', price); f.mult.addEventListener('input', price); price();
+    const price = () => { const c = Number(f.cost.value), m = Number(f.mult.value), fx = Number(f.price.value); f.querySelector('[data-mv]').textContent = m + 'x'; if (c && fx) { f.querySelector('[data-price]').innerHTML = `Customer price <b style="color:var(--gold); font-size:18px;">${inr(fx)}</b> · your profit ${inr(fx - c)} per piece`; return; } if (!c) { f.querySelector('[data-price]').textContent = ''; return; } const pr = Math.ceil((Math.ceil(c * m) + 1) / 10) * 10 - 1; f.querySelector('[data-price]').innerHTML = `Customer price <b style="color:var(--gold); font-size:18px;">${inr(pr)}</b> · your profit ${inr(pr - c)} per piece`; };
+    f.cost.addEventListener('input', price); f.mult.addEventListener('input', price); f.price.addEventListener('input', price); price();
     $('ownBody').onclick = null;
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); const msg = f.querySelector('[data-m]'); msg.textContent = 'Saving…';
       try {
         const files = [...f.photos.files].slice(0, 6), images = [];
         for (const x of files) images.push((await toJpeg(x)).split(',')[1]);
-        const prod = { id: p.id, title: f.title.value, category: f.category.value, source: f.source.value, supplier: f.supplier.value, supplierUrl: f.supplierUrl.value.trim(), cost: f.cost.value, mult: f.mult.value,
+        const prod = { id: p.id, title: f.title.value, category: f.category.value, source: f.source.value, supplier: f.supplier.value, supplierUrl: f.supplierUrl.value.trim(), cost: f.cost.value, mult: f.mult.value, price: f.price.value,
+          options: f.optLines.value.trim() ? { label: f.optLabel.value, choices: f.optLines.value.split('\n').map(x => x.split('|').map(y => y.trim())).filter(a => a[0]).map(a => ({ name: a[0], price: a[1], cost: a[2] })) } : null,
           origin: f.origin.value, deliveryDays: f.deliveryDays.value, highlights: f.highlights.value.split('\n'), description: f.description.value, active: f.active.checked, stock: f.stock.checked };
         await opost({ action:'product-save', product: prod, images: images.length ? images : undefined });
         msg.textContent = 'Saved ✓'; editing = null; otab = 'products'; load(); owner();

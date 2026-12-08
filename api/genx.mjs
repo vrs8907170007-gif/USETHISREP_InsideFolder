@@ -43,7 +43,8 @@ async function hall(key) {
   else if (h && typeof h === "object") for (const k of Object.keys(h)) { const o = parse(h[k]); if (o) out.push(o); }
   return out;
 }
-const pub = (p) => ({ id: p.id, title: p.title, category: p.category, description: p.description, highlights: p.highlights, price: p.price,
+const pubOpts = (o) => o && o.choices && o.choices.length ? { label: o.label, choices: o.choices.map(c => ({ name: c.name, price: c.price })) } : null;
+const pub = (p) => ({ id: p.id, title: p.title, category: p.category, description: p.description, highlights: p.highlights, price: p.price, options: pubOpts(p.options),
   images: p.images, origin: p.origin, deliveryDays: p.deliveryDays, abroad: p.source === "alibaba" || p.source === "other-abroad", stock: p.stock !== false, at: p.at });
 const tl = (o) => ({ ref: o.ref, status: o.status, at: o.at, items: o.items.map(i => ({ title: i.title, qty: i.qty, price: i.price })), total: o.total,
   tracking: o.tracking || "", history: o.history || [], city: o.customer.city });
@@ -92,7 +93,13 @@ export async function POST(request) {
     for (const l of cart) {
       const p = all.get(String(l && l.id)), qty = Math.max(1, Math.min(10, parseInt(l && l.qty, 10) || 1));
       if (!p || !p.active || p.stock === false) return json({ ok: false, reason: "item-gone", id: l && l.id }, 409);
-      items.push({ id: p.id, title: p.title, qty, price: p.price, cost: p.cost, supplier: p.supplier, supplierUrl: p.supplierUrl, source: p.source, deliveryDays: p.deliveryDays });
+      let price = p.price, cost = p.cost, title = p.title, opt = "";
+      if (p.options && p.options.choices && p.options.choices.length) {
+        const ch = p.options.choices.find(c => c.name === String(l.opt || ""));
+        if (!ch) return json({ ok: false, reason: "item-gone", id: p.id }, 409);
+        price = ch.price; cost = ch.cost; opt = ch.name; title = `${p.title} — ${p.options.label}: ${ch.name}`;
+      }
+      items.push({ id: p.id, title, opt, qty, price, cost, supplier: p.supplier, supplierUrl: p.supplierUrl, source: p.source, deliveryDays: p.deliveryDays });
     }
     const total = items.reduce((t, i) => t + i.price * i.qty, 0);
     const paid = Math.round(Number(upi.amount));
@@ -141,27 +148,48 @@ export async function POST(request) {
     const v = b.product || {};
     const id = ID.test(v.id || "") ? v.id : rid();
     const [oldRaw] = await redis([["HGET", PRODUCTS, id]]); const old = parse(oldRaw);
-    const cost = Math.round(Number(v.cost));
-    const mult = Math.round(Number(v.mult) * 10) / 10;
+    let cost = Math.round(Number(v.cost));
+    const fixed = v.price != null && v.price !== "" ? Math.round(Number(v.price)) : 0;   // v61: fixed customer price (no markup)
+    const mult = fixed ? 0 : Math.round(Number(v.mult) * 10) / 10;
+    // v61: options (e.g. ring size), each with its own price and cost
+    let options = null;
+    if (v.options && Array.isArray(v.options.choices) && v.options.choices.length) {
+      const choices = v.options.choices.slice(0, 30).map(c => ({ name: line(c && c.name, 40), price: Math.round(Number(c && c.price)), cost: Math.round(Number(c && c.cost)) }));
+      if (choices.some(c => !c.name || !(c.cost >= 1) || !(c.price >= c.cost))) return json({ ok: false, reason: "options" }, 400);
+      options = { label: line(v.options.label, 30) || "Option", choices };
+    }
     const p = {
       id, at: old ? old.at : Date.now(), updated: Date.now(),
       title: line(v.title, 90), category: GX_CATEGORIES.includes(v.category) ? v.category : "", description: text(v.description, 2000),
       highlights: (Array.isArray(v.highlights) ? v.highlights : []).map(h => line(h, 120)).filter(Boolean).slice(0, 6),
-      cost, mult, price: 0, source: SOURCES.includes(v.source) ? v.source : "", supplier: line(v.supplier, 80), supplierUrl: line(v.supplierUrl, 400),
+      cost, mult, price: 0, options, source: SOURCES.includes(v.source) ? v.source : "", supplier: line(v.supplier, 80), supplierUrl: line(v.supplierUrl, 400),
       origin: line(v.origin, 40), deliveryDays: line(v.deliveryDays, 20), active: v.active !== false, stock: v.stock !== false,
       images: old ? old.images : 0,
     };
     if (p.title.length < 3) return json({ ok: false, reason: "title" }, 400);
     if (!p.category) return json({ ok: false, reason: "category" }, 400);
+    if (options) { const lo = options.choices.reduce((a, c) => c.price < a.price ? c : a); p.cost = cost = lo.cost; }
     if (!(cost >= 1 && cost <= 1000000)) return json({ ok: false, reason: "cost" }, 400);
-    if (!(mult >= MIN_MULT && mult <= MAX_MULT)) return json({ ok: false, reason: "mult" }, 400);
+    if (!options && fixed && !(fixed >= cost)) return json({ ok: false, reason: "price" }, 400);
+    if (!options && !fixed && !(mult >= MIN_MULT && mult <= MAX_MULT)) return json({ ok: false, reason: "mult" }, 400);
     if (!p.source) return json({ ok: false, reason: "source" }, 400);
     if (!/^https?:\/\/\S+$/.test(p.supplierUrl)) return json({ ok: false, reason: "supplierUrl" }, 400);
     if (!p.origin) return json({ ok: false, reason: "origin" }, 400);
     if (!p.deliveryDays) p.deliveryDays = (p.source === "alibaba" || p.source === "other-abroad") ? "15–30 days" : "3–7 days";
-    p.price = priceOf(cost, mult);
+    p.price = options ? Math.min(...options.choices.map(c => c.price)) : fixed ? fixed : priceOf(cost, mult);
     // photos: replace all when new ones are sent
-    const imgs = Array.isArray(b.images) ? b.images.slice(0, MAX_IMAGES) : null;
+    let imgs = Array.isArray(b.images) ? b.images.slice(0, MAX_IMAGES) : null;
+    // v61: photos by link (e.g. the supplier's listing photos): the server downloads them; JPEG only
+    if (!imgs && Array.isArray(b.imageUrls) && b.imageUrls.length) {
+      imgs = [];
+      for (const u of b.imageUrls.slice(0, MAX_IMAGES)) {
+        if (!/^https:\/\/\S+$/.test(String(u))) return json({ ok: false, reason: "image" }, 400);
+        let buf; try { const r = await fetch(u, { headers: { "user-agent": "Mozilla/5.0" } }); if (!r.ok) throw 0; buf = new Uint8Array(await r.arrayBuffer()); } catch (e) { return json({ ok: false, reason: "image", url: u }, 400); }
+        if (buf[0] !== 0xFF || buf[1] !== 0xD8) return json({ ok: false, reason: "image", url: u }, 400);
+        let bin = ""; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+        imgs.push(btoa(bin));
+      }
+    }
     if (imgs) {
       for (const x of imgs) if (typeof x !== "string" || x.length > MAX_IMG_CHARS || !x.startsWith("/9j/") || !/^[A-Za-z0-9+/=]+$/.test(x)) return json({ ok: false, reason: "image" }, 400);
       if (imgs.length) { await redis([["DEL", IMG(id)]]); for (let n = 0; n < imgs.length; n++) await redis([["HSET", IMG(id), String(n), imgs[n]]]); p.images = imgs.length; }
