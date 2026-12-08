@@ -130,8 +130,8 @@
           "label": "E-book (EPUB + PDF)",
           "status": "available",
           "price": {
-            "INR": 249,
-            "USD": 5.99
+            "INR": 149,
+            "USD": 2.99
           },
           "asin": "B0HM58Q7DL",
           "cover": "assets/covers/numerology-vol-1-kindle.webp",
@@ -422,8 +422,8 @@
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 2549,
-            "USD": 26.99
+            "INR": 2149,
+            "USD": 22.99
           },
           "asin": "B0HMND8T3Z",
           "cover": "assets/covers/divine-code-graphic-paperback.webp"
@@ -514,8 +514,8 @@
           "label": "E-book (EPUB + PDF)",
           "status": "available",
           "price": {
-            "INR": 449,
-            "USD": 9.99
+            "INR": 199,
+            "USD": 4.99
           },
           "asin": "B0HS4FCZNX",
           "cover": "assets/covers/i-am-god-kindle.webp",
@@ -531,8 +531,8 @@
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 2349,
-            "USD": 24.99
+            "INR": 1899,
+            "USD": 19.99
           },
           "asin": "B0HS5ZD8W8",
           "cover": "assets/covers/i-am-god-paperback.webp"
@@ -541,8 +541,8 @@
           "label": "Hardcover",
           "status": "available",
           "price": {
-            "INR": 3449,
-            "USD": 36.99
+            "INR": 3099,
+            "USD": 32.99
           },
           "asin": "B0HS6C5VVF",
           "cover": "assets/covers/i-am-god-hardcover.webp"
@@ -587,8 +587,8 @@
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 2349,
-            "USD": 24.99
+            "INR": 2099,
+            "USD": 21.99
           },
           "asin": "B0HS5X6XBB",
           "cover": "assets/covers/autobiography-of-god-vol-2-paperback.webp"
@@ -626,7 +626,7 @@
           "status": "available",
           "price": {
             "INR": 199,
-            "USD": 6.99
+            "USD": 4.99
           },
           "asin": "B0HRFGFFQS",
           "cover": "assets/covers/tsunami-kindle.webp",
@@ -642,8 +642,8 @@
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 1699,
-            "USD": 17.99
+            "INR": 1599,
+            "USD": 16.99
           },
           "asin": "B0HRC6R6H2",
           "cover": "assets/covers/tsunami-paperback.webp"
@@ -679,8 +679,8 @@
           "label": "E-book (EPUB + PDF)",
           "status": "available",
           "price": {
-            "INR": 299,
-            "USD": 6.99
+            "INR": 199,
+            "USD": 4.99
           },
           "asin": "B0HR7XL3CB",
           "cover": "assets/covers/the-cage-keepers-kindle.webp",
@@ -696,8 +696,8 @@
           "label": "Paperback",
           "status": "available",
           "price": {
-            "INR": 1699,
-            "USD": 17.99
+            "INR": 1599,
+            "USD": 16.99
           },
           "asin": "B0HR8V7KBN",
           "cover": "assets/covers/the-cage-keepers-paperback.webp"
@@ -1738,8 +1738,8 @@
           "label": "E-book",
           "status": "available",
           "price": {
-            "INR": 199,
-            "USD": 6.99
+            "INR": 149,
+            "USD": 2.99
           },
           "asin": "B0HQF3HZ5J",
           "kdpPublished": "2026-11-26",
@@ -1916,38 +1916,43 @@
       "title": "Siddhi Kosh — Volume 5",
       "subtitle": "Siddhis of the World · The Sanatani Encyclopedia of Mantras, Siddhis & Sacred Remedies",
       "cover": null,
-      "status": "soon",
+      "status": "sale",
       "formats": {
         "ebook": {
           "label": "E-book",
           "status": "off",
           "price": {
-            "INR": 199,
-            "USD": 4.99
-          }
+            "INR": 299,
+            "USD": 6.99
+          },
+          "kdpSelect": true,
+          "note": "Kindle edition in review on KDP (7 Dec 2026)"
         },
         "print": {
           "label": "Paperback",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 699,
+            "INR": 1699,
             "USD": 17.99
-          }
+          },
+          "asin": "B0HV5N1CJM"
         },
         "hardcover": {
           "label": "Hardcover",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
-          }
+          },
+          "asin": "B0HV5XXR64"
         }
       },
       "amazon": {
         "kindle": "",
-        "paperback": "",
-        "hardcover": ""
-      }
+        "paperback": "https://www.amazon.com/dp/B0HV5N1CJM",
+        "hardcover": "https://www.amazon.com/dp/B0HV5XXR64"
+      },
+      "author": "Sanatani V"
     },
     {
       "id": "siddhi-kosh-hindi-vol-1",
