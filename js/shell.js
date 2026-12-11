@@ -186,7 +186,7 @@ document.documentElement.classList.add("js");
   document.addEventListener("DOMContentLoaded", function(){
     buildHeader();
     // v65: member accounts (Sign in / Register / My Account) on every page
-    if (!document.querySelector('script[src*="js/account.js"]')) { const a = document.createElement("script"); a.src = "js/account.js?v=65"; document.body.appendChild(a); }
+    if (!document.querySelector('script[src*="js/account.js"]')) { const a = document.createElement("script"); a.src = "js/account.js?v=66"; document.body.appendChild(a); }
     buildVentureDock();
     buildFooter();
     initScrollReveal();

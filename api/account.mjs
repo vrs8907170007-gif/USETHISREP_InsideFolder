@@ -6,6 +6,7 @@
 //   POST { action:"record", token, kind:"book"|"nm", ref, title, total, items? }   -> adds a book / numerology order to the account
 //   POST { action:"link", token, ref, phone }            -> adds an earlier GenXMall / Live Demos order (phone must match)
 //   POST { action:"profile", token, name, phone }        -> keeps the member list up to date
+//   POST { action:"forget", token }                      -> erases the member's inbox, order links and member record (before deleting the account)
 //   Owner (key = WISDOM_KEY or STATS_KEY): check · members · thread {uid} · reply {uid, subject?, text}
 //          · announce {subject, text} · news-delete {id} · rec-status {ref, status, note}
 import { redis, configured, json } from "./_lib.mjs";
@@ -146,6 +147,12 @@ export async function POST(request) {
     if (action === "profile") return json({ ok: true, user: u });
     const box = await inboxOf(uid);
     return json({ ok: true, user: u, orders: await resolveOrders(uid), ...box });
+  }
+  if (action === "forget") {   // member deletes their account: erase their inbox, links and member record (shop order records stay for accounts / warranty)
+    const [rec] = await redis([["HGETALL", AK.rec]]);
+    const mine = []; if (Array.isArray(rec)) for (let i = 0; i < rec.length; i += 2) if (rec[i + 1] === uid) mine.push(rec[i]);
+    await redis([["HDEL", AK.users, uid], ["DEL", AK.inbox(uid)], ["DEL", AK.orders(uid)], ["DEL", AK.read(uid)], ["ZREM", AK.open, uid]].concat(mine.length ? [["HDEL", AK.rec, ...mine]] : []));
+    return json({ ok: true });
   }
   if (action === "badge") { const box = await inboxOf(uid); return json({ ok: true, unread: box.unread }); }
   if (action === "read") { await redis([["SET", AK.read(uid), String(Date.now())]]); return json({ ok: true }); }

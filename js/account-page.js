@@ -214,6 +214,7 @@
     };
     $('delAcct').onclick = async () => {
       if (prompt('This permanently deletes your account, addresses and wishlist. Your order records stay with us for accounting and warranty.\n\nType DELETE to confirm:') !== 'DELETE') return;
+      try { await A.api('forget'); } catch (er) {}
       const { error } = await A.sb.rpc('delete_my_account'); if (error) { alert(error.message); return; }
       await A.sb.auth.signOut(); location.href = 'index.html';
     };

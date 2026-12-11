@@ -39,7 +39,7 @@
   .acct-link{ background:none; border:0; color:var(--gold,#D4AF6A); text-decoration:underline; cursor:pointer; font:inherit; font-size:13px; padding:0; }
   .acct-x{ position:absolute; top:12px; right:12px; background:none; border:1px solid rgba(245,241,232,.14); color:var(--ivory,#F5F1E8); border-radius:999px; width:32px; height:32px; cursor:pointer; }
   .acct-perks{ display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; font-size:12.5px; color:var(--ivory-dim,#B9B6AC); margin-top:14px; }
-  .acct-chk{ display:flex; gap:8px; align-items:flex-start; font-size:12.5px; color:var(--ivory-dim,#B9B6AC); } .acct-chk input{ width:auto !important; margin-top:3px; }
+  .acct-f .acct-chk{ display:flex; gap:8px; align-items:flex-start; font-size:12.5px; color:var(--ivory-dim,#B9B6AC); } .acct-chk input{ width:auto !important; margin-top:3px; flex:none; }
   @media (max-width:1180px){ .main-nav .acct-btn{ margin-top:8px; align-self:flex-start; } }`;
   document.head.appendChild(css);
 
