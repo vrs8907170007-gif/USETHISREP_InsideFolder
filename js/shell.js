@@ -162,6 +162,7 @@ document.documentElement.classList.add("js");
           <a href="top-brands.html">Top Brands</a>
           <a href="live-demos.html">Live Demos</a>
           <a href="genxmall.html">GenXMall</a>
+          <a href="account.html">My Account</a>
           <a href="admin.html" rel="nofollow">Owner login</a>
         </div>
         <div class="footer-links footer-legal">
@@ -184,6 +185,8 @@ document.documentElement.classList.add("js");
 
   document.addEventListener("DOMContentLoaded", function(){
     buildHeader();
+    // v65: member accounts (Sign in / Register / My Account) on every page
+    if (!document.querySelector('script[src*="js/account.js"]')) { const a = document.createElement("script"); a.src = "js/account.js?v=65"; document.body.appendChild(a); }
     buildVentureDock();
     buildFooter();
     initScrollReveal();

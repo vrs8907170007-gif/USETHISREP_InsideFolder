@@ -12,6 +12,7 @@
 // Storage: vs:gx:products (id -> JSON), vs:gx:img:<pid> (n -> base64), vs:gx:orders (id -> JSON), vs:gx:shot:<id>,
 //          vs:gx:ref:<REF> -> id, vs:gx:utr:<UTR>
 import { redis, configured, json, waAlert } from "./_lib.mjs";
+import { verifyUser, notify, linkOrder } from "./_acct.mjs";
 
 const P = "vs:gx:", PRODUCTS = P + "products", IMG = (id) => P + "img:" + id, ORDERS = P + "orders";
 const SHOT = (id) => P + "shot:" + id, REFK = (r) => P + "ref:" + r, UTRK = (u) => P + "utr:" + u;
@@ -110,15 +111,21 @@ export async function POST(request) {
     if (!shot || shot.length > 1400000 || !/^[A-Za-z0-9+/=]+$/.test(shot)) return json({ ok: false, reason: "shot" }, 400);
     const [nx] = await redis([["SET", UTRK(utr), "1", "NX"]]);
     if (nx !== "OK") return json({ ok: false, reason: "utr-used" }, 409);
+    const member = b.token ? await verifyUser(b.token) : null;   // v65: signed-in member -> order goes to My Account
     const id = rid(), ref = "GX-" + rid(6).toUpperCase();
     const flag = ["green", "orange", "red"].includes((upi.check || {}).flag) ? upi.check.flag : "orange";
     const order = { id, ref, at: Date.now(), status: "pending", items, total, cost: items.reduce((t, i) => t + i.cost * i.qty, 0), customer: cust,
       upi: { amount: paid, utr, app: line(upi.app, 30), paidTo: line(upi.paidTo, 60), check: { flag, note: line((upi.check || {}).note, 200) } },
       history: [{ at: Date.now(), status: "pending", note: "Order placed, payment being checked" }] };
+    if (member) order.uid = member.uid;
     await redis([["SET", SHOT(id), shot], ["SET", REFK(ref), id], ["HSET", ORDERS, id, JSON.stringify(order)]]);
     const FL = { green: "🟢", orange: "🟠", red: "🔴" }[flag];
     await waAlert(`🛍️ GenXMall ORDER ${ref} · ${inr(total)} (cost ${inr(order.cost)})\n${items.map(i => `${i.qty}× ${i.title} → ${i.supplierUrl}`).join("\n")}\nShip to: ${cust.name}, ${cust.phone}, ${cust.address}, ${cust.landmark ? cust.landmark + ", " : ""}${cust.city}, ${cust.state} ${cust.pin}\nUPI ${FL} UTR …${utr.slice(-4)}\nOpen: ${SITE}/genxmall.html#owner`);
-    return json({ ok: true, ref, total });
+    if (member) {
+      await linkOrder(member.uid, { kind: "gx", ref, at: order.at });
+      await notify(member.uid, `${ref}: order placed`, `Thank you for shopping at GenXMall!\n\n${items.map(i => `${i.qty} × ${i.title} — ${inr(i.price * i.qty)}`).join("\n")}\nTotal ${inr(total)} (free delivery)\n\nWe are checking your UPI payment now. You will get a message here at every step: payment confirmed, placed with supplier, shipped (with tracking) and delivered.`, ref);
+    }
+    return json({ ok: true, ref, total, linked: !!member });
   }
 
   // ---------------- customer: track / confirm delivery
@@ -218,6 +225,12 @@ export async function POST(request) {
     o.history.push({ at: Date.now(), status: st, note: line(b.note, 160) || NOTES[st] });
     if (st === "cancelled" || st === "refunded") await redis([["DEL", UTRK(o.upi.utr)]]);
     await redis([["HSET", ORDERS, id, JSON.stringify(o)]]);
+    if (o.uid) {   // v65: tell the member in their inbox
+      const MSG = { paid: "Your payment is confirmed. We are placing your order now.", ordered: "Your order has been placed with our supplier and is being packed.",
+        shipped: "Your parcel is on its way!" + (o.tracking ? "\nCourier tracking: " + o.tracking : ""), delivered: "Your parcel has been delivered. Enjoy! If anything is damaged or wrong, write to us here within 7 days for a replacement.",
+        cancelled: "Your order has been cancelled. If you paid, your refund will be sent by UPI.", refunded: "Your refund has been sent by UPI. Please allow a few hours for it to show." };
+      await notify(o.uid, `${o.ref}: ${NOTES[st]}`, (line(b.note, 160) ? line(b.note, 160) + "\n\n" : "") + MSG[st], o.ref);
+    }
     return json({ ok: true, order: o });
   }
   return json({ ok: false, reason: "bad-action" }, 400);

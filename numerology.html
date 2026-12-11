@@ -1151,7 +1151,7 @@
     }));
     const proofOk = await proofP;
     $('bookingBox').classList.remove('reviewing');
-    if (res.ok) { $('bookingBox').classList.add('sent'); pending = null; if (window.vsStats) vsStats.booking(p.ref); }
+    if (res.ok) { $('bookingBox').classList.add('sent'); pending = null; if (window.vsStats) vsStats.booking(p.ref); if (window.VSAccount) VSAccount.record('nm', p.ref, pkgName + (p.t.ads.length ? ' + ' + p.t.ads.map(a => a.name).join(', ') : ''), p.t.total); }
     VS.showResult($('bResult'), res, {
       okTitle: 'Booking received', okText: `${pkgName}${p.t.ads.length ? ' + ' + p.t.ads.map(a => a.name).join(', ') : ''}: ${inr(p.t.total)}. ` + (card ? `Your payment was received (payment ID ${card.payment_id}). Your report will be prepared and emailed to you.` : paid ? (proofOk ? 'Your payment proof has been sent. Once Vishal has verified the payment, your report will be emailed to you.' : 'Your booking was sent, but the screenshot upload could not be confirmed — please also send the screenshot on WhatsApp.') : "We'll confirm within 24 hours."),
       summary: 'NUMEROLOGY booking ' + p.ref + '\n\n' + text + (paid ? '\n\n(Payment screenshot attached separately)' : ''),

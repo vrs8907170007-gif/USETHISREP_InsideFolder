@@ -9,3 +9,4 @@ firestore.rules
 *.md
 node_modules
 numerology-engine
+*.sql

@@ -4,6 +4,7 @@
 //        -> { ok, ref }   saved as "pending"; the owner checks the money and marks it paid (or rejects it)
 //   Owner (key = WISDOM_KEY or STATS_KEY): check · owner-list · shot · paid · reject · delete
 import { redis, configured, json, waAlert } from "./_lib.mjs";
+import { verifyUser, notify, linkOrder } from "./_acct.mjs";
 
 const P = "vs:demo:", ORDERS = P + "orders", SHOT = (id) => P + "shot:" + id, UTRK = (u) => P + "utr:" + u;
 const DEMO = /^[a-z0-9-]{2,40}$/, ID = /^[a-z0-9]{10}$/;
@@ -65,6 +66,7 @@ export async function POST(request) {
     if (!shot || shot.length > 1400000 || !/^[A-Za-z0-9+/=]+$/.test(shot)) return json({ ok: false, reason: "shot" }, 400);
     const [nx] = await redis([["SET", UTRK(utr), "1", "NX"]]);
     if (nx !== "OK") return json({ ok: false, reason: "utr-used" }, 409);
+    const member = b.token ? await verifyUser(b.token) : null;   // v65
     const id = rid(), ref = "LD-" + rid(6).toUpperCase();
     const flag = ["green", "orange", "red"].includes((upi.check || {}).flag) ? upi.check.flag : "orange";
     const order = {
@@ -72,7 +74,9 @@ export async function POST(request) {
       price: Math.round(Number(o.price)) || 0, amount, name, phone, email, details: text(o.details, 2000),
       upi: { utr, app: line(upi.app, 30), paidTo: line(upi.paidTo, 60), check: { flag, note: line((upi.check || {}).note, 200) } },
     };
+    if (member) order.uid = member.uid;
     await redis([["SET", SHOT(id), shot], ["HSET", ORDERS, id, JSON.stringify(order)]]);
+    if (member) { await linkOrder(member.uid, { kind: "ld", ref, id, at: order.at }); await notify(member.uid, `${ref}: website order received`, `Thank you! We received your order for "${order.demoTitle || demo}" and the ${inr(amount)} advance is being checked. We will WhatsApp you on ${phone} to get started, and every update will also appear here.`, ref); }
     await waAlert(`🌐 Live Demos: NEW ORDER needs your check\n${order.demoTitle || demo} · ${name} · ${phone}\nPaid: ${inr(amount)} (UPI, UTR …${utr.slice(-4)})\nCheck: ${FLAGW[flag]}${order.upi.check.note ? " – " + order.upi.check.note : ""}\nRef ${ref} · Open: ${SITE}/live-demos.html#owner`);
     return json({ ok: true, ref });
   }
@@ -90,7 +94,9 @@ export async function POST(request) {
   if (action === "paid" || action === "reject") {
     o.status = action === "paid" ? "paid" : "rejected"; o.checkedAt = Date.now();
     if (action === "reject") await redis([["DEL", UTRK(o.upi.utr)]]);   // the UTR can be used again for a corrected order
-    await save(o); return json({ ok: true, order: o });
+    await save(o);
+    if (o.uid) await notify(o.uid, `${o.ref}: ${action === "paid" ? "advance received" : "payment not received"}`, action === "paid" ? `Your ${inr(o.amount)} advance is confirmed. Work on your website starts now — we will share the free mockup on WhatsApp.` : "We could not find your payment. Please check the UPI transaction ID and write to us here or on WhatsApp.", o.ref);
+    return json({ ok: true, order: o });
   }
   if (action === "delete") {
     await redis([["HDEL", ORDERS, id], ["DEL", SHOT(id)], ["DEL", UTRK(o.upi.utr)]]);

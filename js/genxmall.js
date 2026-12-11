@@ -68,6 +68,15 @@
       </div></div>
       ${p.description ? `<div style="white-space:pre-wrap; margin-top:20px; font-size:14.5px; line-height:1.7; color:var(--ivory-dim);">${esc(p.description)}</div>` : ''}`);
     const main = m.querySelector('.main'), sel = m.querySelector('[data-opt]');
+    const AC = window.VSAccount;   // v65: wishlist + recently viewed for members
+    if (AC && AC.enabled) {
+      AC.view({ id: p.id, title: p.title, price: p.price });
+      const h = document.createElement('button'); h.type = 'button'; h.className = 'btn'; h.style.cssText = 'margin-top:12px; margin-left:8px;';
+      const paint = () => { const on = AC.wish.has(p.id); h.textContent = on ? '♥ In wishlist' : '♡ Save to wishlist'; h.style.color = on ? '#ff6b8a' : ''; h.style.borderColor = on ? '#ff6b8a' : ''; };
+      paint(); if (AC.user && !AC.wishLoaded) { AC.wishLoaded = true; AC.wish.load().then(paint); }
+      h.onclick = async () => { const r = await AC.wish.toggle({ id: p.id, title: p.title, price: p.price }); if (r !== null) { paint(); toast(r ? 'Saved to your wishlist' : 'Removed from wishlist'); } };
+      const waBtn = m.querySelector('a.btn[target=_blank]'); if (waBtn) waBtn.after(h);
+    }
     if (sel) sel.addEventListener('change', () => { opt = sel.value; m.querySelector('[data-pp]').textContent = inr(optPrice()); });
     m.querySelector('.gx-thumbs').addEventListener('click', (e) => { const t = e.target.closest('[data-n]'); if (!t) return; main.src = img(p.id, t.dataset.n); m.querySelectorAll('.gx-thumbs img').forEach(x => x.setAttribute('aria-pressed', x === t)); });
     m.addEventListener('click', (e) => {
@@ -109,8 +118,11 @@
   }
 
   // ---------- checkout: delivery details -> UPI QR + UTR + screenshot -> order
-  function checkout(){
-    const VS = window.VS || {}, st = VS.store || { get: () => '' }, saved = (() => { try { return JSON.parse(store.get('gx_addr') || '{}'); } catch (e) { return {}; } })();
+  async function checkout(){
+    const VS = window.VS || {}, st = VS.store || { get: () => '' };
+    let saved = (() => { try { return JSON.parse(store.get('gx_addr') || '{}'); } catch (e) { return {}; } })();
+    const AC = window.VSAccount;   // v65: signed-in members get their default address and email filled in
+    if (AC && AC.user) { try { const d = await AC.defaultAddress(); if (d) saved = { name: d.name, phone: d.phone, address: d.address, landmark: d.landmark || '', city: d.city, state: d.state, pin: d.pin, email: AC.user.email }; else saved.email = saved.email || AC.user.email; } catch (e) {} }
     const { m, close } = modal(`<div class="eyebrow">Delivery details</div><h3 style="font-size:24px; margin-top:6px;">Where should we deliver?</h3>
       <form novalidate style="display:grid; gap:10px; margin-top:14px;">
         <div class="gx-2"><input name="name" maxlength="60" placeholder="Full name *" autocomplete="name" value="${esc(saved.name || st.get('name'))}"><input name="phone" type="tel" maxlength="14" placeholder="Mobile / WhatsApp *" autocomplete="tel" value="${esc(saved.phone || st.get('phone'))}"></div>
@@ -123,8 +135,10 @@
         <div style="display:flex; justify-content:space-between; font-size:15px; margin-top:4px;"><span>To pay (free delivery)</span><b style="color:var(--gold);">${inr(total())}</b></div>
         <label style="font-size:13px; display:flex; gap:8px; align-items:flex-start;"><input type="checkbox" name="agree" style="width:auto; margin-top:3px;"> <span>I agree to the <a href="#policies" style="color:var(--gx);">shipping, replacement and refund terms</a>. My order ships directly from the supplier to this address.</span></label>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;"><button class="btn btn-accent" type="submit">Continue to UPI payment</button><span data-msg style="font-size:13px; color:var(--shop);"></span></div>
-      </form>`, true);
+      </form>
+      ${AC && AC.enabled && !AC.user ? `<p style="font-size:12.5px; color:var(--ivory-dim); margin-top:10px;">Have an account? <button type="button" data-signin style="background:none; border:0; color:var(--gx); text-decoration:underline; cursor:pointer; font:inherit;">Sign in</button> to track this order in My Account and fill in your saved address.</p>` : AC && AC.user ? `<p style="font-size:12.5px; color:var(--ivory-dim); margin-top:10px;">✓ Signed in as ${esc(AC.user.email)} — this order will appear in <a href="account.html#orders" style="color:var(--gx);">My Account</a>.</p>` : ''}`, true);
     const f = m.querySelector('form'), msg = m.querySelector('[data-msg]');
+    const si = m.querySelector('[data-signin]'); if (si) si.onclick = () => { close(); AC.open('login', 'Sign in, then press Checkout again.'); };
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const v = {}; ['name','phone','email','address','landmark','city','state','pin','note'].forEach(k => v[k] = f[k].value.trim());
@@ -141,13 +155,14 @@
       try { paid = await window.VSUpi.pay({ amount, ref, title: 'GenXMall order · ' + L.reduce((t, l) => t + l.qty, 0) + ' item(s)', note: 'Your order is confirmed once the payment shows in our account, usually within a few hours. You will get the order number to track it.' }); }
       catch (er) { return; }
       let res;
-      try { res = await post({ action:'order', website: f.website.value, agree: true, cart: cart.map(l => ({ id: l.id, qty: l.qty, opt: l.opt || '' })), customer: v, upi: paid.upi, shot: paid.shot }); }
+      const acctToken = window.VSAccount && VSAccount.user ? await VSAccount.token() : '';
+      try { res = await post({ action:'order', token: acctToken || undefined, website: f.website.value, agree: true, cart: cart.map(l => ({ id: l.id, qty: l.qty, opt: l.opt || '' })), customer: v, upi: paid.upi, shot: paid.shot }); }
       catch (er) { if (er.reason === 'item-gone') { load(); } done('Order not placed', esc(why(er)) + (er.reason === 'amount' ? '' : ` Your UPI transaction ID was <b>${esc(paid.upi.utr)}</b>; WhatsApp us if money left your account.`), ''); return; }
       try { if (VS.submitRequest) await VS.submitRequest('genxmall-order', { order: res.ref, total: inr(res.total), items: L.map(l => `${l.qty} × ${l.name} (${inr(l.unit)})`).join('; '), name: v.name, phone: v.phone, email: v.email,
         ship_to: `${v.address}${v.landmark ? ', ' + v.landmark : ''}, ${v.city}, ${v.state} ${v.pin}`, note: v.note, utr: paid.upi.utr, app: paid.upi.app, paid_to: paid.upi.paidTo, check: paid.upi.check.flag + ' – ' + paid.upi.check.note, supplier_links: 'see owner mode: ' + location.origin + '/genxmall.html#owner' },
         { ref: res.ref, subject: 'GENXMALL order — ' + res.ref + ' — ' + inr(res.total) + ' — ' + v.name + ' — ' + v.pin }); } catch (er) {}
       cart = []; saveCart();
-      done('Order placed ✓', `Your order number is <b>${esc(res.ref)}</b> (${inr(res.total)}). We will confirm your payment and dispatch it, usually within 24 hours. Track it any time below with this number and your phone.`, res.ref);
+      done('Order placed ✓', `Your order number is <b>${esc(res.ref)}</b> (${inr(res.total)}). We will confirm your payment and dispatch it, usually within 24 hours. ` + (res.linked ? `Follow every step in <a href="account.html#orders" style="color:var(--gx);">My Account</a> — updates arrive in your inbox.` : `Track it any time below with this number and your phone.`), res.ref);
     });
   }
   function done(title, html, ref){

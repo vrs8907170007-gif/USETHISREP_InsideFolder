@@ -364,6 +364,7 @@
     });
     const proofOk = await proofP;
     order.sent = res.ok;
+    if (res.ok && window.VSAccount) VSAccount.record("book", order.ref, order.lines.map((l) => `${l.qty} × ${book(l.id).title} (${l.fmt})`).join(", "), total(), order.lines.map((l) => ({ title: book(l.id).title + " · " + l.fmt, qty: l.qty, price: price(l.id, l.fmt) })));   // v65
     if (window.vsStats && res.ok && vsStats.bookOrder) vsStats.bookOrder(order.ref, count());
     root.querySelectorAll(".bo-steps span").forEach((s) => (s.className = "done"));
     const wa = VS.waLink(`Book order ${order.ref}\n` + rows.map((r) => r[0] + ": " + r[1]).join("\n") + (proofOk ? "" : "\n\n(I will send the payment screenshot here)"));

@@ -196,6 +196,7 @@
       v.details = (v.details ? v.details + '\n\n' : '') + extra;
       const body = { action:'order', website: f.website.value, order: { demo: d.id, demoTitle: d.title, price: d.price, ...v }, upi: paid.upi, shot: paid.shot };
       let res;
+      if (window.VSAccount && VSAccount.user) { try { body.token = await VSAccount.token(); } catch (er) {} }   // v65: order shows in My Account
       try { res = await post(body); }
       catch (er) { alertBox('Order not saved', why(er) + ' Your payment details: UTR ' + paid.upi.utr + '.', d); return; }
       try { if (VS.submitRequest) await VS.submitRequest('demo-order', { order: d.title, total: inr(d.price), advance_paid: inr(d.advance), name: v.name, phone: v.phone, email: v.email, details: v.details, utr: paid.upi.utr, app: paid.upi.app, paid_to: paid.upi.paidTo, check: paid.upi.check.flag + ' – ' + paid.upi.check.note, order_ref: res.ref }, { ref: res.ref, subject: 'LIVE DEMOS order — ' + res.ref + ' — ' + d.title + ' — ' + inr(d.advance) + ' — ' + v.name }); } catch (er) {}
