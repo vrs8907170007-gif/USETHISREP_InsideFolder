@@ -115,9 +115,9 @@
       <form class="ac-f" id="inF"><textarea id="inText" rows="3" maxlength="2000" placeholder="Write a message to Vishal Singh…"></textarea>
         <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;"><select id="inRef" style="width:auto; min-width:200px;"><option value="">About: general question</option>${data.orders.map(o => `<option value="${esc(o.ref)}">About order ${esc(o.ref)}</option>`).join('')}</select>
         <button class="btn btn-accent">Send message</button><span class="ac-msg" id="inM"></span></div></form>
-      <div class="ac-chat">${data.inbox.length ? data.inbox.map(m => `<div class="ac-bub ${m.from === 'me' ? 'me' : ''} ${m.from !== 'me' && m.at > readAt ? 'new' : ''}">
-        ${m.news ? '<div class="tag">📢 Announcement</div>' : m.from === 'me' ? '<div class="tag">You</div>' : '<div class="tag">Vishal Singh · vsofficial</div>'}
-        ${m.subject ? `<h4>${esc(m.subject)}</h4>` : ''}${esc(m.body)}<small>${when(m.at)}${m.ref && !m.subject.includes(m.ref) ? ' · ' + esc(m.ref) : ''}</small></div>`).join('') : '<div class="ac-empty">No messages yet.</div>'}</div>`;
+      <div class="ac-chat">${data.inbox.length ? data.inbox.map(m => `<div class="ac-bub ${m.from === 'me' ? 'me' : ''} ${m.from !== 'me' && m.at > readAt ? 'new' : ''}">`
+        + (m.news ? '<div class="ac-tag">📢 Announcement</div>' : m.from === 'me' ? '<div class="ac-tag">You</div>' : '<div class="ac-tag">Vishal Singh · vsofficial</div>')
+        + (m.subject ? `<h4>${esc(m.subject)}</h4>` : '') + `<div class="ac-body">${esc(m.body)}</div><small>${when(m.at)}${m.ref && !(m.subject || '').includes(m.ref) ? ' · ' + esc(m.ref) : ''}</small></div>`).join('') : '<div class="ac-empty">No messages yet.</div>'}</div>`;
     $('inF').onsubmit = async (e) => {
       e.preventDefault(); const t = $('inText').value.trim(), m = $('inM'); if (t.length < 2) { m.className = 'ac-msg err'; m.textContent = WHY.text; return; }
       m.className = 'ac-msg'; m.textContent = 'Sending…';
@@ -243,7 +243,7 @@
         box.innerHTML = '<p class="ac-meta">Loading…</p>';
         const th = await opost({ action:'thread', uid });
         box.innerHTML = `${th.orders.length ? `<div class="ac-meta" style="margin-top:10px;"><b>Orders:</b> ${th.orders.map(o => `${esc(o.ref)} (${esc(o.shop)}, ${inr(o.total)}, ${esc(statusText(o))})`).join(' · ')}</div>` : ''}
-          <div class="ac-chat" style="max-height:360px;">${th.inbox.map(m => `<div class="ac-bub ${m.from === 'me' ? '' : 'me'}"><div class="tag">${m.from === 'me' ? 'Member' : 'You / store'}</div>${m.subject ? `<h4>${esc(m.subject)}</h4>` : ''}${esc(m.body)}<small>${when(m.at)}${m.ref ? ' · ' + esc(m.ref) : ''}</small></div>`).join('')}</div>
+          <div class="ac-chat" style="max-height:360px;">${th.inbox.map(m => `<div class="ac-bub ${m.from === 'me' ? '' : 'me'}"><div class="ac-tag">${m.from === 'me' ? 'Member' : 'You / store'}</div>${m.subject ? `<h4>${esc(m.subject)}</h4>` : ''}<div class="ac-body">${esc(m.body)}</div><small>${when(m.at)}${m.ref ? ' · ' + esc(m.ref) : ''}</small></div>`).join('')}</div>
           <form class="ac-f" data-rf><input name="subject" maxlength="140" placeholder="Subject (optional)"><textarea name="text" rows="3" maxlength="3000" placeholder="Reply — appears in the member's inbox"></textarea><div style="display:flex; gap:10px; align-items:center;"><button class="btn btn-accent">Send reply</button><span class="ac-msg"></span></div></form>`;
         box.querySelector('[data-rf]').onsubmit = async (ev) => { ev.preventDefault(); const f = ev.target, m = f.querySelector('.ac-msg'); try { await opost({ action:'reply', uid, subject: f.subject.value, text: f.text.value }); m.className = 'ac-msg ok'; m.textContent = 'Sent ✓'; f.reset(); } catch (er) { m.className = 'ac-msg err'; m.textContent = why(er); } };
       };

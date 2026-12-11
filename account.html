@@ -55,12 +55,13 @@
   .ac-2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .ac-msg{ font-size:13px; min-height:18px; } .ac-msg.err{ color:#ff8a6b; } .ac-msg.ok{ color:#7ee2b0; }
   .ac-chat{ display:flex; flex-direction:column-reverse; gap:10px; max-height:560px; overflow-y:auto; padding:4px 2px; margin-top:16px; }
-  .ac-bub{ max-width:82%; border:1px solid var(--line); border-radius:14px; padding:12px 14px; background:rgba(255,255,255,.03); font-size:14px; line-height:1.6; white-space:pre-wrap; }
+  .ac-bub{ max-width:82%; border:1px solid var(--line); border-radius:14px; padding:12px 14px; background:rgba(255,255,255,.03); font-size:14px; line-height:1.6; }
+  .ac-bub .ac-body{ white-space:pre-wrap; }
   .ac-bub.me{ align-self:flex-end; background:rgba(212,175,106,.12); border-color:rgba(212,175,106,.35); }
   .ac-bub.new{ border-color:var(--gold); }
   .ac-bub h4{ font-family:inherit; font-size:14px; font-weight:700; margin-bottom:4px; white-space:normal; }
   .ac-bub small{ display:block; color:var(--ivory-dim); font-size:11.5px; margin-top:6px; }
-  .ac-bub .tag{ font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); }
+  .ac-bub .ac-tag{ margin-bottom:4px; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); }
   .ac-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; margin-top:16px; }
   .ac-item{ border:1px solid var(--line); border-radius:14px; overflow:hidden; background:rgba(255,255,255,.02); }
   .ac-item img{ width:100%; aspect-ratio:1; object-fit:cover; background:#fff; display:block; }
@@ -142,7 +143,7 @@
 <script src="js/backend.js"></script>
 <script src="js/shell.js"></script>
 <script src="js/account.js?v=66"></script>
-<script src="js/account-page.js?v=66"></script>
+<script src="js/account-page.js?v=67"></script>
 <script src="js/stats.js?v=29" defer></script>
 </body>
 </html>
