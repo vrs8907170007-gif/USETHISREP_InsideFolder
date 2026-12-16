@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Record Watch — Sanatani V’s road to the book records · Vishal Singh</title>
+<meta name="description" content="Record Watch: follow Sanatani V's countdown to the India Book of Records and Guinness World Records for the most books published by one author — and predict when he will break them.">
+<meta name="theme-color" content="#0B0D12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vishal Singh">
+<meta property="og:title" content="Record Watch — Sanatani V">
+<meta property="og:description" content="Record Watch: follow Sanatani V's countdown to the India Book of Records and Guinness World Records for the most books published by one author — and predict when he will break them.">
+<meta property="og:image" content="https://vsofficial.vercel.app/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="css/base.css">
+<script src="js/theme.js?v=68"></script>
+<link rel="stylesheet" href="css/shop.css?v=3">
+<style>
+  body{ --accent: var(--gold); --accent-glow: var(--gold-glow); }
+  .rwp-hero h1{ font-size:clamp(34px,5.4vw,64px); line-height:1.04; margin:10px 0 14px; }
+  .rwp-hero h1 b{ color:var(--gold); }
+  .rwp-hero p{ color:var(--ivory-dim); font-size:16px; max-width:720px; }
+  .rwp-two{ display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:24px; margin-top:34px; }
+  .rwp-rec{ position:relative; padding:26px; border-radius:22px; border:1px solid color-mix(in srgb, var(--gold) 35%, transparent); background:radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--gold) 12%, var(--stage-2)), var(--stage-2) 65%); }
+  .rwp-badge svg{ width:62px; height:62px; }
+  .rwp-org{ font-family:var(--font-display); font-size:26px; margin-top:10px; }
+  .rwp-title{ color:var(--ivory-dim); font-size:13.5px; }
+  .rwp-big{ display:flex; align-items:baseline; gap:10px; margin:16px 0 4px; }
+  .rwp-big b{ font-family:var(--font-display); font-size:clamp(54px,7vw,80px); line-height:1; color:var(--gold); text-shadow:0 0 30px var(--gold-glow); }
+  .rwp-big span{ font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--ivory-dim); font-weight:700; }
+  .rw-bar.big{ height:12px; }
+  .rwp-holder{ font-size:13px; color:var(--ivory-dim); margin-top:14px; }
+  .rwp-holder a{ color:var(--gold); }
+  .rwp-latest{ display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:16px; margin-top:18px; }
+  .rwp-book{ display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:var(--ivory-dim); }
+  .rwp-book img, .rwp-nocover{ width:100%; aspect-ratio:5/8; object-fit:cover; border-radius:8px; border:1px solid var(--line); box-shadow:0 12px 30px rgba(0,0,0,.4); transition:transform .25s; }
+  .rwp-nocover{ display:flex; align-items:center; justify-content:center; text-align:center; padding:10px; background:var(--stage-3); font-family:var(--font-display); color:var(--ivory); }
+  .rwp-book:hover img{ transform:translateY(-4px); }
+  .rwp-grid{ display:grid; grid-template-columns:minmax(300px,420px) 1fr; gap:28px; align-items:start; margin-top:20px; }
+  @media (max-width:900px){ .rwp-grid{ grid-template-columns:1fr; } }
+  .rwp-form label{ display:block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ivory-dim); margin:12px 0 6px; }
+  .rwp-form input, .rwp-form select, .rwp-form textarea{ width:100%; padding:12px 14px; border:1px solid var(--line); background:rgba(255,255,255,.04); border-radius:10px; color:var(--ivory); font:inherit; color-scheme:dark; }
+  .rwp-form textarea{ min-height:90px; resize:vertical; }
+  .rwp-crowd{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+  .rwp-crowd div{ flex:1 1 150px; border:1px solid var(--line); border-radius:14px; padding:12px 14px; background:rgba(255,255,255,.03); }
+  .rwp-crowd b{ display:block; font-family:var(--font-display); font-size:24px; color:var(--gold); }
+  .rwp-crowd span{ font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ivory-dim); }
+  .rwp-pred{ border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:12px; background:rgba(255,255,255,.025); }
+  .rwp-who{ display:flex; gap:6px; align-items:baseline; flex-wrap:wrap; font-size:14px; }
+  .rwp-who time{ margin-left:auto; font-size:12px; color:var(--ivory-dim); }
+  .rwp-dates{ display:flex; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--ivory-dim); margin-top:6px; }
+  .rwp-dates b{ color:var(--ivory); }
+  .rwp-pred p{ margin:8px 0 0; font-size:14px; }
+  .rwp-reply{ margin-top:10px; padding:10px 12px; border-left:3px solid var(--gold); background:color-mix(in srgb, var(--gold) 8%, transparent); border-radius:0 10px 10px 0; font-size:13.5px; }
+  .rwp-reply b{ color:var(--gold); }
+  .rwp-empty{ color:var(--ivory-dim); }
+  .rwp-faq details{ border-bottom:1px solid var(--line); padding:14px 0; }
+  .rwp-faq summary{ cursor:pointer; font-weight:600; }
+  .rwp-faq p{ color:var(--ivory-dim); font-size:14.5px; margin:10px 0 0; }
+  .own-order{ border:1px solid var(--line); border-radius:12px; padding:14px; margin-top:12px; font-size:13.5px; background:rgba(255,255,255,.02); }
+  .own-order .ac{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .own-order .ac button{ font-size:12px; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--ivory); cursor:pointer; }
+  .own-order .ac button:first-child{ background:var(--gold); color:#0B0D12; border-color:var(--gold); font-weight:700; }
+</style>
+</head>
+<body>
+
+<section class="sh-hero rwp-hero" id="rwPage">
+  <div class="glow" style="background:var(--gold); width:520px; height:520px; left:-160px; top:-160px;"></div>
+  <div class="shell">
+    <div class="eyebrow reveal">Record Watch · Sanatani V</div>
+    <h1 class="reveal">Only <b id="rwLeft">…</b> more books to break the India Book of Records.</h1>
+    <p class="reveal">Vishal Singh, writing as <b>Sanatani V</b>, has published <b id="rwCount">…</b> books so far, on numerology, spirituality, the mind, business and fiction. His goal: to become the author with the highest number of published books under his own pen name, first in India, then in the world. Every new book moves the counters below. Come back to watch them fall, and tell us when you think he will do it.</p>
+    <div class="rwp-two">
+      <div class="rwp-rec reveal" id="rw-ibr"></div>
+      <div class="rwp-rec reveal" id="rw-gwr"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:30px;">
+  <div class="shell">
+    <div class="eyebrow reveal">Latest releases</div>
+    <h2 class="reveal" style="font-size:clamp(26px,3.2vw,38px); margin:8px 0 0;">Every book counts</h2>
+    <div class="rwp-latest" id="rwLatest"></div>
+    <p style="margin-top:16px;"><a class="btn btn-accent" href="bookstore.html">See all books</a></p>
+  </div>
+</section>
+
+<section class="section" id="predict" style="padding-top:20px;">
+  <div class="shell">
+    <div class="eyebrow reveal">Your prediction</div>
+    <h2 class="reveal" style="font-size:clamp(26px,3.2vw,38px); margin:8px 0 6px;">When will he break them?</h2>
+    <p class="reveal" style="color:var(--ivory-dim); max-width:720px;">Pick a month for the India record and a year for the world record. Sanatani V reads every prediction and replies personally. Predictions appear here once he has approved them.</p>
+    <div class="rwp-grid">
+      <form class="card rwp-form" id="rwForm" style="padding:22px;" novalidate>
+        <label for="rwName">Your name</label><input id="rwName" name="name" maxlength="50" required autocomplete="name">
+        <label for="rwCity">City (optional)</label><input id="rwCity" name="city" maxlength="40" autocomplete="address-level2">
+        <label for="rwIbr">🇮🇳 India Book of Records: month</label><input id="rwIbr" name="ibr" type="month">
+        <label for="rwGwr">🌍 Guinness World Records: year</label><select id="rwGwr" name="gwr"><option value="">Pick a year</option></select>
+        <label for="rwText">A message for Sanatani V (optional)</label><textarea id="rwText" name="message" maxlength="400"></textarea>
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px;">
+        <div style="display:flex; gap:12px; align-items:center; margin-top:16px; flex-wrap:wrap;"><button class="btn btn-accent" type="submit">Send my prediction</button><span class="qa-msg" id="rwMsg" role="status" style="color:var(--gold);"></span></div>
+      </form>
+      <div>
+        <div class="rwp-crowd"><div><b id="rwTotal">0</b><span>Predictions</span></div><div><b id="rwAvgIbr">—</b><span>Crowd says: India record</span></div><div><b id="rwAvgGwr">—</b><span>Crowd says: world record</span></div></div>
+        <div id="rwWall"><p class="rwp-empty">Loading predictions…</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section rwp-faq" style="padding-top:10px;">
+  <div class="shell" style="max-width:860px;">
+    <div class="eyebrow">About the records</div>
+    <details><summary>Which records is Sanatani V aiming for?</summary><p>India Book of Records: “Maximum books written and published by an individual”, held by Dr. Sanjeev Kumar of New Delhi with 296 books (confirmed 13 September 2025). Guinness World Records: “Most published works by one author”, held by L. Ron Hubbard (USA) with 1,084 works published between 1934 and 2006.</p></details>
+    <details><summary>How is the count kept?</summary><p>Each book counts once when it is published and on sale (Kindle, paperback and hardcover of the same book count as one). The counter updates by itself whenever a new book is released in the Bookstore.</p></details>
+    <details><summary>Is this run by the record organisations?</summary><p>No. Record Watch is Sanatani V’s own progress tracker. It is not affiliated with or endorsed by India Book of Records or Guinness World Records. Each record will be claimed through the organisation’s official application and verification process, and the result will be announced here.</p></details>
+    <details><summary>How do the crowd predictions work?</summary><p>The “crowd says” figures are the middle value (median) of all approved predictions, so a single very early or very late guess can’t pull them off course.</p></details>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px;">
+  <div class="shell">
+    <div class="card" id="rwOwn" hidden style="padding:20px;">
+      <div class="eyebrow">Owner · predictions</div>
+      <p id="rwOwnHead" style="margin:8px 0 0; color:var(--ivory-dim);"></p>
+      <div id="rwOwnList"></div>
+    </div>
+    <form class="card" id="rwOwnLogin" hidden style="padding:20px; max-width:420px; margin:14px auto 0;">
+      <div class="eyebrow">Owner sign in</div>
+      <input id="rwOwnPass" type="password" autocomplete="current-password" placeholder="Owner password" aria-label="Owner password" style="margin-top:10px; width:100%; padding:12px 14px; border:1px solid var(--line); background:rgba(255,255,255,.04); border-radius:10px; color:var(--ivory); font:inherit;">
+      <div style="display:flex; gap:10px; align-items:center; margin-top:10px;"><button class="btn btn-accent" type="submit">Enter owner mode</button><span class="qa-msg" id="rwOwnLoginMsg"></span></div>
+    </form>
+    <div style="text-align:center; margin-top:14px;"><button type="button" id="rwOwnLink" style="background:none; border:none; color:var(--ivory-dim); text-decoration:underline; cursor:pointer; font-size:12px;">Owner</button></div>
+  </div>
+</section>
+
+<script src="js/shell.js"></script>
+<script src="js/config.js"></script>
+<script src="js/records.js?v=69.1"></script>
+<script src="js/stats.js?v=29" defer></script>
+</body>
+</html>

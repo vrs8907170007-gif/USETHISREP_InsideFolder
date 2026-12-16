@@ -1,0 +1,233 @@
+/* Record Watch (v69) — Sanatani V's countdown to two book-count records.
+   - Pop-up on every page (once a day per visitor, after a few seconds; never on checkout / account / owner pages).
+   - records.html: full counters, latest releases, prediction form, approved predictions with the owner's replies, owner panel.
+   Books published = books in catalog.json with status "sale", so the counters move by themselves whenever a book goes on sale.
+   Sanatani V is not affiliated with or endorsed by India Book of Records or Guinness World Records. */
+(function(){
+  "use strict";
+  if (window.__rwLoaded) return; window.__rwLoaded = 1;
+
+  // ---- the two records (checked 16 Dec 2026; update here if a record changes)
+  var REC = {
+    ibr: { org: "India Book of Records", title: "Maximum books written and published by an individual",
+           holder: "Dr. Sanjeev Kumar, New Delhi", count: 296, confirmed: "confirmed 13 September 2025",
+           source: "https://indiabookofrecords.in/maximum-books-written-and-published-by-an-individual/" },
+    gwr: { org: "Guinness World Records", title: "Most published works by one author",
+           holder: "L. Ron Hubbard (USA)", count: 1084, confirmed: "1934–2006",
+           source: "https://guinnessworldrecords.com/world-records/most-published-works-by-one-author" }
+  };
+  var API = "/api/records", LS_KEY = "vs_wisdom_owner";
+  var SKIP = /(^|\/)(records|payment-received)\.html$/;   // v69.1: shown on every other page, every visit
+  var file = location.pathname.split("/").pop() || "index.html";
+  var onPage = !!document.getElementById("rwPage");
+
+  var store = { get: function(k){ try { return localStorage.getItem(k) || ""; } catch(e){ return ""; } }, set: function(k, v){ try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch(e){} } };
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; }); }
+  function n(x){ return Number(x).toLocaleString("en-IN"); }
+  function today(){ var d = new Date(Date.now() + 330 * 60000); return d.toISOString().slice(0, 10); }
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmtYM(s){ if (!s) return "—"; var p = s.split("-"); return MONTHS[+p[1] - 1] + " " + p[0]; }
+
+  var catalogP = null;
+  function loadCatalog(){
+    if (!catalogP) catalogP = (window.SHOP_CATALOG ? Promise.resolve(window.SHOP_CATALOG) : fetch("catalog.json", { cache: "no-cache" }).then(function(r){ return r.json(); }))
+      .then(function(c){ var pub = (c.books || []).filter(function(b){ return b.status === "sale"; }); return { count: pub.length, books: pub }; })
+      .catch(function(){ return { count: 0, books: [] }; });
+    return catalogP;
+  }
+  function stats(count){
+    function one(r){ var need = r.count + 1; return { need: need, left: Math.max(0, need - count), pct: Math.min(100, count / need * 100) }; }
+    return { ibr: one(REC.ibr), gwr: one(REC.gwr) };
+  }
+
+  // ---- badges (our own artwork, not the organisations' logos)
+  var BADGE = {
+    ibr: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#FF9933" stroke-width="2.5"/><circle cx="24" cy="24" r="17.5" fill="none" stroke="#138808" stroke-width="1.5" stroke-dasharray="3 2.4"/><path d="M16 14h16v4a8 8 0 0 1-16 0zM14 15h2v3a3 3 0 0 1-2-3zM34 15h-2v3a3 3 0 0 0 2-3zM22 26h4v5h-4zM18 31h12v3H18z" fill="var(--gold)"/></svg>',
+    gwr: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="var(--gold)" stroke-width="2.5"/><circle cx="24" cy="24" r="12" fill="none" stroke="var(--ivory)" stroke-width="1.6"/><ellipse cx="24" cy="24" rx="5.5" ry="12" fill="none" stroke="var(--ivory)" stroke-width="1.4"/><path d="M12 24h24M14 18h20M14 30h20" stroke="var(--ivory)" stroke-width="1.2"/><path d="M24 2.5l2 3.6-2 1.4-2-1.4z" fill="var(--gold)"/></svg>'
+  };
+
+  var CSS = [
+  ".rw-pop{ position:fixed; inset:0; z-index:240; display:flex; align-items:center; justify-content:flex-start; padding:18px; background:rgba(4,5,8,.62); opacity:0; transition:opacity .35s ease; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }",
+  ".rw-pop.show{ opacity:1; }",
+  ".rw-card{ position:relative; width:min(520px,100%); max-height:calc(100vh - 36px); overflow:auto; border-radius:22px; padding:26px 24px 20px; color:var(--ivory); background:radial-gradient(120% 80% at 10% 0%, color-mix(in srgb, var(--gold) 16%, var(--stage-2)), var(--stage-2) 60%); border:1px solid color-mix(in srgb, var(--gold) 45%, transparent); box-shadow:0 30px 90px rgba(0,0,0,.6), 0 0 60px var(--gold-glow); transform:translateX(calc(-100% - 40px)); transition:transform .5s cubic-bezier(.2,.8,.2,1); font-family:var(--font-body); }",
+  ".rw-pop.show .rw-card{ transform:none; }",
+  ".rw-x{ position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--ivory); font-size:19px; cursor:pointer; }",
+  ".rw-eyebrow{ font:700 11px var(--font-body); letter-spacing:.22em; text-transform:uppercase; color:var(--gold); }",
+  ".rw-h{ font-family:var(--font-display); font-size:clamp(24px,4.6vw,31px); line-height:1.12; margin:8px 0 6px; color:var(--ivory); }",
+  ".rw-h b{ color:var(--gold); font-weight:700; }",
+  ".rw-sub{ color:var(--ivory-dim); font-size:14px; line-height:1.55; margin:0 0 14px; }",
+  ".rw-new{ display:inline-block; margin:0 0 12px; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:700; background:color-mix(in srgb, var(--emerald) 22%, transparent); color:var(--ivory); border:1px solid color-mix(in srgb, var(--emerald) 60%, transparent); }",
+  ".rw-rec{ display:grid; grid-template-columns:48px 1fr; gap:12px; align-items:center; padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.035); margin-top:10px; }",
+  ".rw-rec svg{ width:48px; height:48px; }",
+  ".rw-rec .o{ font-weight:700; font-size:14px; }",
+  ".rw-rec .t{ font-size:12px; color:var(--ivory-dim); margin-top:1px; }",
+  ".rw-bar{ height:8px; border-radius:99px; background:rgba(255,255,255,.08); margin-top:8px; overflow:hidden; }",
+  ".rw-bar i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg, var(--gold), var(--flame)); box-shadow:0 0 12px var(--gold-glow); width:0; transition:width 1.4s cubic-bezier(.2,.8,.2,1) .3s; }",
+  ".rw-num{ display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--ivory-dim); margin-top:6px; }",
+  ".rw-num b{ color:var(--ivory); font-size:13px; }",
+  ".rw-num .left{ color:var(--gold); font-weight:700; }",
+  ".rw-acts{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }",
+  ".rw-acts a, .rw-acts button{ flex:1 1 180px; text-align:center; padding:12px 16px; border-radius:999px; font:700 13.5px var(--font-body); cursor:pointer; text-decoration:none; }",
+  ".rw-go{ background:var(--gold); color:#0B0D12; border:1px solid var(--gold); }",
+  ".rw-ghost{ background:transparent; color:var(--ivory); border:1px solid var(--line); }",
+  ".rw-fine{ font-size:10.5px; color:var(--ivory-dim); opacity:.8; margin-top:12px; line-height:1.45; }",
+  ".rw-tab{ position:fixed; left:0; top:50%; transform:translate(-6px,-50%); z-index:150; display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 8px 12px 12px; border:1px solid color-mix(in srgb, var(--gold) 55%, transparent); border-left:none; border-radius:0 14px 14px 0; background:color-mix(in srgb, var(--stage-2) 70%, transparent); color:var(--ivory); cursor:pointer; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:0 6px 24px rgba(0,0,0,.3), 0 0 18px var(--gold-glow); font-family:var(--font-body); transition:transform .3s ease, opacity .3s ease; }",
+  ".rw-tab:hover, .rw-tab:focus-visible{ transform:translate(0,-50%); }",
+  ".rw-tab.off{ opacity:0; pointer-events:none; transform:translate(-110%,-50%); }",
+  ".rw-tab svg{ width:26px; height:26px; }",
+  ".rw-tab b{ display:block; font:800 15px/1 var(--font-body); color:var(--gold); text-shadow:0 0 10px var(--gold-glow); animation:rwBlink 1.6s ease-in-out infinite; }",
+  ".rw-tab .g b{ animation-delay:.8s; }",
+  ".rw-tab small{ display:block; font:700 8.5px/1.1 var(--font-body); letter-spacing:.12em; text-transform:uppercase; color:var(--ivory-dim); margin-top:3px; }",
+  ".rw-tab .g, .rw-tab .i{ text-align:center; }",
+  ".rw-tab hr{ width:70%; border:none; border-top:1px solid var(--line); margin:2px 0; }",
+  ".rw-tab .lbl{ writing-mode:vertical-rl; transform:rotate(180deg); font:700 9.5px var(--font-body); letter-spacing:.18em; text-transform:uppercase; color:var(--ivory); margin-top:2px; }",
+  "@keyframes rwBlink{ 0%,100%{ opacity:1; } 50%{ opacity:.25; } }",
+  "@media (max-width:720px){ .rw-tab{ top:38%; padding:9px 6px 9px 9px; } .rw-tab b{ font-size:13px; } .rw-pop{ padding:10px; } }",
+  "@media (prefers-reduced-motion: reduce){ .rw-pop, .rw-card, .rw-bar i, .rw-tab{ transition:none; } .rw-tab b{ animation:none; } }"
+  ].join("\n");
+  function addCss(){ if (document.getElementById("rwCss")) return; var s = document.createElement("style"); s.id = "rwCss"; s.textContent = CSS; document.head.appendChild(s); }
+
+  function recRow(key, count, st){
+    var r = REC[key], s = st[key];
+    return '<div class="rw-rec">' + BADGE[key] + '<div><div class="o">' + esc(r.org) + '</div><div class="t">' + esc(r.title) + ' · now ' + n(r.count) + ' (' + esc(r.holder) + ')</div>' +
+      '<div class="rw-bar"><i data-w="' + s.pct.toFixed(2) + '"></i></div>' +
+      '<div class="rw-num"><span><b>' + n(count) + '</b> of ' + n(s.need) + ' books</span><span class="left">' + n(s.left) + ' to go</span></div></div></div>';
+  }
+  function grow(root){ setTimeout(function(){ root.querySelectorAll(".rw-bar i").forEach(function(i){ i.style.width = Math.max(1.5, +i.getAttribute("data-w")) + "%"; }); }, 60); }
+
+  // ---------------- pop-up
+  function popup(force){
+    loadCatalog().then(function(c){
+      if (!c.count) return;
+      var st = stats(c.count), last = parseInt(store.get("vs_rec_last"), 10) || 0, gained = last && c.count > last ? c.count - last : 0;
+      store.set("vs_rec_last", String(c.count)); store.set("vs_rec_seen", today());
+      addCss();
+      var wrap = document.createElement("div"); wrap.className = "rw-pop"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-labelledby", "rwPopH");
+      wrap.innerHTML = '<div class="rw-card"><button type="button" class="rw-x" aria-label="Close">×</button>' +
+        '<div class="rw-eyebrow">Record Watch · Sanatani V</div>' +
+        '<h2 class="rw-h" id="rwPopH">Only <b>' + n(st.ibr.left) + '</b> more books to break the India Book of Records</h2>' +
+        '<p class="rw-sub">Vishal Singh, writing as <b>Sanatani V</b>, has published <b>' + n(c.count) + '</b> books so far. His goal is to become the author with the highest number of published books under his pen name, first in India, then in the world.</p>' +
+        (gained ? '<div class="rw-new">🎉 ' + gained + ' new book' + (gained > 1 ? 's' : '') + ' since your last visit</div>' : '') +
+        recRow("ibr", c.count, st) + recRow("gwr", c.count, st) +
+        '<div class="rw-acts"><a class="rw-go" href="records.html#predict">Predict when he’ll break it</a><a class="rw-ghost" href="records.html">Follow the progress</a></div>' +
+        '<p class="rw-fine">The counter updates automatically each time a new book is released. Sanatani V is not affiliated with or endorsed by India Book of Records or Guinness World Records; both records will be claimed through each organisation’s official process.</p></div>';
+      document.body.appendChild(wrap);
+      tab(c.count, st, true);
+      var prevFocus = document.activeElement;
+      function close(){ wrap.classList.remove("show"); setTimeout(function(){ wrap.remove(); tab(c.count, st, false); }, 450); document.removeEventListener("keydown", onKey); if (prevFocus && prevFocus.focus) prevFocus.focus(); }
+      function onKey(e){ if (e.key === "Escape") close(); }
+      wrap.addEventListener("click", function(e){ if (e.target === wrap) close(); });
+      wrap.querySelector(".rw-x").addEventListener("click", close);
+      document.addEventListener("keydown", onKey);
+      requestAnimationFrame(function(){ wrap.classList.add("show"); grow(wrap); wrap.querySelector(".rw-x").focus(); });
+    });
+  }
+  // left-edge tab: the countdown stays visible after the pop-up is closed; click to slide it open again
+  function tab(count, st, hide){
+    var t = document.querySelector(".rw-tab");
+    if (!t) {
+      t = document.createElement("button"); t.type = "button"; t.className = "rw-tab off";
+      t.setAttribute("aria-label", "Open Record Watch: books to go for the India and world records");
+      t.addEventListener("click", function(){ if (!document.querySelector(".rw-pop")) popup(); });
+      document.body.appendChild(t);
+    }
+    t.innerHTML = BADGE.ibr + '<div class="i"><b>' + n(st.ibr.left) + '</b><small>India</small></div><hr><div class="g"><b>' + n(st.gwr.left) + '</b><small>World</small></div><span class="lbl">To go</span>';
+    t.classList.toggle("off", !!hide);
+  }
+  window.VSRecords = { show: function(){ popup(true); }, records: REC };
+  if (!onPage && !SKIP.test("/" + file)) popup();   // v69.1: first thing on every page, every visit
+  if (!onPage) return;
+
+  // ---------------- records.html
+  addCss();
+  var $ = function(id){ return document.getElementById(id); };
+  function post(body){ return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function(r){ return r.json().then(function(j){ if (!j.ok) { var e = new Error(j.reason || "error"); e.reason = j.reason; throw e; } return j; }); }); }
+  function why(er){ return ({ name: "Please enter your name.", date: "Please pick at least one date.", "slow-down": "You just sent one — please wait a minute.", "not-configured": "Predictions open soon. Please try again later.", "wrong-key": "Wrong owner password." })[er && er.reason] || "Something went wrong. Please try again."; }
+
+  loadCatalog().then(function(c){
+    var st = stats(c.count);
+    $("rwCount").textContent = n(c.count);
+    $("rwLeft").textContent = n(st.ibr.left);
+    ["ibr", "gwr"].forEach(function(k){
+      var r = REC[k], s = st[k], el = $("rw-" + k);
+      el.innerHTML = '<div class="rwp-badge">' + BADGE[k] + '</div><div class="rwp-org">' + esc(r.org) + '</div><div class="rwp-title">' + esc(r.title) + '</div>' +
+        '<div class="rwp-big"><b>' + n(s.left) + '</b><span>books to go</span></div>' +
+        '<div class="rw-bar big"><i data-w="' + s.pct.toFixed(2) + '"></i></div>' +
+        '<div class="rw-num"><span><b>' + n(c.count) + '</b> published</span><span>' + n(s.need) + ' needed to break it</span></div>' +
+        '<p class="rwp-holder">Current record: <b>' + n(r.count) + '</b> books by ' + esc(r.holder) + ' (' + esc(r.confirmed) + '). <a href="' + r.source + '" target="_blank" rel="noopener">See the record</a></p>';
+    });
+    grow(document);
+    var latest = c.books.slice().sort(function(a, b){ return ((b.formats && b.formats.ebook && b.formats.ebook.kdpPublished) || "").localeCompare((a.formats && a.formats.ebook && a.formats.ebook.kdpPublished) || ""); }).slice(0, 6);
+    $("rwLatest").innerHTML = latest.map(function(b){
+      return '<a class="rwp-book" href="bookstore.html#book-' + esc(b.id) + '">' + (b.cover ? '<img src="' + esc(b.cover) + '" alt="' + esc(b.title) + ' cover" loading="lazy">' : '<span class="rwp-nocover">' + esc(b.title) + '</span>') + '<span>' + esc(b.title) + '</span></a>';
+    }).join("");
+    store.set("vs_rec_last", String(c.count)); store.set("vs_rec_seen", today());
+  });
+
+  // prediction form
+  var ySel = $("rwGwr"), y0 = new Date().getFullYear();
+  for (var y = y0; y <= y0 + 40; y++) { var o = document.createElement("option"); o.value = o.textContent = y; ySel.appendChild(o); }
+  $("rwIbr").min = y0 + "-01";
+  $("rwForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var f = e.target, m = $("rwMsg"), btn = f.querySelector("button[type=submit]");
+    btn.disabled = true; m.textContent = "Sending…";
+    post({ action: "predict", name: f.name.value, city: f.city.value, ibr: f.ibr.value, gwr: f.gwr.value, message: f.message.value, website: f.website.value })
+      .then(function(){ f.reset(); m.textContent = "Thank you! Your prediction will appear here once Sanatani V has read it."; })
+      .catch(function(er){ m.textContent = why(er); })
+      .then(function(){ btn.disabled = false; });
+  });
+
+  function card(p){
+    return '<article class="rwp-pred"><div class="rwp-who"><b>' + esc(p.name) + '</b>' + (p.city ? ' · ' + esc(p.city) : '') + '<time>' + new Date(p.at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) + '</time></div>' +
+      '<div class="rwp-dates"><span>🇮🇳 India record: <b>' + fmtYM(p.ibr) + '</b></span><span>🌍 World record: <b>' + (p.gwr || "—") + '</b></span></div>' +
+      (p.message ? '<p>' + esc(p.message) + '</p>' : '') +
+      (p.reply ? '<div class="rwp-reply"><b>Sanatani V replied:</b> ' + esc(p.reply) + '</div>' : '') + '</article>';
+  }
+  function loadList(){
+    fetch(API + "?list=1", { cache: "no-store" }).then(function(r){ return r.json(); }).then(function(j){
+      if (!j || !j.ok) { $("rwWall").innerHTML = '<p class="rwp-empty">Predictions open soon.</p>'; return; }
+      $("rwTotal").textContent = n(j.total);
+      $("rwAvgIbr").textContent = j.avg && j.avg.ibr ? fmtYM(j.avg.ibr) : "—";
+      $("rwAvgGwr").textContent = j.avg && j.avg.gwr ? j.avg.gwr : "—";
+      $("rwWall").innerHTML = j.items.length ? j.items.map(card).join("") : '<p class="rwp-empty">Be the first to predict!</p>';
+    }).catch(function(){ $("rwWall").innerHTML = '<p class="rwp-empty">Predictions open soon.</p>'; });
+  }
+  loadList();
+
+  // owner panel
+  var key = store.get(LS_KEY);
+  function thanks(p){ return "Thank you, " + p.name.split(" ")[0] + ", for your support and your prediction! 🙏 Every new book brings us closer — keep watching. — Sanatani V"; }
+  function loadOwner(){
+    $("rwOwn").hidden = !key; $("rwOwnLink").textContent = key ? "Leave owner mode" : "Owner";
+    if (!key) return;
+    post({ action: "owner-list", key: key }).then(function(j){
+      var pend = j.items.filter(function(p){ return p.status === "pending"; }).length;
+      $("rwOwnHead").textContent = pend + " waiting for approval · " + j.items.length + " in all";
+      $("rwOwnList").innerHTML = j.items.length ? j.items.map(function(p){
+        var st = p.status === "approved" ? "✅ Visible" : p.status === "hidden" ? "🙈 Hidden" : "⏳ Waiting";
+        return '<div class="own-order" data-id="' + esc(p.id) + '"><div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><b>' + esc(p.name) + (p.city ? ' · ' + esc(p.city) : '') + '</b><span>' + st + '</span></div>' +
+          '<div style="margin-top:4px; color:var(--ivory-dim);">India record: ' + fmtYM(p.ibr) + ' · World record: ' + (p.gwr || "—") + ' · ' + new Date(p.at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + '</div>' +
+          (p.message ? '<div style="margin-top:6px; white-space:pre-wrap;">' + esc(p.message) + '</div>' : '') +
+          '<textarea data-reply rows="2" style="width:100%; margin-top:10px; padding:10px 12px; border:1px solid var(--line); background:rgba(255,255,255,.04); border-radius:10px; color:var(--ivory); font:inherit; font-size:13px;">' + esc(p.reply || (p.status === "pending" ? thanks(p) : "")) + '</textarea>' +
+          '<div class="ac">' + (p.status !== "approved" ? '<button type="button" data-act="approve">Approve and publish with reply</button>' : '<button type="button" data-act="reply">Save reply</button>') +
+          (p.status !== "hidden" ? '<button type="button" data-act="hide">Hide</button>' : '') + '<button type="button" data-act="delete">Delete</button></div></div>';
+      }).join("") : '<p style="color:var(--ivory-dim); margin-top:10px;">No predictions yet.</p>';
+    }).catch(function(er){ if (er.reason === "wrong-key") { key = ""; store.set(LS_KEY, ""); loadOwner(); } else $("rwOwnList").innerHTML = "<p>" + esc(why(er)) + "</p>"; });
+  }
+  $("rwOwnList").addEventListener("click", function(e){
+    var b = e.target.closest("[data-act]"); if (!b) return;
+    var box = b.closest(".own-order"), act = b.getAttribute("data-act");
+    if (act === "delete" && !confirm("Delete this prediction for good?")) return;
+    b.disabled = true;
+    post({ action: act, key: key, id: box.getAttribute("data-id"), reply: box.querySelector("[data-reply]").value })
+      .then(function(){ loadOwner(); loadList(); }).catch(function(er){ alert(why(er)); b.disabled = false; });
+  });
+  $("rwOwnLink").addEventListener("click", function(){ if (key) { key = ""; store.set(LS_KEY, ""); loadOwner(); return; } $("rwOwnLogin").hidden = !$("rwOwnLogin").hidden; if (!$("rwOwnLogin").hidden) $("rwOwnPass").focus(); });
+  $("rwOwnLogin").addEventListener("submit", function(e){
+    e.preventDefault(); var k = $("rwOwnPass").value.trim(), m = $("rwOwnLoginMsg"); m.textContent = "Checking…";
+    post({ action: "check", key: k }).then(function(){ key = k; store.set(LS_KEY, k); $("rwOwnPass").value = ""; $("rwOwnLogin").hidden = true; m.textContent = ""; loadOwner(); }).catch(function(er){ m.textContent = why(er); });
+  });
+  if (location.hash === "#owner" && !key) $("rwOwnLogin").hidden = false;
+  loadOwner();
+})();

@@ -158,6 +158,7 @@ document.documentElement.classList.add("js");
           <a href="talk2me.html#wisdom">Daily Wisdom</a>
           <a href="shopindia.html">ShopIndia</a>
           <a href="top-brands.html">Top Brands</a>
+          <a href="records.html">Record Watch</a>
           <a href="live-demos.html">Live Demos</a>
           <a href="genxmall.html">GenXMall</a>
           <a href="account.html">My Account</a>
@@ -185,6 +186,8 @@ document.documentElement.classList.add("js");
     buildHeader();
     // v65: member accounts (Sign in / Register / My Account) on every page
     if (!document.querySelector('script[src*="js/account.js"]')) { const a = document.createElement("script"); a.src = "js/account.js?v=66"; document.body.appendChild(a); }
+    // v69: Record Watch pop-up (book-count records) on every page
+    if (!document.querySelector('script[src*="js/records.js"]')) { const r = document.createElement("script"); r.src = "js/records.js?v=69.1"; r.defer = true; document.body.appendChild(r); }
     buildVentureDock();
     buildFooter();
     initScrollReveal();
