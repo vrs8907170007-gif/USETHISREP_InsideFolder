@@ -17,7 +17,7 @@
            source: "https://guinnessworldrecords.com/world-records/most-published-works-by-one-author" }
   };
   var API = "/api/records", LS_KEY = "vs_wisdom_owner";
-  var SKIP = /(^|\/)(records|payment-received)\.html$/;   // v69.1: shown on every other page, every visit
+  var SKIP = /(^|\/)(records|payment-received)\.html$/;
   var file = location.pathname.split("/").pop() || "index.html";
   var onPage = !!document.getElementById("rwPage");
 
@@ -47,9 +47,9 @@
   };
 
   var CSS = [
-  ".rw-pop{ position:fixed; inset:0; z-index:240; display:flex; align-items:center; justify-content:flex-start; padding:18px; background:rgba(4,5,8,.62); opacity:0; transition:opacity .35s ease; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }",
+  ".rw-pop{ position:fixed; inset:0; z-index:240; display:flex; align-items:center; justify-content:flex-end; padding:18px; background:rgba(4,5,8,.62); opacity:0; transition:opacity .35s ease; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }",
   ".rw-pop.show{ opacity:1; }",
-  ".rw-card{ position:relative; width:min(520px,100%); max-height:calc(100vh - 36px); overflow:auto; border-radius:22px; padding:26px 24px 20px; color:var(--ivory); background:radial-gradient(120% 80% at 10% 0%, color-mix(in srgb, var(--gold) 16%, var(--stage-2)), var(--stage-2) 60%); border:1px solid color-mix(in srgb, var(--gold) 45%, transparent); box-shadow:0 30px 90px rgba(0,0,0,.6), 0 0 60px var(--gold-glow); transform:translateX(calc(-100% - 40px)); transition:transform .5s cubic-bezier(.2,.8,.2,1); font-family:var(--font-body); }",
+  ".rw-card{ position:relative; width:min(520px,100%); max-height:calc(100vh - 36px); overflow:auto; border-radius:22px; padding:26px 24px 20px; color:var(--ivory); background:radial-gradient(120% 80% at 10% 0%, color-mix(in srgb, var(--gold) 16%, var(--stage-2)), var(--stage-2) 60%); border:1px solid color-mix(in srgb, var(--gold) 45%, transparent); box-shadow:0 30px 90px rgba(0,0,0,.6), 0 0 60px var(--gold-glow); transform:translateX(calc(100% + 40px)); transition:transform .5s cubic-bezier(.2,.8,.2,1); font-family:var(--font-body); }",
   ".rw-pop.show .rw-card{ transform:none; }",
   ".rw-x{ position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--ivory); font-size:19px; cursor:pointer; }",
   ".rw-eyebrow{ font:700 11px var(--font-body); letter-spacing:.22em; text-transform:uppercase; color:var(--gold); }",
@@ -71,18 +71,17 @@
   ".rw-go{ background:var(--gold); color:#0B0D12; border:1px solid var(--gold); }",
   ".rw-ghost{ background:transparent; color:var(--ivory); border:1px solid var(--line); }",
   ".rw-fine{ font-size:10.5px; color:var(--ivory-dim); opacity:.8; margin-top:12px; line-height:1.45; }",
-  ".rw-tab{ position:fixed; left:0; top:50%; transform:translate(-6px,-50%); z-index:150; display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 8px 12px 12px; border:1px solid color-mix(in srgb, var(--gold) 55%, transparent); border-left:none; border-radius:0 14px 14px 0; background:color-mix(in srgb, var(--stage-2) 70%, transparent); color:var(--ivory); cursor:pointer; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:0 6px 24px rgba(0,0,0,.3), 0 0 18px var(--gold-glow); font-family:var(--font-body); transition:transform .3s ease, opacity .3s ease; }",
-  ".rw-tab:hover, .rw-tab:focus-visible{ transform:translate(0,-50%); }",
-  ".rw-tab.off{ opacity:0; pointer-events:none; transform:translate(-110%,-50%); }",
+  ".rw-tab{ position:fixed; right:0; top:calc(50% - 70px); transform:translate(6px,-100%); z-index:150; display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 16px 12px 10px; border:1px solid color-mix(in srgb, var(--gold) 55%, transparent); border-right:none; border-radius:14px 0 0 14px; background:color-mix(in srgb, var(--stage-2) 70%, transparent); color:var(--ivory); cursor:pointer; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:0 6px 24px rgba(0,0,0,.3), 0 0 18px var(--gold-glow); font-family:var(--font-body); transition:transform .3s ease, opacity .3s ease; }",
+  ".rw-tab:hover, .rw-tab:focus-visible{ transform:translate(0,-100%); }",
+  ".rw-tab.off{ opacity:0; pointer-events:none; transform:translate(110%,-100%); }",
   ".rw-tab svg{ width:26px; height:26px; }",
-  ".rw-tab b{ display:block; font:800 15px/1 var(--font-body); color:var(--gold); text-shadow:0 0 10px var(--gold-glow); animation:rwBlink 1.6s ease-in-out infinite; }",
-  ".rw-tab .g b{ animation-delay:.8s; }",
+  ".rw-tab b{ display:block; font:800 15px/1 var(--font-body); color:var(--gold); text-shadow:0 0 10px var(--gold-glow); animation:rwBlink 1.1s ease-in-out infinite; }",
   ".rw-tab small{ display:block; font:700 8.5px/1.1 var(--font-body); letter-spacing:.12em; text-transform:uppercase; color:var(--ivory-dim); margin-top:3px; }",
   ".rw-tab .g, .rw-tab .i{ text-align:center; }",
   ".rw-tab hr{ width:70%; border:none; border-top:1px solid var(--line); margin:2px 0; }",
   ".rw-tab .lbl{ writing-mode:vertical-rl; transform:rotate(180deg); font:700 9.5px var(--font-body); letter-spacing:.18em; text-transform:uppercase; color:var(--ivory); margin-top:2px; }",
   "@keyframes rwBlink{ 0%,100%{ opacity:1; } 50%{ opacity:.25; } }",
-  "@media (max-width:720px){ .rw-tab{ top:38%; padding:9px 6px 9px 9px; } .rw-tab b{ font-size:13px; } .rw-pop{ padding:10px; } }",
+  "@media (max-width:720px){ .rw-tab{ top:auto; bottom:250px; transform:translateX(4px); padding:9px 12px 9px 7px; } .rw-tab:hover, .rw-tab:focus-visible{ transform:none; } .rw-tab.off{ transform:translateX(110%); } .rw-tab b{ font-size:13px; } .rw-pop{ padding:10px; } }",
   "@media (prefers-reduced-motion: reduce){ .rw-pop, .rw-card, .rw-bar i, .rw-tab{ transition:none; } .rw-tab b{ animation:none; } }"
   ].join("\n");
   function addCss(){ if (document.getElementById("rwCss")) return; var s = document.createElement("style"); s.id = "rwCss"; s.textContent = CSS; document.head.appendChild(s); }
@@ -131,11 +130,16 @@
       t.addEventListener("click", function(){ if (!document.querySelector(".rw-pop")) popup(); });
       document.body.appendChild(t);
     }
-    t.innerHTML = BADGE.ibr + '<div class="i"><b>' + n(st.ibr.left) + '</b><small>India</small></div><hr><div class="g"><b>' + n(st.gwr.left) + '</b><small>World</small></div><span class="lbl">To go</span>';
+    t.innerHTML = BADGE.ibr + '<div class="i"><b>' + n(st.ibr.left) + '</b><small>India</small></div><hr><div class="g"><b>' + n(st.gwr.left) + '</b><small>World</small></div><span class="lbl">For New Records</span>';
     t.classList.toggle("off", !!hide);
   }
   window.VSRecords = { show: function(){ popup(true); }, records: REC };
-  if (!onPage && !SKIP.test("/" + file)) popup();   // v69.1: first thing on every page, every visit
+  // v70: the panel opens by itself once per visit (the first page a visitor lands on); after that only the tab shows
+  var shown = false; try { shown = sessionStorage.getItem("vs_rec_shown") === "1"; sessionStorage.setItem("vs_rec_shown", "1"); } catch (e) {}
+  if (!onPage && !SKIP.test("/" + file)) {
+    if (!shown) popup();
+    else loadCatalog().then(function(c){ if (c.count) { addCss(); tab(c.count, stats(c.count), false); } });
+  }
   if (!onPage) return;
 
   // ---------------- records.html

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex">
+<title>Record Watch poster template</title>
+<style>
+@font-face{ font-family:Lora; font-weight:600; src:url(fonts/lora-latin-600-normal.woff2) format("woff2"); }
+@font-face{ font-family:Lora; font-weight:700; src:url(fonts/lora-latin-700-normal.woff2) format("woff2"); }
+@font-face{ font-family:Lora; font-weight:500; font-style:italic; src:url(fonts/lora-latin-500-italic.woff2) format("woff2"); }
+@font-face{ font-family:Montserrat; font-weight:500; src:url(fonts/montserrat-latin-500-normal.woff2) format("woff2"); }
+@font-face{ font-family:Montserrat; font-weight:700; src:url(fonts/montserrat-latin-700-normal.woff2) format("woff2"); }
+@font-face{ font-family:Montserrat; font-weight:800; src:url(fonts/montserrat-latin-800-normal.woff2) format("woff2"); }
+*{ box-sizing:border-box; margin:0; }
+html,body{ background:#0b1020; }
+#c{ position:relative; width:1080px; height:1350px; overflow:hidden; color:#f5ecd7; font-family:Montserrat, sans-serif;
+  background:radial-gradient(900px 700px at 50% 36%, #1b2547 0%, #0b1020 72%); }
+body.story #c{ height:1920px; }
+.wheel{ position:absolute; left:50%; top:46%; width:980px; height:980px; transform:translate(-50%,-50%); opacity:.07; }
+body.story .wheel{ top:44%; width:1200px; height:1200px; }
+.mark{ position:absolute; top:44px; display:flex; flex-direction:column; gap:8px; }
+.mark span{ font:700 15px Montserrat; letter-spacing:.3em; color:#e9c46a; }
+.mark.l{ left:52px; } .mark.r{ right:52px; align-items:flex-end; }
+.mark.l img{ width:190px; } .mark.r img{ width:132px; }
+body.story .mark{ top:150px; }
+.main{ position:absolute; left:70px; right:70px; top:250px; text-align:center; }
+body.story .main{ top:400px; }
+.eyebrow{ font:800 22px Montserrat; letter-spacing:.34em; color:#e9c46a; }
+.big{ font:700 200px/1 Lora; color:#e9c46a; text-shadow:0 0 60px rgba(212,175,55,.45); margin-top:18px; }
+body.story .big{ font-size:270px; }
+.h{ font:700 54px/1.12 Lora; margin-top:8px; }
+.h i{ font-weight:500; color:#e9c46a; }
+.sub{ font:500 25px/1.45 Montserrat; color:#cfc6b2; margin:22px auto 0; max-width:860px; }
+.recs{ display:grid; gap:18px; margin-top:30px; text-align:left; }
+.rec{ border:2px solid rgba(233,196,106,.45); border-radius:26px; padding:24px 30px; background:rgba(11,16,32,.65); }
+.rec .o{ font:800 26px Montserrat; } .rec .t{ font:500 18px Montserrat; color:#bdb5a3; margin-top:4px; }
+.bar{ height:16px; border-radius:99px; background:rgba(255,255,255,.1); margin-top:16px; overflow:hidden; }
+.bar i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#d4af37,#e9744a); }
+.num{ display:flex; justify-content:space-between; font:500 20px Montserrat; color:#cfc6b2; margin-top:10px; }
+.num b{ color:#f5ecd7; } .num .left{ color:#e9c46a; font-weight:800; }
+.covers{ display:none; } body.story .covers{ display:flex; }
+.covers{ justify-content:center; gap:18px; margin-top:34px; }
+.covers img{ width:150px; height:240px; object-fit:cover; border-radius:10px; border:2px solid rgba(233,196,106,.4); box-shadow:0 16px 40px rgba(0,0,0,.5); }
+.foot{ margin-top:34px; text-align:center; }
+body.story .foot{ margin-top:44px; }
+.cta{ display:inline-block; background:linear-gradient(180deg,#e9c46a,#d4af37); color:#0b1020; font:800 30px Montserrat; padding:22px 46px; border-radius:999px; }
+.url{ font:700 24px Montserrat; color:#e9c46a; margin-top:16px; letter-spacing:.02em; }
+.fine{ font:500 15px Montserrat; color:#8f887a; margin-top:12px; }
+</style></head>
+<body>
+<div id="c">
+  <svg class="wheel" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#e9c46a" stroke-width=".8"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="40"/></g><g id="digits" fill="#e9c46a" font-family="Lora" font-size="16" text-anchor="middle"></g></svg>
+  <div class="mark l"><span>PRESENTED BY</span><img src="sanatani-v-logo.png" alt=""></div>
+  <div class="mark r"><span>WITH</span><img src="nonchalant-badge.png" alt=""></div>
+  <div class="main">
+    <div class="eyebrow">RECORD WATCH · SANATANI V</div>
+    <div class="big" id="left">—</div>
+    <div class="h">more books to break the <i>India Book of Records</i></div>
+    <div class="sub" id="sub"></div>
+    <div class="recs" id="recs"></div>
+    <div class="covers" id="covers"></div>
+    <div class="foot"><div class="cta">Predict the date he breaks it</div><div class="url">vsofficial.vercel.app/records.html</div>
+  <div class="fine">Not affiliated with or endorsed by India Book of Records or Guinness World Records.</div></div>
+  </div>
+</div>
+<script>
+(function(){
+  var g = document.getElementById("digits");
+  for (var i = 1; i <= 9; i++) { var a = (i - 1) / 9 * 2 * Math.PI - Math.PI / 2, t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", 100 + 83 * Math.cos(a)); t.setAttribute("y", 106 + 83 * Math.sin(a)); t.textContent = i; g.appendChild(t); }
+  if (/story/.test(location.search)) document.body.classList.add("story");
+  window.fill = function(d){
+    var f = function(x){ return Number(x).toLocaleString("en-IN"); };
+    document.getElementById("left").textContent = f(d.ibrLeft);
+    document.getElementById("sub").innerHTML = "Vishal Singh, writing as <b>Sanatani V</b>, has published <b>" + f(d.count) + "</b> books so far. Every new book moves the countdown.";
+    var rec = function(o, t, need, left){ return '<div class="rec"><div class="o">' + o + '</div><div class="t">' + t + '</div><div class="bar"><i style="width:' + Math.max(1.5, d.count / need * 100) + '%"></i></div><div class="num"><span><b>' + f(d.count) + '</b> of ' + f(need) + ' books</span><span class="left">' + f(left) + ' to go</span></div></div>'; };
+    document.getElementById("recs").innerHTML = rec("India Book of Records", "Maximum books written and published by an individual · now 296", d.ibrNeed, d.ibrLeft) + rec("Guinness World Records", "Most published works by one author · now 1,084", d.gwrNeed, d.gwrLeft);
+    document.getElementById("covers").innerHTML = (d.covers || []).map(function(s){ return '<img src="' + s + '" alt="">'; }).join("");
+  };
+})();
+</script>
+</body></html>

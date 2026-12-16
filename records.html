@@ -22,6 +22,9 @@
 <link rel="stylesheet" href="css/shop.css?v=3">
 <style>
   body{ --accent: var(--gold); --accent-glow: var(--gold-glow); }
+  .rwp-back{ position:absolute; top:0; right:40px; z-index:3; padding:10px 18px; font-size:13px; background:color-mix(in srgb, var(--stage-2) 80%, transparent); border-color:color-mix(in srgb, var(--gold) 55%, transparent); color:var(--ivory); }
+  .rwp-back:hover{ background:var(--gold); color:#0B0D12; border-color:var(--gold); }
+  @media (max-width:720px){ .rwp-back{ position:static; display:inline-block; margin-bottom:18px; } }
   .rwp-hero h1{ font-size:clamp(34px,5.4vw,64px); line-height:1.04; margin:10px 0 14px; }
   .rwp-hero h1 b{ color:var(--gold); }
   .rwp-hero p{ color:var(--ivory-dim); font-size:16px; max-width:720px; }
@@ -73,6 +76,7 @@
 <section class="sh-hero rwp-hero" id="rwPage">
   <div class="glow" style="background:var(--gold); width:520px; height:520px; left:-160px; top:-160px;"></div>
   <div class="shell">
+    <a class="btn rwp-back" href="bookstore.html" aria-label="Back to the Bookstore">← Back to Bookstore</a>
     <div class="eyebrow reveal">Record Watch · Sanatani V</div>
     <h1 class="reveal">Only <b id="rwLeft">…</b> more books to break the India Book of Records.</h1>
     <p class="reveal">Vishal Singh, writing as <b>Sanatani V</b>, has published <b id="rwCount">…</b> books so far, on numerology, spirituality, the mind, business and fiction. His goal: to become the author with the highest number of published books under his own pen name, first in India, then in the world. Every new book moves the counters below. Come back to watch them fall, and tell us when you think he will do it.</p>
@@ -143,7 +147,7 @@
 
 <script src="js/shell.js"></script>
 <script src="js/config.js"></script>
-<script src="js/records.js?v=69.1"></script>
+<script src="js/records.js?v=70"></script>
 <script src="js/stats.js?v=29" defer></script>
 </body>
 </html>
