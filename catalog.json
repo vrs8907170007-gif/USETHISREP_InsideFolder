@@ -1069,38 +1069,45 @@
       "title": "Unlocking Your Mind — Volume 1",
       "subtitle": "Spark · Ultimate Brain Mastery Guide",
       "cover": null,
-      "status": "soon",
+      "status": "sale",
       "formats": {
         "ebook": {
           "label": "E-book",
-          "status": "off",
+          "status": "available",
           "price": {
             "INR": 199,
             "USD": 4.99
-          }
+          },
+          "asin": "B0HW65L928",
+          "kdpPublished": "2026-12-15",
+          "directFrom": "2027-03-15",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 699,
-            "USD": 17.99
-          }
+            "INR": 1149,
+            "USD": 11.99
+          },
+          "asin": "B0HW6MGGBQ"
         },
         "hardcover": {
           "label": "Hardcover",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 1099,
-            "USD": 26.99
-          }
+            "INR": 2349,
+            "USD": 24.99
+          },
+          "asin": "B0HW642RFR"
         }
       },
       "amazon": {
-        "kindle": "",
-        "paperback": "",
-        "hardcover": ""
-      }
+        "kindle": "https://www.amazon.com/dp/B0HW65L928",
+        "paperback": "https://www.amazon.com/dp/B0HW6MGGBQ",
+        "hardcover": "https://www.amazon.com/dp/B0HW642RFR"
+      },
+      "author": "Sanatani V"
     },
     {
       "id": "unlocking-your-mind-vol-2",
@@ -1108,38 +1115,45 @@
       "title": "Unlocking Your Mind — Volume 2",
       "subtitle": "Sharpen · Ultimate Brain Mastery Guide",
       "cover": null,
-      "status": "soon",
+      "status": "sale",
       "formats": {
         "ebook": {
           "label": "E-book",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 199,
-            "USD": 4.99
-          }
+            "INR": 299,
+            "USD": 6.99
+          },
+          "asin": "B0HW5V5ZYZ",
+          "kdpPublished": "2026-12-15",
+          "directFrom": "2027-03-15",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 699,
-            "USD": 17.99
-          }
+            "INR": 1599,
+            "USD": 16.99
+          },
+          "asin": "B0HW85XS21"
         },
         "hardcover": {
           "label": "Hardcover",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 1099,
-            "USD": 26.99
-          }
+            "INR": 2349,
+            "USD": 24.99
+          },
+          "asin": "B0HW6F3N9N"
         }
       },
       "amazon": {
-        "kindle": "",
-        "paperback": "",
-        "hardcover": ""
-      }
+        "kindle": "https://www.amazon.com/dp/B0HW5V5ZYZ",
+        "paperback": "https://www.amazon.com/dp/B0HW85XS21",
+        "hardcover": "https://www.amazon.com/dp/B0HW6F3N9N"
+      },
+      "author": "Sanatani V"
     },
     {
       "id": "unlocking-your-mind-vol-3",
@@ -1920,13 +1934,15 @@
       "formats": {
         "ebook": {
           "label": "E-book",
-          "status": "off",
+          "status": "available",
           "price": {
             "INR": 299,
             "USD": 6.99
           },
           "kdpSelect": true,
-          "note": "Kindle edition in review on KDP (7 Dec 2026)"
+          "asin": "B0HTKCVDPR",
+          "kdpPublished": "2026-12-08",
+          "directFrom": "2027-03-08"
         },
         "print": {
           "label": "Paperback",
@@ -1948,7 +1964,7 @@
         }
       },
       "amazon": {
-        "kindle": "",
+        "kindle": "https://www.amazon.com/dp/B0HTKCVDPR",
         "paperback": "https://www.amazon.com/dp/B0HV5N1CJM",
         "hardcover": "https://www.amazon.com/dp/B0HV5XXR64"
       },
@@ -2292,13 +2308,44 @@
       "subtitle": "A novel of real events",
       "author": "Vishal Singh",
       "cover": "assets/contribution/black-book-of-truth-cover.webp",
-      "status": "soon",
-      "formats": {},
+      "status": "sale",
+      "formats": {
+        "ebook": {
+          "label": "E-book",
+          "status": "available",
+          "price": {
+            "INR": 449,
+            "USD": 9.99
+          },
+          "asin": "B0HVXMTY1Y",
+          "kdpPublished": "2026-12-13",
+          "directFrom": "2027-03-13",
+          "kdpSelect": true
+        },
+        "print": {
+          "label": "Paperback",
+          "status": "available",
+          "price": {
+            "INR": 3099,
+            "USD": 32.99
+          },
+          "asin": "B0HVVMWKBX"
+        },
+        "hardcover": {
+          "label": "Hardcover",
+          "status": "available",
+          "price": {
+            "INR": 3999,
+            "USD": 42.99
+          },
+          "asin": "B0HVVM5717"
+        }
+      },
       "series": "fiction",
       "amazon": {
-        "kindle": "",
-        "paperback": "",
-        "hardcover": ""
+        "kindle": "https://www.amazon.com/dp/B0HVXMTY1Y",
+        "paperback": "https://www.amazon.com/dp/B0HVVMWKBX",
+        "hardcover": "https://www.amazon.com/dp/B0HVVM5717"
       },
       "blurb": "A novel of real events: how a music festival in the Bahamas became a global scandal — a story of ambition, money, deception, and the price of believing.",
       "teaser": "assets/contribution/black-book-of-truth-teaser.mp4"
