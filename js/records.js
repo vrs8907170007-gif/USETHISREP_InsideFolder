@@ -198,7 +198,8 @@
   // v70: the panel opens by itself once per visit (the first page a visitor lands on); after that only the tab shows
   var shown = false; try { shown = sessionStorage.getItem("vs_rec_shown") === "1"; sessionStorage.setItem("vs_rec_shown", "1"); } catch (e) {}
   if (!onPage && !SKIP.test("/" + file)) {
-    if (!shown && !/[?&]edit(=|&|$)/.test(location.search)) popup();
+    var hidden = false; try { hidden = localStorage.getItem("vs_tuck_records") === "1"; } catch (e) {}   // visitor pushed Record Watch to the edge
+    if (!shown && !hidden && !/[?&]edit(=|&|$)/.test(location.search)) popup();
     else loadCatalog().then(function(c){ if (c.count) { addCss(); tab(c.count, stats(c.count), false); } });
   }
   if (!onPage) return;
