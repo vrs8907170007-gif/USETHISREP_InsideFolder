@@ -12,7 +12,10 @@
 import crypto from "node:crypto";
 import { redis, configured, json, waAlert } from "./_lib.mjs";
 import { CK, hashToObj, BOOK_FIELDS, PKG_FIELDS, getPath } from "./_cms.mjs";
-import { DEFAULT_TO } from "./daily-report.mjs";   // the owner address the daily report already uses
+import { DEFAULT_TO } from "./daily-report.mjs";
+// Record Watch predictions share this function (Vercel Hobby allows 12 functions); /api/records is rewritten here in vercel.json
+import { GET as recordsGET, POST as recordsPOST } from "./_records.mjs";
+const isRecords = (request) => { const u = new URL(request.url); return u.searchParams.get("_fn") === "records" || /\/api\/records\/?$/.test(u.pathname); };   // the owner address the daily report already uses
 
 const SITE = "https://vsofficial.vercel.app";
 const PAGE = /^[a-z0-9][a-z0-9-]{0,60}\.html$/;
@@ -223,6 +226,7 @@ Reply with ONLY a JSON object: {"summary":"one or two sentences for the owner","
 }
 
 export async function GET(request) {
+  if (isRecords(request)) return recordsGET(request);
   const u = new URL(request.url);
   if (!configured()) return json({ ok: false, reason: "not-configured" }, 503);
   const img = u.searchParams.get("img");
@@ -245,6 +249,7 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
+  if (isRecords(request)) return recordsPOST(request);
   if (!configured()) return json({ ok: false, reason: "not-configured" }, 503);
   let b; try { b = await request.json(); } catch (e) { return json({ ok: false, reason: "bad-json" }, 400); }
   const action = b && b.action;

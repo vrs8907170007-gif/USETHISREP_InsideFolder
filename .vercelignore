@@ -10,3 +10,6 @@ firestore.rules
 node_modules
 numerology-engine
 *.sql
+
+# v76: Record Watch moved into api/cms.mjs (Hobby plan = max 12 functions). Ignore the old file if it is still in the repo.
+api/records.mjs

@@ -61,5 +61,11 @@
       "path": "/api/daily-report",
       "requestMethod": "GET"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/api/records",
+      "destination": "/api/cms?_fn=records"
+    }
+  ]
 }
