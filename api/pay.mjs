@@ -5,6 +5,7 @@
 // Needs two Vercel environment variables (Production): RAZORPAY_KEY_ID (rzp_live_…) and RAZORPAY_KEY_SECRET.
 // The secret never leaves the server and is never written into the repository.
 import crypto from "node:crypto";
+import { mergeCatalog, bookPatches } from "./_cms.mjs";   // v73: Site Studio price edits apply at checkout too
 
 const KEY_ID = process.env.RAZORPAY_KEY_ID || "rzp_live_U7WUXNtGrEkAH1";
 const SECRET = process.env.RAZORPAY_KEY_SECRET || "";
@@ -38,7 +39,7 @@ function numerologyTotal(pkg, addons) {
 /* ---- Books: price = Amazon INR price minus the direct-order discount, from catalog.json ---- */
 async function booksTotal(origin, lines) {
   if (!Array.isArray(lines) || !lines.length || lines.length > 20) return null;
-  const cat = await (await fetch(new URL("/catalog.json", origin))).json();
+  const cat = mergeCatalog(await (await fetch(new URL("/catalog.json", origin))).json(), await bookPatches());
   const disc = (cat.directOffer && cat.directOffer.discount) || 0.4;
   let total = 0; const parts = [];
   for (const l of lines) {

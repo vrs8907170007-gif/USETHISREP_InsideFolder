@@ -1,5 +1,5 @@
 /* Live Demos page: flip cards with live previews, specs & tools, comments, UPI QR orders, WhatsApp chat, order counter, owner panel. */
-(function(){
+function ldStart(){
   const D = window.LIVE_DEMOS || [], C = window.SITE_CONFIG || {}, API = '/api/demos', LS_KEY = 'vs_wisdom_owner';
   const WA = (C.whatsapp || '918369578225').replace(/\D/g, '');
   const $ = (id) => document.getElementById(id);
@@ -246,4 +246,6 @@
   if (location.hash === '#owner' && !key) $('ownLogin').hidden = false;
 
   renderPackages(); renderQuote(); renderExtras(); render(); loadCounts(); loadOwner();
-})();
+}
+// v73: apply Site Studio package edits before drawing the page
+(window.VS_CMS ? window.VS_CMS.ready.then(function(){ window.VS_CMS.patchPackages(window.LD_PACKAGES); }) : Promise.resolve()).then(ldStart, ldStart);

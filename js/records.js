@@ -18,7 +18,7 @@
   };
   var API = "/api/records", LS_KEY = "vs_wisdom_owner";
   var TAB_STYLE = "bc";   // side tab: "bc" = slim "Record attempt" ribbon with LIVE dot, opens out to the "Breaking records" card on hover (also a, b, c)
-  var SKIP = /(^|\/)(records|payment-received)\.html$/;
+  var SKIP = /(^|\/)(records|payment-received|studio)\.html$/;
   var file = location.pathname.split("/").pop() || "index.html";
   var onPage = !!document.getElementById("rwPage");
 
@@ -32,6 +32,7 @@
   var catalogP = null;
   function loadCatalog(){
     if (!catalogP) catalogP = (window.SHOP_CATALOG ? Promise.resolve(window.SHOP_CATALOG) : fetch("catalog.json", { cache: "no-cache" }).then(function(r){ return r.json(); }))
+      .then(function(c){ return window.VS_CMS ? window.VS_CMS.ready.then(function(){ return window.VS_CMS.mergeCatalog(JSON.parse(JSON.stringify(c))); }) : c; })
       .then(function(c){ var pub = (c.books || []).filter(function(b){ return b.status === "sale"; }); return { count: pub.length, books: pub }; })
       .catch(function(){ return { count: 0, books: [] }; });
     return catalogP;
@@ -197,7 +198,7 @@
   // v70: the panel opens by itself once per visit (the first page a visitor lands on); after that only the tab shows
   var shown = false; try { shown = sessionStorage.getItem("vs_rec_shown") === "1"; sessionStorage.setItem("vs_rec_shown", "1"); } catch (e) {}
   if (!onPage && !SKIP.test("/" + file)) {
-    if (!shown) popup();
+    if (!shown && !/[?&]edit(=|&|$)/.test(location.search)) popup();
     else loadCatalog().then(function(c){ if (c.count) { addCss(); tab(c.count, stats(c.count), false); } });
   }
   if (!onPage) return;

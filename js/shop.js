@@ -11,7 +11,8 @@
   let catP = null;
   // Live site: read catalog.json. Opened from disk (file://), browsers block that, so fall back to js/catalog-data.js.
   SHOP.catalog = () => catP || (catP = fetch("catalog.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("catalog " + r.status); return r.json(); })
-    .catch((e) => { if (window.SHOP_CATALOG) return window.SHOP_CATALOG; throw e; }));
+    .catch((e) => { if (window.SHOP_CATALOG) return window.SHOP_CATALOG; throw e; })
+    .then((cat) => (window.VS_CMS ? window.VS_CMS.ready.then(() => window.VS_CMS.mergeCatalog(cat)) : cat)));   // v73: Site Studio edits
   SHOP.book = (cat, id) => cat.books.find((b) => b.id === id);
   SHOP.inr = (n) => "₹" + Number(n).toLocaleString("en-IN");
   SHOP.usd = (n) => "$" + Number(n).toFixed(2);

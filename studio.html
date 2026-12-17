@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Studio — edit the website · Vishal Singh</title>
+<meta name="description" content="Owner Site Studio.">
+<meta name="theme-color" content="#0B0D12">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="css/base.css">
+<script src="js/theme.js?v=68"></script>
+<script src="js/cms.js?v=73"></script>
+<style>
+  .st-wrap{ max-width:1100px; margin:0 auto; padding:30px 20px 140px; }
+  .st-top{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:flex-end; }
+  .st-top h1{ font-size:clamp(30px,4.6vw,46px); margin:6px 0 2px; }
+  .st-top p{ color:var(--ivory-dim); margin:0; font-size:14px; }
+  .st-tabs{ display:flex; gap:6px; overflow-x:auto; padding:16px 0 6px; margin-bottom:8px; border-bottom:1px solid var(--line); scrollbar-width:none; }
+  .st-tabs button{ flex:none; padding:10px 15px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ivory-dim); font:700 13px var(--font-body); cursor:pointer; }
+  .st-tabs button[aria-selected=true]{ background:var(--gold); color:#0B0D12; border-color:var(--gold); }
+  .st-pane{ padding-top:16px; }
+  .st-pane h2{ font-size:26px; margin:0 0 6px; }
+  .st-note{ color:var(--ivory-dim); font-size:14px; }
+  .cms-btn{ display:inline-flex; align-items:center; justify-content:center; padding:10px 15px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--ivory); font:700 13px var(--font-body); cursor:pointer; text-decoration:none; white-space:nowrap; }
+  .cms-btn.go{ background:var(--gold); color:#0B0D12; border-color:var(--gold); }
+  .cms-btn.ai{ background:linear-gradient(135deg, var(--violet), var(--flame)); color:#fff; border:none; }
+  .cms-btn:disabled{ opacity:.45; }
+  .cms-row{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+  .st-card{ border:1px solid var(--line); border-radius:16px; padding:16px; margin-top:12px; background:rgba(255,255,255,.025); }
+  .st-card ul{ margin:8px 0 0; padding-left:18px; font-size:13.5px; color:var(--ivory-dim); }
+  .st-head{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:baseline; }
+  .st-pill{ font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px; border:1px solid var(--line); }
+  .st-pill.pending{ color:var(--gold); border-color:var(--gold); } .st-pill.published{ color:var(--emerald); border-color:var(--emerald); } .st-pill.rejected{ color:var(--flame); border-color:var(--flame); }
+  .st-row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:12px 0; border-bottom:1px solid var(--line); }
+  .st-row > div{ flex:1 1 220px; } .st-row small, .st-book small, .st-card small{ display:block; color:var(--ivory-dim); font-size:12.5px; margin-top:2px; }
+  .st-book{ border:1px solid var(--line); border-radius:14px; margin-top:10px; background:rgba(255,255,255,.02); }
+  .st-book summary{ cursor:pointer; padding:14px 16px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  .st-book summary::after{ content:"Edit ▾"; font-size:12px; color:var(--gold); font-weight:700; }
+  .st-book[open] summary::after{ content:"Close ▴"; }
+  .st-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; padding:0 16px 16px; }
+  .st-fmt{ grid-column:1/-1; display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; align-items:end; padding:10px; border:1px dashed var(--line); border-radius:12px; }
+  .st-fmt > b{ grid-column:1/-1; font-size:13px; color:var(--gold); }
+  .st-f{ display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:700; letter-spacing:.04em; color:var(--ivory-dim); }
+  .st-f input, .st-f select, .st-f textarea, .st-in{ width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--ivory); font:14px var(--font-body); color-scheme:dark; }
+  .st-f textarea{ resize:vertical; } .st-f:has(textarea){ grid-column:1/-1; }
+  .st-check{ flex-direction:row; align-items:center; grid-column:1/-1; font-size:13.5px; } .st-check input{ width:auto; }
+  .st-cover{ display:flex; gap:10px; align-items:center; } .st-cover img{ width:54px; height:86px; object-fit:cover; border-radius:6px; border:1px solid var(--line); }
+  .st-ai{ border:1px solid color-mix(in srgb, var(--violet) 50%, transparent); border-radius:20px; padding:20px; background:radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--violet) 14%, var(--stage-2)), var(--stage-2) 70%); }
+  .st-ai textarea{ min-height:110px; resize:vertical; margin-top:10px; }
+  .st-prop{ display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--line); font-size:13.5px; cursor:pointer; }
+  .st-prop input{ margin-top:4px; } .st-prop small{ display:block; color:var(--ivory-dim); text-decoration:line-through; } .st-prop span{ display:block; color:var(--emerald); }
+  .st-tray{ position:fixed; left:12px; right:12px; bottom:12px; z-index:300; display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:12px 14px; border-radius:16px; border:1px solid var(--gold); background:color-mix(in srgb, var(--stage-2) 94%, transparent); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:0 18px 50px rgba(0,0,0,.5); }
+  .st-tray[hidden], .st-toast[hidden], .st-pane[hidden], #stApp[hidden], .st-login[hidden]{ display:none !important; }
+  .st-tray > span{ flex:1 1 180px; font-size:14px; }
+  .st-toast{ position:fixed; left:50%; top:16px; transform:translateX(-50%); z-index:400; padding:10px 16px; border-radius:12px; background:var(--stage-2); border:1px solid var(--gold); font:600 13.5px var(--font-body); box-shadow:0 12px 40px rgba(0,0,0,.5); }
+  .st-login{ max-width:420px; margin:40px auto; }
+  .st-help li{ margin:8px 0; color:var(--ivory-dim); } .st-help b{ color:var(--ivory); }
+</style>
+</head>
+<body>
+<main class="st-wrap" data-cms-skip>
+  <section class="st-login card" id="stLogin" hidden style="padding:24px;">
+    <div class="eyebrow">Site Studio</div>
+    <h2 style="margin:8px 0 6px;">Sign in to edit the website</h2>
+    <p class="st-note">Owner: leave the username empty and use the owner password. Team members: use the username and password the owner gave you.</p>
+    <form id="stLoginForm">
+      <label class="st-f" style="margin-top:12px;"><span>Username (team members only)</span><input id="stUser" autocomplete="username" autocapitalize="none"></label>
+      <label class="st-f" style="margin-top:10px;"><span>Password</span><input id="stPass" type="password" autocomplete="current-password" required></label>
+      <div class="cms-row"><button class="cms-btn go" type="submit">Sign in</button><span id="stLoginMsg" class="st-note" role="status"></span></div>
+    </form>
+  </section>
+
+  <div id="stApp" hidden>
+    <div class="st-top">
+      <div><div class="eyebrow">Site Studio</div><h1>Edit your website</h1><p id="stWho"></p></div>
+      <div class="cms-row" style="margin:0;"><span class="st-note" id="aiState"></span><a class="cms-btn" href="admin.html">Owner Dashboard</a><button class="cms-btn" id="stLogout">Sign out</button></div>
+    </div>
+    <nav class="st-tabs" role="tablist">
+      <button data-tab="ai">✨ AI assistant</button><button data-tab="pages">Pages</button><button data-tab="books">Books &amp; prices</button><button data-tab="demos">Live Demos</button><button data-tab="banner">Banner</button><button data-tab="approvals">Approvals<span id="apCount"></span></button><button data-tab="history">History</button><button data-tab="team" hidden>Team</button><button data-tab="help">Help</button>
+    </nav>
+
+    <section class="st-pane" id="pane-ai">
+      <div class="st-ai">
+        <h2>✨ Tell the AI what to change</h2>
+        <p class="st-note">Type or speak, in English or Hindi. Examples: “Raise the AI Store package to ₹27,999 and make it most popular” · “Put Unlocking Your Mind Vol 3 on sale at ₹1,149 paperback” · “Add a banner: Diwali offer 30% off all readings until 5 Nov, link to numerology” · “Make the About page intro warmer”. You see every change before it goes live.</p>
+        <label class="st-f" style="margin-top:12px;"><span>What should it look at?</span><select id="aiScope" class="st-in"></select></label>
+        <textarea id="aiAsk" class="st-in" placeholder="What would you like to change?"></textarea>
+        <div class="cms-row"><button class="cms-btn ai" id="aiGo">Draft the changes</button><button class="cms-btn" id="aiMic">🎤 Speak</button></div>
+        <div id="aiOut" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <section class="st-pane" id="pane-pages" hidden>
+      <h2>Pages</h2>
+      <p class="st-note">“Edit on page” opens the page with every heading, paragraph, button and picture outlined. Tap one to change it (on a phone too), or ask the AI from the bar at the bottom. Nothing goes live until you publish.</p>
+      <div id="stPages"></div>
+    </section>
+
+    <section class="st-pane" id="pane-books" hidden>
+      <h2>Books &amp; prices</h2>
+      <p class="st-note">Changes here also update checkout, so buyers always pay the price they see. India ₹ is the price before the 40% direct-order discount.</p>
+      <input id="stBookFind" class="st-in" placeholder="Find a book…" style="margin-top:8px;">
+      <div id="stBooks"></div>
+    </section>
+
+    <section class="st-pane" id="pane-demos" hidden>
+      <h2>Live Demos packages</h2>
+      <p class="st-note">Prices, names, features and which package shows the “Most popular” badge.</p>
+      <div id="stPkgs"></div>
+    </section>
+
+    <section class="st-pane" id="pane-banner" hidden>
+      <h2>Announcement banner</h2>
+      <p class="st-note">A strip at the top of every page for offers and news. The preview shows here as you type.</p>
+      <form id="bnForm" class="st-grid" style="padding:0; margin-top:12px;" onsubmit="return false">
+        <label class="st-f st-check"><input type="checkbox" id="bnOn"> <span>Show the banner</span></label>
+        <label class="st-f" style="grid-column:1/-1;"><span>Message</span><input id="bnText" maxlength="300" placeholder="New book out now: Unlocking Your Mind Vol 3"></label>
+        <label class="st-f"><span>Button link (page or https link)</span><input id="bnLink" placeholder="bookstore.html"></label>
+        <label class="st-f"><span>Button words</span><input id="bnCta" maxlength="40" placeholder="Buy now"></label>
+        <label class="st-f"><span>Colour</span><select id="bnStyle"><option value="gold">Gold</option><option value="flame">Flame</option><option value="emerald">Emerald</option><option value="violet">Violet</option></select></label>
+        <label class="st-f"><span>Show until (optional)</span><input type="date" id="bnUntil"></label>
+      </form>
+    </section>
+
+    <section class="st-pane" id="pane-approvals" hidden>
+      <h2>Approvals</h2>
+      <p class="st-note">Changes sent by team members (and drafts you saved). Approve to publish them.</p>
+      <div id="stDrafts"></div>
+    </section>
+
+    <section class="st-pane" id="pane-history" hidden>
+      <h2>History</h2>
+      <p class="st-note">Everything published from the Studio, newest first. “Undo” puts the site back to how it was before that change.</p>
+      <div id="stHistory"></div>
+    </section>
+
+    <section class="st-pane" id="pane-team" hidden>
+      <h2>Team</h2>
+      <p class="st-note">Editors can change anything, but their changes wait for your approval (you get a WhatsApp alert). Publishers can publish and approve.</p>
+      <div id="stTeam"><div id="stTeamList"></div>
+        <form id="tmForm" class="st-card st-grid" style="padding:16px;">
+          <b style="grid-column:1/-1;">Add a team member</b>
+          <label class="st-f"><span>Name</span><input id="tmName" required maxlength="60"></label>
+          <label class="st-f"><span>Username</span><input id="tmUser" required autocapitalize="none" pattern="[a-zA-Z0-9._-]{3,40}"></label>
+          <label class="st-f"><span>Password (8+ characters)</span><input id="tmPass" type="password" required minlength="8" autocomplete="new-password"></label>
+          <label class="st-f"><span>Role</span><select id="tmRole"><option value="editor">Editor: changes need my approval</option><option value="publisher">Publisher: can publish and approve</option></select></label>
+          <div><button class="cms-btn go" type="submit">Add member</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="st-pane st-help" id="pane-help" hidden>
+      <h2>Help</h2>
+      <ul>
+        <li><b>Edit on the page:</b> Pages → “Edit on page”. Outlined items can be tapped and changed; pictures can be replaced from your phone's gallery or camera.</li>
+        <li><b>Publish:</b> changes go live for visitors within about 10 seconds. Nothing changes until you tap Publish.</li>
+        <li><b>Undo:</b> History → “Undo these changes”.</li>
+        <li><b>Zip uploads are safe:</b> Studio edits are stored separately from the website files, so a new zip in Drop-Updates does not undo them. If a later update rewrites a paragraph you had edited, the new wording shows and your old edit simply stops applying.</li>
+        <li><b>Switching on the AI helper:</b> in Vercel, open your team → AI Gateway and make sure it is enabled with credits (Vercel gives a small free monthly allowance; a typical edit costs well under ₹1). The site signs in to it automatically. If that is not possible, create an AI Gateway API key and add it to the project as the environment variable AI_GATEWAY_API_KEY, then redeploy.</li>
+        <li><b>What the AI can change:</b> any text and picture on a page, book details and prices, Live Demos packages and the banner. New pages or new sections still need a website update.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<div class="st-tray" id="stTray" hidden></div>
+<div class="st-toast" id="stToast" hidden role="status"></div>
+<script src="js/shell.js"></script>
+<script src="js/config.js"></script>
+<script src="js/studio.js?v=73"></script>
+</body>
+</html>
