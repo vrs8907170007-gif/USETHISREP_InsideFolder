@@ -17,6 +17,7 @@
            source: "https://guinnessworldrecords.com/world-records/most-published-works-by-one-author" }
   };
   var API = "/api/records", LS_KEY = "vs_wisdom_owner";
+  var TAB_STYLE = "bc";   // side tab: "bc" = slim "Record attempt" ribbon with LIVE dot, opens out to the "Breaking records" card on hover (also a, b, c)
   var SKIP = /(^|\/)(records|payment-received)\.html$/;
   var file = location.pathname.split("/").pop() || "index.html";
   var onPage = !!document.getElementById("rwPage");
@@ -81,8 +82,47 @@
   ".rw-tab hr{ width:70%; border:none; border-top:1px solid var(--line); margin:2px 0; }",
   ".rw-tab .lbl{ writing-mode:vertical-rl; transform:rotate(180deg); font:700 9.5px var(--font-body); letter-spacing:.18em; text-transform:uppercase; color:var(--ivory); margin-top:2px; }",
   "@keyframes rwBlink{ 0%,100%{ opacity:1; } 50%{ opacity:.25; } }",
+  ".rw-tab .fl{ width:16px; height:12px; flex:none; border-radius:2px; color:var(--ivory-dim); }",
+  ".rw-tab.v-a, .rw-tab.v-c{ width:132px; align-items:stretch; gap:7px; padding:12px 16px 12px 12px; }",
+  ".rw-tab.v-a .hd{ display:flex; align-items:center; gap:8px; font:800 10.5px/1.15 var(--font-body); letter-spacing:.14em; text-transform:uppercase; color:var(--gold); text-align:left; padding-bottom:7px; border-bottom:1px solid var(--line); }",
+  ".rw-tab.v-a .hd svg{ width:24px; height:24px; flex:none; }",
+  ".rw-tab.v-a .row{ display:flex; align-items:center; gap:7px; }",
+  ".rw-tab.v-a .nm{ flex:1; text-align:left; font:600 11.5px var(--font-body); color:var(--ivory-dim); }",
+  ".rw-tab.v-a b, .rw-tab.v-c b{ font-size:16px; }",
+  ".rw-tab .ft{ font:600 10.5px var(--font-body); color:var(--ivory-dim); text-align:right; letter-spacing:.04em; }",
+  ".rw-tab.v-b{ width:56px; gap:8px; padding:12px 14px 12px 8px; }",
+  ".rw-tab.v-b svg:first-child{ width:24px; height:24px; }",
+  ".rw-tab.v-b .vt{ writing-mode:vertical-rl; transform:rotate(180deg); display:flex; flex-direction:column; gap:3px; font:800 10px var(--font-body); letter-spacing:.14em; text-transform:uppercase; color:var(--gold); white-space:nowrap; }",
+  ".rw-tab.v-b .vt span + span{ color:var(--ivory-dim); font-weight:700; }",
+  ".rw-tab.v-b .pill{ display:flex; flex-direction:column; align-items:center; gap:4px; }",
+  ".rw-tab.v-b b{ font-size:12.5px; }",
+  ".rw-tab.v-b .tg{ font:700 8.5px var(--font-body); letter-spacing:.12em; text-transform:uppercase; color:var(--ivory-dim); }",
+  ".rw-tab.v-c .live{ display:flex; align-items:center; gap:6px; font:800 9.5px var(--font-body); letter-spacing:.2em; text-transform:uppercase; color:var(--flame); }",
+  ".rw-tab.v-c .live i{ width:7px; height:7px; border-radius:50%; background:var(--flame); box-shadow:0 0 8px var(--flame-glow); animation:rwBlink 1.1s ease-in-out infinite; }",
+  ".rw-tab.v-c .hl{ font:700 17px/1.05 var(--font-display); color:var(--ivory); text-align:left; }",
+  ".rw-tab.v-c .chip{ display:grid; grid-template-columns:16px 1fr; grid-template-rows:auto auto; column-gap:8px; align-items:center; padding:6px 8px; border-radius:10px; border:1px solid var(--line); background:color-mix(in srgb, var(--stage) 55%, transparent); text-align:left; }",
+  ".rw-tab.v-c .chip .fl{ grid-row:span 2; }",
+  ".rw-tab.v-c .chip small{ margin:0; }",
+  ".rw-tab.v-bc{ width:58px; gap:8px; padding:11px 14px 12px 8px; transition:transform .3s ease, opacity .3s ease, width .35s cubic-bezier(.2,.8,.2,1); }",
+  ".rw-tab.v-bc .live{ display:flex; flex-direction:column; align-items:center; gap:4px; font:800 8.5px var(--font-body); letter-spacing:.16em; text-transform:uppercase; color:var(--flame); }",
+  ".rw-tab.v-bc .live i{ width:8px; height:8px; border-radius:50%; background:var(--flame); box-shadow:0 0 0 3px color-mix(in srgb, var(--flame) 25%, transparent), 0 0 10px var(--flame-glow); animation:rwBlink 1.1s ease-in-out infinite; }",
+  ".rw-tab.v-bc .sl{ display:flex; flex-direction:column; align-items:center; gap:8px; }",
+  ".rw-tab.v-bc .sl > svg{ width:24px; height:24px; }",
+  ".rw-tab.v-bc .vt{ writing-mode:vertical-rl; transform:rotate(180deg); display:flex; flex-direction:column; gap:3px; font:800 10px var(--font-body); letter-spacing:.14em; text-transform:uppercase; color:var(--gold); white-space:nowrap; }",
+  ".rw-tab.v-bc .vt span + span{ color:var(--ivory-dim); font-weight:700; }",
+  ".rw-tab.v-bc .pill{ display:flex; flex-direction:column; align-items:center; gap:4px; }",
+  ".rw-tab.v-bc .sl b{ font-size:12.5px; }",
+  ".rw-tab.v-bc .tg{ font:700 8.5px var(--font-body); letter-spacing:.12em; text-transform:uppercase; color:var(--ivory-dim); }",
+  ".rw-tab.v-bc .fu{ display:none; flex-direction:column; align-items:stretch; gap:7px; width:100%; }",
+  ".rw-tab.v-bc .hl{ font:700 17px/1.05 var(--font-display); color:var(--ivory); text-align:left; }",
+  ".rw-tab.v-bc .chip{ display:grid; grid-template-columns:16px 1fr; column-gap:8px; align-items:center; padding:6px 8px; border-radius:10px; border:1px solid var(--line); background:color-mix(in srgb, var(--stage) 55%, transparent); text-align:left; }",
+  ".rw-tab.v-bc .chip .fl{ grid-row:span 2; }",
+  ".rw-tab.v-bc .chip b{ font-size:16px; } .rw-tab.v-bc .chip small{ margin:0; }",
+  "@media (hover:hover){ .rw-tab.v-bc:hover, .rw-tab.v-bc:focus-visible{ width:140px; align-items:stretch; padding:12px 16px 12px 12px; } .rw-tab.v-bc:hover .live, .rw-tab.v-bc:focus-visible .live{ flex-direction:row; gap:6px; } .rw-tab.v-bc:hover .sl, .rw-tab.v-bc:focus-visible .sl{ display:none; } .rw-tab.v-bc:hover .fu, .rw-tab.v-bc:focus-visible .fu{ display:flex; animation:rwIn .3s ease; } }",
+  "@keyframes rwIn{ from{ opacity:0; transform:translateX(8px); } to{ opacity:1; transform:none; } }",
+  "@media (max-width:720px){ .rw-tab.v-a, .rw-tab.v-c{ width:126px; padding:9px 14px 9px 9px; } .rw-tab.v-a b, .rw-tab.v-c b{ font-size:13.5px; } .rw-tab.v-c .hl{ font-size:15px; } }",
   "@media (max-width:720px){ .rw-tab{ top:auto; bottom:250px; transform:translateX(4px); padding:9px 12px 9px 7px; } .rw-tab:hover, .rw-tab:focus-visible{ transform:none; } .rw-tab.off{ transform:translateX(110%); } .rw-tab b{ font-size:13px; } .rw-pop{ padding:10px; } }",
-  "@media (prefers-reduced-motion: reduce){ .rw-pop, .rw-card, .rw-bar i, .rw-tab{ transition:none; } .rw-tab b{ animation:none; } }"
+  "@media (prefers-reduced-motion: reduce){ .rw-pop, .rw-card, .rw-bar i, .rw-tab{ transition:none; } .rw-tab b, .rw-tab .live i{ animation:none; } }"
   ].join("\n");
   function addCss(){ if (document.getElementById("rwCss")) return; var s = document.createElement("style"); s.id = "rwCss"; s.textContent = CSS; document.head.appendChild(s); }
 
@@ -130,7 +170,27 @@
       t.addEventListener("click", function(){ if (!document.querySelector(".rw-pop")) popup(); });
       document.body.appendChild(t);
     }
-    t.innerHTML = BADGE.ibr + '<div class="i"><b>' + n(st.ibr.left) + '</b><small>India</small></div><hr><div class="g"><b>' + n(st.gwr.left) + '</b><small>World</small></div><span class="lbl">For New Records</span>';
+    var V = window.RW_TAB_STYLE || TAB_STYLE; t.className = t.className.replace(/\s?v-(bc|a|b|c)\b/g, "") + " v-" + V;
+    var IN = '<svg class="fl" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#FF9933"/><rect y="4" width="18" height="4" fill="#fff"/><rect y="8" width="18" height="4" fill="#138808"/><circle cx="9" cy="6" r="1.4" fill="none" stroke="#000080" stroke-width=".6"/></svg>';
+    var GL = '<svg class="fl" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.6" fill="none" stroke="currentColor" stroke-width="1.3"/><ellipse cx="9" cy="9" rx="3.4" ry="7.6" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M1.6 9h14.8M3 5.2h12M3 12.8h12" stroke="currentColor" stroke-width="1"/></svg>';
+    var LIVE = '<span class="live"><i></i>Live</span>';
+    var SLIM = BADGE.ibr + '<span class="vt"><span>Record attempt</span><span>India &amp; World</span></span>' +
+      '<span class="pill">' + IN + '<b>' + n(st.ibr.left) + '</b></span><span class="pill">' + GL + '<b>' + n(st.gwr.left) + '</b></span><span class="tg">to go</span>';
+    var CARD = '<span class="hl">Breaking<br>records</span>' +
+      '<span class="chip">' + IN + '<b>' + n(st.ibr.left) + '</b><small>India</small></span>' +
+      '<span class="chip">' + GL + '<b>' + n(st.gwr.left) + '</b><small>World</small></span>' +
+      '<span class="ft">books to go · click to open ›</span>';
+    if (V === "bc") t.innerHTML = LIVE + '<span class="sl">' + SLIM + '</span><span class="fu">' + CARD + '</span>';
+    else if (V === "a") t.innerHTML = '<span class="hd">' + BADGE.ibr + '<span>Record<br>attempt</span></span>' +
+      '<span class="row">' + IN + '<span class="nm">India</span><b>' + n(st.ibr.left) + '</b></span>' +
+      '<span class="row">' + GL + '<span class="nm">World</span><b>' + n(st.gwr.left) + '</b></span>' +
+      '<span class="ft">books to go ›</span>';
+    else if (V === "b") t.innerHTML = BADGE.ibr + '<span class="vt"><span>Record attempt</span><span>India &amp; World</span></span>' +
+      '<span class="pill">' + IN + '<b>' + n(st.ibr.left) + '</b></span><span class="pill">' + GL + '<b>' + n(st.gwr.left) + '</b></span><span class="tg">to go</span>';
+    else t.innerHTML = '<span class="live"><i></i>Live</span><span class="hl">Breaking<br>records</span>' +
+      '<span class="chip">' + IN + '<b>' + n(st.ibr.left) + '</b><small>India</small></span>' +
+      '<span class="chip">' + GL + '<b>' + n(st.gwr.left) + '</b><small>World</small></span>' +
+      '<span class="ft">books to go</span>';
     t.classList.toggle("off", !!hide);
   }
   window.VSRecords = { show: function(){ popup(true); }, records: REC };

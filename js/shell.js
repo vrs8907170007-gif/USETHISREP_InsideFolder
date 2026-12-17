@@ -187,7 +187,7 @@ document.documentElement.classList.add("js");
     // v65: member accounts (Sign in / Register / My Account) on every page
     if (!document.querySelector('script[src*="js/account.js"]')) { const a = document.createElement("script"); a.src = "js/account.js?v=66"; document.body.appendChild(a); }
     // v69: Record Watch pop-up (book-count records) on every page
-    if (!document.querySelector('script[src*="js/records.js"]')) { const r = document.createElement("script"); r.src = "js/records.js?v=70"; r.defer = true; document.body.appendChild(r); }
+    if (!document.querySelector('script[src*="js/records.js"]')) { const r = document.createElement("script"); r.src = "js/records.js?v=72"; r.defer = true; document.body.appendChild(r); }
     buildVentureDock();
     buildFooter();
     initScrollReveal();
