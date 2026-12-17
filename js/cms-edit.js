@@ -235,5 +235,5 @@
   window.addEventListener("beforeunload", function(e){ if (count()) { e.preventDefault(); e.returnValue = ""; } });
 
   post({ action: "me" }).then(function(j){ me = j.me; aiOn = !!j.ai; drawBar(); return scan(); })
-    .catch(function(er){ bar.innerHTML = '<div class="who">' + esc(why(er)) + '</div><a class="cms-btn go" href="studio.html">Open Site Studio</a>'; });
+    .catch(function(er){ bar.innerHTML = '<div class="who">' + (er && er.reason === "signed-out" ? "Sign in to edit this page (any phone or computer works)." : esc(why(er))) + '</div><a class="cms-btn go" href="studio.html?back=' + encodeURIComponent(page) + '">Sign in</a><a class="cms-btn" href="' + location.pathname + '">Close</a>'; });
 })();

@@ -10,7 +10,7 @@
   function inr(n){ return "₹" + Number(n || 0).toLocaleString("en-IN"); }
   function when(t){ return new Date(t).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
   function post(b){ b.tok = tok; return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then(function(r){ return r.json().then(function(j){ if (!j.ok) { var e = new Error(j.reason || "error"); e.reason = j.reason; throw e; } return j; }); }); }
-  var WHY = { "wrong-login": "Wrong username or password.", "slow-down": "Too many tries. Please wait 15 minutes.", "signed-out": "Please sign in again.", "needs-approval": "Only the owner or a publisher can do that.", "owner-only": "Only the owner can manage the team.", "ai-not-configured": "The AI helper is not switched on yet. See Help.", "short-password": "Passwords need at least 8 characters.", "exists": "That username is taken.", "username": "Usernames: 3–40 letters, numbers, dots or dashes.", "no-changes": "Nothing to save.", "not-configured": "Storage is not connected (Upstash).", "image": "That picture is too large or not a JPG/PNG/WebP." };
+  var WHY = { "wrong-login": "Wrong username or password.", "slow-down": "Too many tries. Please wait 15 minutes.", "signed-out": "Please sign in again.", "needs-approval": "Only the owner or a publisher can do that.", "owner-only": "Only the owner can manage the team.", "ai-not-configured": "The AI helper is not switched on yet. See Help.", "short-password": "Passwords need at least 8 characters.", "exists": "That username is taken.", "username": "Usernames: 3–40 letters, numbers, dots or dashes.", "no-changes": "Nothing to save.", "not-configured": "Storage is not connected (Upstash).", "image": "That picture is too large or not a JPG/PNG/WebP.", "confirm": "Type RESET in capitals to confirm." };
   function why(e){ return WHY[e && e.reason] || ("Something went wrong (" + ((e && e.reason) || "network") + ")."); }
   function toast(t){ var d = $("stToast"); d.textContent = t; d.hidden = false; clearTimeout(d._t); d._t = setTimeout(function(){ d.hidden = true; }, 4000); }
   var canPub = function(){ return me && (me.role === "owner" || me.role === "publisher"); };
@@ -21,7 +21,10 @@
     e.preventDefault(); var u = $("stUser").value.trim(), p = $("stPass").value;
     $("stLoginMsg").textContent = "Signing in…";
     post(u ? { action: "login", user: u, pass: p } : { action: "login", key: p }).then(function(j){
-      tok = j.tok; try { localStorage.setItem("vs_cms_tok", tok); } catch (er) {} $("stPass").value = ""; boot();
+      tok = j.tok; try { localStorage.setItem("vs_cms_tok", tok); } catch (er) {} $("stPass").value = "";
+      var back = new URLSearchParams(location.search).get("back");   // came from "Sign in" on a page in edit mode
+      if (back && /^[a-z0-9][a-z0-9-]{0,60}\.html$/.test(back)) { location.href = back + "?edit=1"; return; }
+      boot();
     }).catch(function(er){ $("stLoginMsg").textContent = why(er); });
   });
   $("stLogout").addEventListener("click", function(){ post({ action: "logout" }).catch(function(){}); tok = ""; try { localStorage.removeItem("vs_cms_tok"); } catch (e) {} showLogin("Signed out."); });
@@ -30,7 +33,7 @@
   function tab(name){
     document.querySelectorAll(".st-tabs button").forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-tab") === name); });
     document.querySelectorAll(".st-pane").forEach(function(p){ p.hidden = p.id !== "pane-" + name; });
-    if (name === "approvals") loadDrafts(); if (name === "history") loadHistory(); if (name === "team") loadTeam();
+    if (name === "approvals") loadDrafts(); if (name === "history") loadHistory(); if (name === "team") loadTeam(); if (name === "safety") loadSafety();
     try { history.replaceState(null, "", "#" + name); } catch (e) {}
   }
   document.querySelector(".st-tabs").addEventListener("click", function(e){ var b = e.target.closest("[data-tab]"); if (b) tab(b.getAttribute("data-tab")); });
@@ -240,6 +243,37 @@
   $("stHistory").addEventListener("click", function(e){ var u = e.target.closest("[data-undo]"); if (!u || !confirm("Undo these changes? The site goes back to how it was before them.")) return;
     u.disabled = true; post({ action: "undo", id: u.getAttribute("data-undo") }).then(function(){ toast("Undone."); loadHistory(); refresh(); }).catch(function(er){ toast(why(er)); u.disabled = false; }); });
 
+  // ---------- safety: restore points, Factory Reset, error reports
+  function loadSafety(){
+    $("frBox").hidden = !me || me.role !== "owner";
+    post({ action: "snapshots" }).then(function(j){
+      var items = j.items.slice().sort(function(a, b){ return (b.pinned - a.pinned) || (b.at - a.at); });
+      $("stSnaps").innerHTML = items.length ? items.map(function(m){
+        return '<div class="st-snap"><div><b>' + (m.pinned ? '<span class="pin">★</span> ' : '') + esc(m.name) + '</b><small>' + when(m.at) + ' · ' + esc(m.by) + ' · ' + m.edits + ' Studio edit' + (m.edits === 1 ? '' : 's') + ' in this state' + (m.edits === 0 ? ' (same as the website files)' : '') + '</small></div>' +
+          (canPub() ? '<button class="cms-btn" data-restore="' + m.id + '">Restore</button>' : '') + (m.pinned && me.role === "owner" ? '<button class="cms-btn" data-unpin="' + m.id + '" title="Delete this restore point">✕</button>' : '') + '</div>';
+      }).join("") : '<p class="st-note">No restore points yet. One is saved automatically before your first publish.</p>';
+      $("stErrors").innerHTML = j.errors.length ? j.errors.map(function(e){ return '<div class="st-err"><b>' + esc(e.msg) + '</b><small>' + when(e.at) + ' · ' + esc(e.page) + (e.src ? ' · ' + esc(e.src) : '') + ' · Studio version ' + e.v + '</small></div>'; }).join("") : '<p class="st-note">No errors reported. 👍</p>';
+    }).catch(function(er){ $("stSnaps").innerHTML = '<p class="st-note">' + esc(why(er)) + '</p>'; });
+  }
+  $("snSave").addEventListener("click", function(){ var b = this; b.disabled = true;
+    post({ action: "snapshot-save", name: $("snName").value }).then(function(){ $("snName").value = ""; toast("Saved as a best working state."); loadSafety(); }).catch(function(er){ toast(why(er)); }).then(function(){ b.disabled = false; }); });
+  $("stSnaps").addEventListener("click", function(e){
+    var r = e.target.closest("[data-restore]"), u = e.target.closest("[data-unpin]");
+    if (r) { if (!confirm("Restore the website to this point? Everything changed in the Studio after it is reverted (you can undo this).")) return;
+      r.disabled = true; post({ action: "restore", id: r.getAttribute("data-restore"), reason: prompt("What went wrong? (optional, goes into the email report)") || "" })
+        .then(function(j){ toast("Restored: " + j.reverted + " change(s) reverted." + (j.emailed ? " Report emailed." : "")); loadSafety(); refresh(); }).catch(function(er){ toast(why(er)); r.disabled = false; }); }
+    if (u && confirm("Delete this restore point?")) post({ action: "snapshot-unpin", id: u.getAttribute("data-unpin") }).then(loadSafety).catch(function(er){ toast(why(er)); });
+  });
+  $("frConfirm").addEventListener("input", function(){ $("frGo").disabled = this.value.trim() !== "RESET"; });
+  $("frGo").addEventListener("click", function(){
+    if (!confirm("Factory Reset: remove EVERY Studio change and show the website exactly as its files are?")) return;
+    var b = this; b.disabled = true; $("frMsg").textContent = "Resetting…";
+    post({ action: "factory-reset", confirm: $("frConfirm").value.trim(), reason: $("frWhy").value }).then(function(j){
+      $("frMsg").textContent = "Done. " + j.reverted + " change(s) removed; the website is back to its original state." + (j.emailed ? " A report was emailed to you." : " (The email report could not be sent.)");
+      $("frConfirm").value = ""; $("frWhy").value = ""; tray = {}; drawTray(); loadSafety(); refresh();
+    }).catch(function(er){ $("frMsg").textContent = why(er); b.disabled = false; });
+  });
+
   // ---------- team
   function loadTeam(){
     if (!me || me.role !== "owner") { $("stTeam").innerHTML = '<p class="st-note">Only the owner manages the team.</p>' + (me && me.u !== "owner" ? '<form id="pwForm" class="st-grid" style="max-width:420px;"><label class="st-f"><span>Change my password</span><input type="password" id="pwNew" minlength="8" autocomplete="new-password"></label><button class="cms-btn go">Save password</button></form>' : ''); var pf2 = $("pwForm"); if (pf2) pf2.onsubmit = function(e){ e.preventDefault(); post({ action: "password", pass: $("pwNew").value }).then(function(){ toast("Password changed."); $("pwNew").value = ""; }).catch(function(er){ toast(why(er)); }); }; return; }
@@ -266,7 +300,7 @@
       document.querySelector('[data-tab="team"]').hidden = false;
       var od = document.querySelector('a[href="admin.html"]'); if (od) od.hidden = me.role !== "owner";
       drawTray();
-      return refresh().then(function(){ var h = location.hash.slice(1); tab(/^(ai|pages|books|demos|banner|approvals|history|team|help)$/.test(h) ? h : "ai"); if (canPub()) post({ action: "drafts" }).then(function(d){ var n = d.items.filter(function(x){ return x.status === "pending"; }).length; $("apCount").textContent = n ? " (" + n + ")" : ""; }).catch(function(){}); });
+      return refresh().then(function(){ var h = location.hash.slice(1); tab(/^(ai|pages|books|demos|banner|approvals|history|safety|team|help)$/.test(h) ? h : "ai"); if (canPub()) post({ action: "drafts" }).then(function(d){ var n = d.items.filter(function(x){ return x.status === "pending"; }).length; $("apCount").textContent = n ? " (" + n + ")" : ""; }).catch(function(){}); });
     }).catch(function(er){ tok = ""; try { localStorage.removeItem("vs_cms_tok"); } catch (e) {} showLogin(er.reason === "signed-out" ? "" : why(er)); });
   }
   window.addEventListener("beforeunload", function(e){ if (Object.keys(tray).length) { e.preventDefault(); e.returnValue = ""; } });

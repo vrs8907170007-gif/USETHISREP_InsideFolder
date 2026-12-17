@@ -3,11 +3,16 @@
 //   GET  ?page=<file>.html[&fresh=1]  -> { ok, v, text:{key:html}, img:{src:url}, banner, books:{id:patch}, pkgs:{id:patch} }
 //   GET  ?img=<id>                    -> an uploaded picture
 //   POST { action, tok?, ... }        -> login · me · logout · password · state · save-draft · drafts · publish · reject ·
-//                                        history · undo · upload · ai · team-list · team-add · team-remove · team-pass
+//                                        history · undo · upload · ai · team-list · team-add · team-remove · team-pass ·
+//                                        snapshots · snapshot-save · snapshot-unpin · restore · factory-reset · errors · error-report (public)
+// Safety (v74): a restore point is saved automatically before every publish/undo/restore; the owner can pin "best working"
+// states; Factory Reset removes every Studio edit (the site shows exactly its files). Visitors' browsers report errors on
+// pages that carry Studio edits; each new error is emailed to the owner (REPORT_EMAIL or the daily-report address).
 // Roles: owner (WISDOM_KEY / STATS_KEY password; everything), publisher (publish + approve), editor (drafts only, owner approves).
 import crypto from "node:crypto";
 import { redis, configured, json, waAlert } from "./_lib.mjs";
 import { CK, hashToObj, BOOK_FIELDS, PKG_FIELDS, getPath } from "./_cms.mjs";
+import { DEFAULT_TO } from "./daily-report.mjs";   // the owner address the daily report already uses
 
 const SITE = "https://vsofficial.vercel.app";
 const PAGE = /^[a-z0-9][a-z0-9-]{0,60}\.html$/;
@@ -99,7 +104,8 @@ function cleanOp(op) {
 const cleanOps = (ops) => (Array.isArray(ops) ? ops.slice(0, 120).map(cleanOp).filter(Boolean) : []);
 
 // ---- publish: read current values (for undo), write new ones
-async function apply(ops, by, note) {
+async function apply(ops, by, note, noSnap) {
+  if (!noSnap) await saveSnapshot(by, "Before: " + (line(note, 90) || ops.length + " change(s)"), false);   // automatic restore point
   const books = {}, pkgs = {}; let banner;
   const [bh, ph, bn] = await redis([["HGETALL", CK.books], ["HGETALL", CK.pkgs], ["GET", CK.banner]]);
   Object.entries(hashToObj(bh)).forEach(([k, v]) => books[k] = parse(v) || {});
@@ -123,6 +129,66 @@ async function apply(ops, by, note) {
   cmds.push(["LPUSH", CK.versions, JSON.stringify(ver)], ["LTRIM", CK.versions, 0, 299], ["INCR", CK.ver]);
   await redis(cmds);
   return ver;
+}
+
+// ---- safety: restore points
+const SNAPS = "vs:cms:snaps", SNAP = (id) => "vs:cms:snap:" + id, ERRS = "vs:cms:errors";
+async function snapshotData() {
+  const [pages, bk, pk, bn] = await redis([["SMEMBERS", "vs:cms:pages"], ["HGETALL", CK.books], ["HGETALL", CK.pkgs], ["GET", CK.banner]]);
+  const pl = Array.isArray(pages) ? pages : [];
+  const r = pl.length ? await redis(pl.flatMap(p => [["HGETALL", CK.text(p)], ["HGETALL", CK.img(p)]])) : [];
+  const out = { pages: {}, books: {}, pkgs: {}, banner: parse(bn) };
+  pl.forEach((p, i) => { const t = hashToObj(r[2 * i]), im = hashToObj(r[2 * i + 1]); if (Object.keys(t).length || Object.keys(im).length) out.pages[p] = { text: t, img: im }; });
+  Object.entries(hashToObj(bk)).forEach(([k, v]) => out.books[k] = parse(v) || {});
+  Object.entries(hashToObj(pk)).forEach(([k, v]) => out.pkgs[k] = parse(v) || {});
+  return out;
+}
+const countEdits = (d) => Object.values(d.pages).reduce((n, p) => n + Object.keys(p.text).length + Object.keys(p.img).length, 0) + Object.values(d.books).reduce((n, b) => n + Object.keys(b).length, 0) + Object.values(d.pkgs).reduce((n, b) => n + Object.keys(b).length, 0) + (d.banner ? 1 : 0);
+async function saveSnapshot(by, name, pinned) {
+  const data = await snapshotData();
+  const meta = { id: rid(), at: Date.now(), by, name: line(name, 120), pinned: !!pinned, edits: countEdits(data) };
+  await redis([["SET", SNAP(meta.id), JSON.stringify(data)], ["LPUSH", SNAPS, JSON.stringify(meta)]]);
+  // keep every pinned point and the newest 40 automatic ones
+  const [l] = await redis([["LRANGE", SNAPS, 0, 299]]); const all = (l || []).map(parse).filter(Boolean);
+  let autos = 0; const drop = all.filter(m => !m.pinned && ++autos > 40);
+  if (drop.length) await redis(drop.flatMap(m => [["LREM", SNAPS, 1, JSON.stringify(m)], ["DEL", SNAP(m.id)]]));
+  return meta;
+}
+// the changes that turn the current state into `target` (a snapshot's data; EMPTY_STATE = the website's files)
+function diffOps(cur, target) {
+  const ops = [];
+  for (const p of new Set([...Object.keys(cur.pages), ...Object.keys(target.pages)])) {
+    const a = cur.pages[p] || { text: {}, img: {} }, b = target.pages[p] || { text: {}, img: {} };
+    for (const k of new Set([...Object.keys(a.text), ...Object.keys(b.text)])) if (a.text[k] !== b.text[k]) ops.push({ t: "text", page: p, key: k, html: k in b.text ? b.text[k] : null, label: "Text on " + p });
+    for (const k of new Set([...Object.keys(a.img), ...Object.keys(b.img)])) if (a.img[k] !== b.img[k]) ops.push({ t: "img", page: p, src: k, url: k in b.img ? b.img[k] : null, label: "Picture on " + p });
+  }
+  for (const [kind, t] of [["books", "book"], ["pkgs", "pkg"]]) for (const id of new Set([...Object.keys(cur[kind]), ...Object.keys(target[kind])])) {
+    const a = cur[kind][id] || {}, b = target[kind][id] || {};
+    for (const f of new Set([...Object.keys(a), ...Object.keys(b)])) if (JSON.stringify(a[f]) !== JSON.stringify(b[f])) ops.push({ t, id, field: f, value: f in b ? b[f] : null, label: (t === "book" ? "Book " : "Package ") + id + " · " + f });
+  }
+  if (JSON.stringify(cur.banner || null) !== JSON.stringify(target.banner || null)) ops.push({ t: "banner", value: target.banner || null, label: "Banner" });
+  return ops;
+}
+const EMPTY_STATE = { pages: {}, books: {}, pkgs: {}, banner: null };
+
+// ---- email to the owner through FormSubmit, like the daily report
+const OWNER_TO = () => (process.env.REPORT_EMAIL || DEFAULT_TO || "").trim();
+const ist = (t) => new Date(t + 330 * 60000).toISOString().slice(0, 16).replace("T", " ") + " IST";
+async function mail(subject, fields) {
+  if (!OWNER_TO()) return false;
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(OWNER_TO()), {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", Origin: SITE, Referer: SITE + "/studio.html" },
+      body: JSON.stringify({ _subject: subject, _template: "box", _captcha: "false", ...fields })
+    });
+    const j = await r.json().catch(() => null); return !!(r.ok && j && String(j.success) === "true");
+  } catch (e) { return false; }
+}
+const opName = (o) => o.label || (o.t === "text" ? "Text " + o.key + " on " + o.page : o.t === "img" ? "Picture on " + o.page : o.t === "book" ? "Book " + o.id + " · " + o.field : o.t === "pkg" ? "Package " + o.id + " · " + o.field : "Banner");
+const opLine = (o) => "• " + opName(o) + (o.t === "text" && o.html ? ": " + String(o.html).replace(/<[^>]+>/g, "").slice(0, 140) : (o.t === "book" || o.t === "pkg") ? " → " + JSON.stringify(o.value) : "");
+async function recentChanges(n) {
+  const [l] = await redis([["LRANGE", CK.versions, 0, n - 1]]);
+  return (l || []).map(parse).filter(Boolean).map(v => `${ist(v.at)} · ${v.by} · ${v.note || "changes"}\n` + v.ops.slice(0, 15).map(opLine).join("\n")).join("\n\n") || "None.";
 }
 
 // ---- AI: turn an instruction into proposed changes (the owner previews and approves them)
@@ -197,6 +263,32 @@ export async function POST(request) {
     const tok = rid(32); s.at = Date.now();
     await redis([["SET", CK.sess(tok), JSON.stringify(s), "EX", SESS_TTL]]);
     return json({ ok: true, tok, me: { u: s.u, name: s.name, role: s.role } });
+  }
+
+  if (action === "error-report") {   // sent by visitors' browsers from pages that carry Studio edits
+    const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "x";
+    const [n] = await redis([["INCR", "vs:cms:erl:" + ip], ["EXPIRE", "vs:cms:erl:" + ip, 3600]]);
+    if (n > 20) return json({ ok: true });
+    const page = PAGE.test(String(b.page || "")) ? b.page : "unknown";
+    const msg = line(b.msg, 300), src = line(b.src, 200), kind = line(b.kind, 30) || "error", v = Number(b.v) || 0;
+    if (!msg) return json({ ok: true });
+    const sig = crypto.createHash("sha1").update(page + "|" + msg + "|" + v).digest("hex").slice(0, 16);
+    const [seen] = await redis([["INCR", "vs:cms:esig:" + sig], ["EXPIRE", "vs:cms:esig:" + sig, 6 * 3600]]);
+    if (seen !== 1) return json({ ok: true });   // the same error is reported once per 6 hours
+    const e = { at: Date.now(), sig, page, msg, src, kind, v, ua: line(b.ua, 160), edits: line(b.edits, 400) };
+    const day = "vs:cms:emails:" + new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+    const [, mailsToday] = await redis([["LPUSH", ERRS, JSON.stringify(e)], ["INCR", day], ["EXPIRE", day, 172800], ["LTRIM", ERRS, 0, 199]]);
+    if (mailsToday <= 12) {
+      const [t] = await redis([["HGETALL", CK.text(page)]]); const pe = hashToObj(t);
+      await mail(`Site Studio error on ${page}: ${msg.slice(0, 80)}`, {
+        "Error": `${msg}${src ? "\nWhere: " + src : ""}\nPage: ${SITE}/${page}\nType: ${kind}\nBrowser: ${e.ua}\nStudio version live: ${v}`,
+        "Studio edits on this page": Object.keys(pe).length ? Object.entries(pe).slice(0, 15).map(([k, h]) => `• ${k}: ${String(h).replace(/<[^>]+>/g, "").slice(0, 140)}`).join("\n") : "None (it may come from a book, package or banner edit, or from the website itself).",
+        "Other Studio edits live": e.edits || "—",
+        "Latest published changes (newest first)": await recentChanges(3),
+        "What to do": "If this started after a recent change: Site Studio → Safety → restore the point before it (or History → Undo). Factory Reset removes every Studio edit. Forward this email to Claude so the system can be repaired and upgraded."
+      });
+    }
+    return json({ ok: true });
   }
 
   const me = await session(b && b.tok);
@@ -275,6 +367,49 @@ export async function POST(request) {
     if (out.error) return json({ ok: false, reason: out.error }, 502);
     return json({ ok: true, summary: out.summary, ops: out.ops });
   }
+  // ---- safety
+  if (action === "snapshots") {
+    const [l, el] = await redis([["LRANGE", SNAPS, 0, 299], ["LRANGE", ERRS, 0, 49]]);
+    return json({ ok: true, items: (l || []).map(parse).filter(Boolean), errors: (el || []).map(parse).filter(Boolean) });
+  }
+  if (action === "snapshot-save") {
+    if (!canPublish(me)) return json({ ok: false, reason: "needs-approval" }, 403);
+    return json({ ok: true, snapshot: await saveSnapshot(by, line(b.name, 120) || "Best working state", true) });
+  }
+  if (action === "snapshot-unpin") {
+    if (me.role !== "owner") return json({ ok: false, reason: "owner-only" }, 403);
+    const [l] = await redis([["LRANGE", SNAPS, 0, 299]]); const m = (l || []).map(parse).find(x => x && x.id === b.id);
+    if (!m) return json({ ok: false, reason: "not-found" }, 404);
+    await redis([["LREM", SNAPS, 1, JSON.stringify(m)], ["DEL", SNAP(m.id)]]); return json({ ok: true });
+  }
+  if (action === "restore" || action === "factory-reset") {
+    const reset = action === "factory-reset";
+    if (reset ? me.role !== "owner" : !canPublish(me)) return json({ ok: false, reason: reset ? "owner-only" : "needs-approval" }, 403);
+    if (reset && String(b.confirm || "") !== "RESET") return json({ ok: false, reason: "confirm" }, 400);
+    let target = EMPTY_STATE, name = "Factory Reset";
+    if (!reset) {
+      const [l] = await redis([["LRANGE", SNAPS, 0, 299]]); const m = (l || []).map(parse).find(x => x && x.id === b.id);
+      if (!m) return json({ ok: false, reason: "not-found" }, 404);
+      const [d] = await redis([["GET", SNAP(m.id)]]); target = parse(d); if (!target) return json({ ok: false, reason: "not-found" }, 404);
+      name = "Restore to “" + m.name + "” (" + ist(m.at) + ")";
+    }
+    const ops = diffOps(await snapshotData(), target);
+    const recent = await recentChanges(5);
+    const [el] = await redis([["LRANGE", ERRS, 0, 9]]);
+    const errs = (el || []).map(parse).filter(Boolean).map(e => `${ist(e.at)} · ${e.page} · ${e.msg}`).join("\n") || "No errors reported.";
+    const backup = await saveSnapshot(by, "Before " + (reset ? "Factory Reset" : "restore"), true);
+    const ver = ops.length ? await apply(ops, by, name, true) : null;
+    const emailed = await mail(`Site Studio: ${reset ? "FACTORY RESET" : "Rollback"} by ${by} – ${ops.length} change(s) reverted`, {
+      "What happened": `${name}\nDone by ${by}. ${ops.length} Studio change(s) were reverted.${reset ? " The website now shows exactly its files, as if the Studio had never been used." : ""}`,
+      "Reason given": line(b.reason, 500) || "(none)",
+      "Changes that were live before this (newest first)": recent,
+      "Recent error reports": errs,
+      "Undo this": `The state just before this was kept as the pinned restore point “${backup.name}” (Site Studio → Safety → Restore).`
+    });
+    return json({ ok: true, reverted: ops.length, version: ver && ver.id, backup: backup.id, emailed });
+  }
+  if (action === "errors") { const [el] = await redis([["LRANGE", ERRS, 0, 99]]); return json({ ok: true, items: (el || []).map(parse).filter(Boolean) }); }
+
   // ---- team (owner only)
   if (action && action.startsWith("team-")) {
     if (me.role !== "owner") return json({ ok: false, reason: "owner-only" }, 403);

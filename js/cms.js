@@ -43,6 +43,24 @@
     }).map(function(im){ return { el: im, src: im.getAttribute("data-cms-src") || im.getAttribute("src"), alt: im.getAttribute("alt") || "" }; });
   }
 
+  // ---- error reports (v74): errors are noted from the start; they are sent only when Studio edits are live,
+  // so the owner learns which change may have caused them. Same error is sent at most once per visit.
+  var errBuf = [], errSent = {}, edited = null;
+  function hasEdits(){ var d = data; return !!(d && (Object.keys(d.text || {}).length || Object.keys(d.img || {}).length || Object.keys(d.books || {}).length || Object.keys(d.pkgs || {}).length || d.banner)); }
+  function summary(){ var d = data; return "page text " + Object.keys(d.text || {}).length + ", pictures " + Object.keys(d.img || {}).length + ", books " + Object.keys(d.books || {}).join(" ") + ", packages " + Object.keys(d.pkgs || {}).join(" ") + (d.banner ? ", banner on" : ""); }
+  function sendErr(e){
+    var k = e.kind + "|" + e.msg; if (errSent[k]) return; errSent[k] = 1;
+    var body = JSON.stringify({ action: "error-report", page: file, kind: e.kind, msg: e.msg, src: e.src, v: data.v || 0, ua: navigator.userAgent, edits: summary() });
+    try { if (navigator.sendBeacon) navigator.sendBeacon("/api/cms", new Blob([body], { type: "application/json" })); else fetch("/api/cms", { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true }); } catch (x) {}
+  }
+  function noteErr(kind, msg, src){
+    msg = String(msg || "").slice(0, 300); if (!msg || /^Script error\.?$/.test(msg) || /extension:\/\//.test(src || "")) return;
+    var e = { kind: kind, msg: msg, src: String(src || "").slice(0, 200) };
+    if (edited === null) errBuf.push(e); else if (edited) sendErr(e);
+  }
+  window.addEventListener("error", function(ev){ if (ev && ev.message) noteErr("script", ev.message, (ev.filename || "").split("/").pop() + ":" + (ev.lineno || 0)); else if (ev && ev.target && ev.target.tagName === "IMG" && /\/api\/cms\?img=/.test(ev.target.src || "")) noteErr("picture", "A Studio picture did not load", ev.target.src); }, true);
+  window.addEventListener("unhandledrejection", function(ev){ var r = ev && ev.reason; noteErr("promise", (r && (r.message || r)) || "Unhandled promise rejection", r && r.stack ? String(r.stack).split("\n")[1] : ""); });
+
   // ---- data
   var data = EMPTY;
   var ready = new Promise(function(res){
@@ -114,9 +132,10 @@
 
   function boot(){
     ready.then(function(){
-      applyPage();
+      edited = hasEdits(); if (edited) errBuf.forEach(sendErr); errBuf = [];
+      try { applyPage(); } catch (er) { noteErr("apply", "Applying Studio edits failed: " + (er && er.message || er), "js/cms.js"); }
       var tok = ""; try { tok = localStorage.getItem("vs_cms_tok") || ""; } catch (e) {}
-      if (editing && tok && !document.getElementById("cmsEditJs")) { var s = document.createElement("script"); s.id = "cmsEditJs"; s.src = "js/cms-edit.js?v=73"; document.body.appendChild(s); }
+      if (editing && !document.getElementById("cmsEditJs")) { var s = document.createElement("script"); s.id = "cmsEditJs"; s.src = "js/cms-edit.js?v=73"; document.body.appendChild(s); }
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

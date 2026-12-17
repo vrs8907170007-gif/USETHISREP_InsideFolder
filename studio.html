@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="studio.webmanifest">
+<link rel="apple-touch-icon" href="assets/studio-icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Site Studio">
+<meta name="theme-color" content="#0B0D12">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Site Studio — edit the website · Vishal Singh</title>
 <meta name="description" content="Owner Site Studio.">
@@ -60,6 +64,13 @@
   .st-tray > span{ flex:1 1 180px; font-size:14px; }
   .st-toast{ position:fixed; left:50%; top:16px; transform:translateX(-50%); z-index:400; padding:10px 16px; border-radius:12px; background:var(--stage-2); border:1px solid var(--gold); font:600 13.5px var(--font-body); box-shadow:0 12px 40px rgba(0,0,0,.5); }
   .st-login{ max-width:420px; margin:40px auto; }
+  .st-danger{ border-color:color-mix(in srgb, var(--flame) 60%, transparent); background:color-mix(in srgb, var(--flame) 7%, transparent); margin-top:24px; }
+  .st-danger > b{ color:var(--flame); font-size:17px; }
+  .cms-btn.danger{ background:var(--flame); color:#fff; border-color:var(--flame); }
+  .st-snap{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:11px 0; border-bottom:1px solid var(--line); }
+  .st-snap > div{ flex:1 1 240px; } .st-snap small{ display:block; color:var(--ivory-dim); font-size:12.5px; }
+  .st-snap .pin{ color:var(--gold); }
+  .st-err{ padding:10px 0; border-bottom:1px solid var(--line); font-size:13.5px; } .st-err small{ display:block; color:var(--ivory-dim); }
   .st-help li{ margin:8px 0; color:var(--ivory-dim); } .st-help b{ color:var(--ivory); }
 </style>
 </head>
@@ -82,7 +93,7 @@
       <div class="cms-row" style="margin:0;"><span class="st-note" id="aiState"></span><a class="cms-btn" href="admin.html">Owner Dashboard</a><button class="cms-btn" id="stLogout">Sign out</button></div>
     </div>
     <nav class="st-tabs" role="tablist">
-      <button data-tab="ai">✨ AI assistant</button><button data-tab="pages">Pages</button><button data-tab="books">Books &amp; prices</button><button data-tab="demos">Live Demos</button><button data-tab="banner">Banner</button><button data-tab="approvals">Approvals<span id="apCount"></span></button><button data-tab="history">History</button><button data-tab="team" hidden>Team</button><button data-tab="help">Help</button>
+      <button data-tab="ai">✨ AI assistant</button><button data-tab="pages">Pages</button><button data-tab="books">Books &amp; prices</button><button data-tab="demos">Live Demos</button><button data-tab="banner">Banner</button><button data-tab="approvals">Approvals<span id="apCount"></span></button><button data-tab="history">History</button><button data-tab="safety">🛡 Safety</button><button data-tab="team" hidden>Team</button><button data-tab="help">Help</button>
     </nav>
 
     <section class="st-pane" id="pane-ai">
@@ -140,6 +151,27 @@
       <div id="stHistory"></div>
     </section>
 
+    <section class="st-pane" id="pane-safety" hidden>
+      <h2>🛡 Safety: restore points &amp; Factory Reset</h2>
+      <p class="st-note">A restore point is saved automatically before every publish, undo and restore. Pin the moments when everything looks right as a “best working state”. Restoring is itself undoable: the state just before it is always kept.</p>
+      <div class="st-card st-safe">
+        <b>Save the website as it is now</b>
+        <div class="cms-row"><input id="snName" class="st-in" style="flex:1 1 240px;" maxlength="120" placeholder="Name, e.g. “All good after Diwali prices”"><button class="cms-btn go" id="snSave">★ Save as best working state</button></div>
+      </div>
+      <h3 style="margin:22px 0 4px; font-size:19px;">Restore points</h3>
+      <div id="stSnaps"><p class="st-note">Loading…</p></div>
+      <div class="st-card st-danger" id="frBox">
+        <b>⚠️ Factory Reset</b>
+        <p class="st-note" style="margin:6px 0 0;">Removes every change made in the Studio: texts, pictures, book prices, packages and the banner. The website returns to exactly how it was before the dashboard was ever used (its own files). Your current state is kept as a pinned restore point first, and a report is emailed to you with the changes that were live and any errors.</p>
+        <label class="st-f" style="margin-top:12px;"><span>What went wrong? (goes into the email report)</span><textarea id="frWhy" class="st-in" rows="2" maxlength="500" placeholder="e.g. prices showed wrong after the AI change"></textarea></label>
+        <label class="st-f" style="margin-top:10px;"><span>Type RESET to confirm</span><input id="frConfirm" class="st-in" autocomplete="off" autocapitalize="characters" style="max-width:220px;"></label>
+        <div class="cms-row"><button class="cms-btn danger" id="frGo" disabled>Factory Reset the website</button><span class="st-note" id="frMsg" role="status"></span></div>
+      </div>
+      <h3 style="margin:22px 0 4px; font-size:19px;">Error reports from visitors' browsers</h3>
+      <p class="st-note">Sent only from pages that carry Studio edits, and emailed to you with the changes that were live at the time.</p>
+      <div id="stErrors"></div>
+    </section>
+
     <section class="st-pane" id="pane-team" hidden>
       <h2>Team</h2>
       <p class="st-note">Editors can change anything, but their changes wait for your approval (you get a WhatsApp alert). Publishers can publish and approve.</p>
@@ -158,9 +190,11 @@
     <section class="st-pane st-help" id="pane-help" hidden>
       <h2>Help</h2>
       <ul>
+        <li><b>Any device, anywhere:</b> the Studio runs on the website itself, so it needs no particular computer, app or connector. Open <b>vsofficial.vercel.app/studio.html</b> on any phone, tablet or computer and sign in. On a phone, use “Add to Home Screen” (Share menu on iPhone, ⋮ menu on Android) to open it like an app. Each device stays signed in for 30 days; Sign out on shared devices.</li>
         <li><b>Edit on the page:</b> Pages → “Edit on page”. Outlined items can be tapped and changed; pictures can be replaced from your phone's gallery or camera.</li>
         <li><b>Publish:</b> changes go live for visitors within about 10 seconds. Nothing changes until you tap Publish.</li>
         <li><b>Undo:</b> History → “Undo these changes”.</li>
+        <li><b>Something broke?</b> Safety → restore the point from before the change, or Factory Reset to remove every Studio edit. You get an email with what was live, so it can be repaired.</li>
         <li><b>Zip uploads are safe:</b> Studio edits are stored separately from the website files, so a new zip in Drop-Updates does not undo them. If a later update rewrites a paragraph you had edited, the new wording shows and your old edit simply stops applying.</li>
         <li><b>Switching on the AI helper:</b> in Vercel, open your team → AI Gateway and make sure it is enabled with credits (Vercel gives a small free monthly allowance; a typical edit costs well under ₹1). The site signs in to it automatically. If that is not possible, create an AI Gateway API key and add it to the project as the environment variable AI_GATEWAY_API_KEY, then redeploy.</li>
         <li><b>What the AI can change:</b> any text and picture on a page, book details and prices, Live Demos packages and the banner. New pages or new sections still need a website update.</li>

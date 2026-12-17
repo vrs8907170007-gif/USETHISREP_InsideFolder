@@ -1,0 +1,21 @@
+{
+ "name": "Site Studio \u00b7 Vishal Singh",
+ "short_name": "Site Studio",
+ "start_url": "/studio.html",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#0B0D12",
+ "theme_color": "#0B0D12",
+ "icons": [
+  {
+   "src": "/assets/studio-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/studio-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

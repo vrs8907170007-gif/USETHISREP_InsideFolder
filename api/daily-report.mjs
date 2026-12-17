@@ -6,7 +6,7 @@
 import { redis, configured, yesterdayIST, json } from "./_lib.mjs";
 import { buildReport } from "./_report.mjs";
 
-const DEFAULT_TO = "vsnonchalant@gmail.com";
+export const DEFAULT_TO = "vsnonchalant@gmail.com";
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export async function GET(request) {
