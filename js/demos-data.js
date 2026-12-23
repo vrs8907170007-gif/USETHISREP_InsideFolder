@@ -96,9 +96,56 @@ window.LIVE_DEMOS = [
       'Order emails with packing list and shipping label'
     ],
     tools: ['HTML5', 'CSS3', 'JavaScript', 'Vercel Functions', 'Razorpay', 'FormSubmit', 'Claude AI']
+  },
+  {
+    id: 'coffumez',
+    title: 'Coffumez perfume store',
+    tagline: 'Fragrance e-commerce store with collections, festive themes and WhatsApp ordering',
+    url: 'https://coffumez.vercel.app/',
+    shot: 'assets/demos/coffumez.webp',
+    pkg: 'complete-store',
+    specs: [
+      'Perfumes, minis and attars with size-based pricing',
+      'Collections, bestsellers and flip cards to pick a size',
+      'Cart offers applied automatically',
+      'Festival looks that change by date',
+      'Account, search, cart and WhatsApp ordering'
+    ],
+    tools: ['HTML5', 'CSS3', 'JavaScript', 'Vercel hosting', 'WhatsApp chat']
+  },
+  {
+    id: 'moneybazaar',
+    title: 'Money Bazaar policy marketplace',
+    tagline: 'Insurance and investment plan marketplace with a returns calculator',
+    url: 'https://moneybazaar.vercel.app/',
+    shot: 'assets/demos/moneybazaar.webp',
+    pkg: 'ai-store-upi',
+    specs: [
+      'Plan marketplace with compare-returns pages',
+      'Wealth calculator for maturity payouts',
+      'AI search and AI policy advisor chat',
+      'Login / register and portfolio tracker',
+      '25 colour themes and fonts'
+    ],
+    tools: ['HTML5', 'CSS3', 'JavaScript', 'Vercel hosting', 'AI assistant']
+  },
+  {
+    id: 'foreverfyre',
+    title: 'Forever Fyre festival website',
+    tagline: 'Ten-night music festival site with countdown, night-by-night plans and investor section',
+    url: 'https://www.foreverfyre.com/',
+    shot: 'assets/demos/foreverfyre.webp',
+    pkg: 'ai-concierge',
+    specs: [
+      'Cinematic hero with live countdown',
+      'Ten flip cards, one per festival night',
+      '"Build your Forever Fyre" planner',
+      'Animated mascot guide, sound toggle, look & feel panel',
+      'WhatsApp chat and investor section'
+    ],
+    tools: ['HTML5', 'CSS3', 'JavaScript', 'Animations', 'WhatsApp chat']
   }
 ];
-
 /* ===========================================================
    PACKAGES, ADD-ONS, AMC — prices in ₹, before GST.
    advance = 30% of the order total, paid by UPI QR to book.
