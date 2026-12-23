@@ -123,6 +123,31 @@
   "@keyframes rwIn{ from{ opacity:0; transform:translateX(8px); } to{ opacity:1; transform:none; } }",
   "@media (max-width:720px){ .rw-tab.v-a, .rw-tab.v-c{ width:126px; padding:9px 14px 9px 9px; } .rw-tab.v-a b, .rw-tab.v-c b{ font-size:13.5px; } .rw-tab.v-c .hl{ font-size:15px; } }",
   "@media (max-width:720px){ .rw-tab{ top:auto; bottom:250px; transform:translateX(4px); padding:9px 12px 9px 7px; } .rw-tab:hover, .rw-tab:focus-visible{ transform:none; } .rw-tab.off{ transform:translateX(110%); } .rw-tab b{ font-size:13px; } .rw-pop{ padding:10px; } }",
+  /* v77: premium live card placed on the Bookstore and Contribution pages (<div data-record-card>) */
+  ".rw-pc{ position:relative; overflow:hidden; margin-top:26px; border-radius:22px; padding:22px 24px; color:var(--ivory); font-family:var(--font-body); background:radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--gold) 20%, var(--stage-2)), var(--stage-2) 55%), var(--stage-2); border:1px solid color-mix(in srgb, var(--gold) 55%, transparent); box-shadow:0 22px 60px rgba(0,0,0,.45), 0 0 50px var(--gold-glow); }",
+  ".rw-pc::before{ content:''; position:absolute; inset:0; background:linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--gold) 14%, transparent) 50%, transparent 65%); transform:translateX(-100%); animation:rwShine 6s ease-in-out infinite; pointer-events:none; }",
+  "@keyframes rwShine{ 0%,55%{ transform:translateX(-100%); } 85%,100%{ transform:translateX(100%); } }",
+  ".rw-pc-top{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }",
+  ".rw-pc-top .live{ display:inline-flex; align-items:center; gap:6px; font:800 10.5px var(--font-body); letter-spacing:.16em; text-transform:uppercase; color:#ff5a4e; border:1px solid color-mix(in srgb, #ff5a4e 50%, transparent); border-radius:999px; padding:4px 9px; }",
+  ".rw-pc-top .live i{ width:7px; height:7px; border-radius:50%; background:#ff5a4e; animation:rwPulse 1.4s ease-in-out infinite; }",
+  "@keyframes rwPulse{ 0%,100%{ opacity:1; box-shadow:0 0 0 0 rgba(255,90,78,.6); } 50%{ opacity:.55; box-shadow:0 0 0 6px rgba(255,90,78,0); } }",
+  ".rw-pc-top .ey{ font:700 11px var(--font-body); letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }",
+  ".rw-pc h3{ font-family:var(--font-display); font-size:clamp(22px,3vw,30px); line-height:1.15; margin:10px 0 4px; color:var(--ivory); }",
+  ".rw-pc h3 b{ color:var(--gold); }",
+  ".rw-pc .sub{ color:var(--ivory-dim); font-size:14px; margin:0 0 16px; }",
+  ".rw-pc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }",
+  ".rw-pc-rec{ display:grid; grid-template-columns:44px 1fr; gap:12px; align-items:start; padding:14px; border-radius:16px; border:1px solid var(--line); background:color-mix(in srgb, var(--stage) 55%, transparent); }",
+  ".rw-pc-rec svg{ width:44px; height:44px; }",
+  ".rw-pc-rec .o{ font-weight:700; font-size:14.5px; }",
+  ".rw-pc-rec .t{ font-size:12px; color:var(--ivory-dim); margin-top:2px; }",
+  ".rw-pc-rec .big{ font:700 clamp(30px,4vw,40px)/1 var(--font-display); color:var(--gold); margin-top:8px; }",
+  ".rw-pc-rec .big small{ font:700 11px var(--font-body); letter-spacing:.14em; text-transform:uppercase; color:var(--ivory-dim); margin-left:6px; }",
+  ".rw-pc-rec .rw-bar{ margin:10px 0 6px; }",
+  ".rw-pc-rec .rw-num{ font-size:12px; }",
+  ".rw-pc-act{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; align-items:center; }",
+  ".rw-pc-act .note{ font-size:11.5px; color:var(--ivory-dim); flex:1 1 260px; }",
+  "@media (max-width:720px){ .rw-pc{ padding:18px 16px; } .rw-pc-grid{ grid-template-columns:1fr; } }",
+  "@media (prefers-reduced-motion: reduce){ .rw-pc::before, .rw-pc-top .live i{ animation:none; } }",
   "@media (prefers-reduced-motion: reduce){ .rw-pop, .rw-card, .rw-bar i, .rw-tab{ transition:none; } .rw-tab b, .rw-tab .live i{ animation:none; } }"
   ].join("\n");
   function addCss(){ if (document.getElementById("rwCss")) return; var s = document.createElement("style"); s.id = "rwCss"; s.textContent = CSS; document.head.appendChild(s); }
@@ -202,6 +227,26 @@
     if (!shown && !hidden && !/[?&]edit(=|&|$)/.test(location.search)) popup();
     else loadCatalog().then(function(c){ if (c.count) { addCss(); tab(c.count, stats(c.count), false); } });
   }
+  // v77: premium live card on the Bookstore and Contribution pages — same live count as the pop-up
+  var cardSlots = document.querySelectorAll("[data-record-card]");
+  if (cardSlots.length) loadCatalog().then(function(c){
+    if (!c.count) return; addCss(); var st = stats(c.count);
+    function rec(key){ var r = REC[key], x = st[key];
+      return '<div class="rw-pc-rec">' + BADGE[key] + '<div><div class="o">' + esc(r.org) + '</div><div class="t">' + esc(r.title) + ' · current record ' + n(r.count) + ' (' + esc(r.holder) + ')</div>' +
+        '<div class="big">' + n(x.left) + '<small>books to go</small></div>' +
+        '<div class="rw-bar"><i data-w="' + x.pct.toFixed(2) + '"></i></div>' +
+        '<div class="rw-num"><span><b>' + n(c.count) + '</b> of ' + n(x.need) + ' needed</span><span class="left">' + x.pct.toFixed(1) + '%</span></div></div></div>'; }
+    cardSlots.forEach(function(el){
+      el.innerHTML = '<div class="rw-pc" role="region" aria-label="Record Watch">' +
+        '<div class="rw-pc-top"><span class="live"><i></i>Live</span><span class="ey">Record Watch · Sanatani V</span></div>' +
+        '<h3><b>' + n(c.count) + '</b> books published — attempting the India &amp; World records</h3>' +
+        '<p class="sub">Every new book on this page moves the counters. Only <b style="color:var(--gold)">' + n(st.ibr.left) + '</b> more to break the India Book of Records.</p>' +
+        '<div class="rw-pc-grid">' + rec("ibr") + rec("gwr") + '</div>' +
+        '<div class="rw-pc-act"><a class="btn btn-accent" href="records.html#predict">Predict when he\'ll break it</a><a class="btn" href="records.html">Follow the progress</a>' +
+        '<span class="note">Counts update automatically with each release. Not affiliated with or endorsed by India Book of Records or Guinness World Records.</span></div></div>';
+      grow(el);
+    });
+  });
   if (!onPage) return;
 
   // ---------------- records.html

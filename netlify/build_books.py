@@ -54,6 +54,7 @@ def row(b):
     if pub:
         f = [x for x in b["formats"].values() if x.get("status") != "off"]
         inr = min(x["price"]["INR"] for x in f); usd = min(x["price"]["USD"] for x in f)
+        names = [re.sub(r'\s*\(.*?\)', '', x.get('label', '')).lower() for x in f]; fmts = (', '.join(names[:-1]) + ' &amp; ' + names[-1] if len(names) > 1 else names[0]).capitalize()  # only the formats on sale
         note = (f'from ₹{inr:,} in India or ${usd:.2f} on Amazon' if cat.get('shopOpen') else f'on Amazon from ${usd:.2f}')
         amz = (b.get("amazon") or {}).get("kindle") or ""
         if cat.get('shopOpen') or not amz:
@@ -61,7 +62,7 @@ def row(b):
         else:  # website selling switched off: send readers straight to the Amazon buy page (other formats are on the same page)
             btn = (f'<a class="prebook-btn" href="{esc(amz)}" target="_blank" rel="noopener" style="display:inline-flex; text-decoration:none;">🛒 Buy on Amazon</a>'
                    f' <a href="bookstore.html#book-{b["id"]}" style="margin-left:14px; font-size:13px; color:var(--violet); font-weight:600;">All formats →</a>')
-        price = (f'<div class="price-row"><span class="price-tag">Out now</span><span class="price-note">E-book, paperback &amp; hardcover · {note}</span></div>\n'
+        price = (f'<div class="price-row"><span class="price-tag">Out now</span><span class="price-note">{fmts} · {note}</span></div>\n'
                  f'        {btn}')
     else:
         price = ('<div class="price-row"><span class="price-tag">Coming soon</span><span class="price-note">Get one email the day it launches</span></div>\n'

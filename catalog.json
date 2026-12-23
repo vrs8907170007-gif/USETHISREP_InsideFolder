@@ -1161,38 +1161,45 @@
       "title": "Unlocking Your Mind — Volume 3",
       "subtitle": "Calculate · Ultimate Brain Mastery Guide",
       "cover": "assets/covers/unlocking-your-mind-vol-3-kindle.webp",
-      "status": "soon",
+      "status": "sale",
       "formats": {
         "ebook": {
           "label": "E-book",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 199,
-            "USD": 4.99
-          }
+            "INR": 299,
+            "USD": 6.99
+          },
+          "asin": "B0HXBK2JNB",
+          "kdpPublished": "2026-12-22",
+          "directFrom": "2027-03-22",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 699,
-            "USD": 17.99
-          }
+            "INR": 1599,
+            "USD": 16.99
+          },
+          "asin": "B0HXB2BBZM"
         },
         "hardcover": {
           "label": "Hardcover",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
-          }
+          },
+          "asin": "B0HXB1PSVS"
         }
       },
       "amazon": {
-        "kindle": "",
-        "paperback": "",
-        "hardcover": ""
-      }
+        "kindle": "https://www.amazon.com/dp/B0HXBK2JNB",
+        "paperback": "https://www.amazon.com/dp/B0HXB2BBZM",
+        "hardcover": "https://www.amazon.com/dp/B0HXB1PSVS"
+      },
+      "author": "Sanatani V"
     },
     {
       "id": "unlocking-your-mind-vol-4",
@@ -1200,38 +1207,42 @@
       "title": "Unlocking Your Mind — Volume 4",
       "subtitle": "Reason · Ultimate Brain Mastery Guide",
       "cover": "assets/covers/unlocking-your-mind-vol-4-kindle.webp",
-      "status": "soon",
+      "status": "sale",
       "formats": {
         "ebook": {
           "label": "E-book",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 199,
-            "USD": 4.99
-          }
+            "INR": 299,
+            "USD": 6.99
+          },
+          "asin": "B0HXB9NM3J",
+          "kdpPublished": "2026-12-22"
         },
         "print": {
           "label": "Paperback",
           "status": "off",
           "price": {
-            "INR": 699,
-            "USD": 17.99
+            "INR": 1599,
+            "USD": 16.99
           }
         },
         "hardcover": {
           "label": "Hardcover",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
-          }
+          },
+          "asin": "B0HXB4KD7S"
         }
       },
       "amazon": {
-        "kindle": "",
+        "kindle": "https://www.amazon.com/dp/B0HXB9NM3J",
         "paperback": "",
-        "hardcover": ""
-      }
+        "hardcover": "https://www.amazon.com/dp/B0HXB4KD7S"
+      },
+      "author": "Sanatani V"
     },
     {
       "id": "unlocking-your-mind-vol-5",

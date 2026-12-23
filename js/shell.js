@@ -189,7 +189,7 @@ document.documentElement.classList.add("js");
     // v69: Record Watch pop-up (book-count records) on every page
     // v75: visitors can push floating tabs and buttons to the screen edge to hide them
     if (!document.querySelector('script[src*="js/tuck.js"]')) { const tk = document.createElement("script"); tk.src = "js/tuck.js?v=75"; tk.defer = true; document.body.appendChild(tk); }
-    if (!document.querySelector('script[src*="js/records.js"]')) { const r = document.createElement("script"); r.src = "js/records.js?v=72"; r.defer = true; document.body.appendChild(r); }
+    if (!document.querySelector('script[src*="js/records.js"]')) { const r = document.createElement("script"); r.src = "js/records.js?v=77"; r.defer = true; document.body.appendChild(r); }
     buildVentureDock();
     buildFooter();
     initScrollReveal();
