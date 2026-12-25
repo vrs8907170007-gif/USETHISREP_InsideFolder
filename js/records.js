@@ -16,6 +16,10 @@
            holder: "L. Ron Hubbard (USA)", count: 1084, confirmed: "1934–2006",
            source: "https://guinnessworldrecords.com/world-records/most-published-works-by-one-author" }
   };
+  // ---- books on the way (owner's own figures; update both numbers and the date together). "Published" and "coming soon" come from catalog.json.
+  // draft = being drafted and proofread; outline = concept and outline ready, first draft locked
+  var PIPE = { draft: 263, outline: 887, asOf: "25 December 2026" };
+  function pipeLine(c){ return "<b>" + n(c.count) + "</b> published. <b>" + n(c.ready) + "</b> coming soon. <b>" + n(PIPE.draft + PIPE.outline) + "</b> more in progress. It’s only a matter of time."; }
   var API = "/api/records", LS_KEY = "vs_wisdom_owner";
   var TAB_STYLE = "bc";   // side tab: "bc" = slim "Record attempt" ribbon with LIVE dot, opens out to the "Breaking records" card on hover (also a, b, c)
   var SKIP = /(^|\/)(records|payment-received|studio)\.html$/;
@@ -33,13 +37,25 @@
   function loadCatalog(){
     if (!catalogP) catalogP = (window.SHOP_CATALOG ? Promise.resolve(window.SHOP_CATALOG) : fetch("catalog.json", { cache: "no-cache" }).then(function(r){ return r.json(); }))
       .then(function(c){ return window.VS_CMS ? window.VS_CMS.ready.then(function(){ return window.VS_CMS.mergeCatalog(JSON.parse(JSON.stringify(c))); }) : c; })
-      .then(function(c){ var pub = (c.books || []).filter(function(b){ return b.status === "sale"; }); return { count: pub.length, books: pub }; })
+      .then(function(c){ var pub = (c.books || []).filter(function(b){ return b.status === "sale"; }); return { count: pub.length, books: pub, ready: (c.books || []).filter(function(b){ return b.status === "soon"; }).length }; })
       .catch(function(){ return { count: 0, books: [] }; });
     return catalogP;
   }
   function stats(count){
     function one(r){ var need = r.count + 1; return { need: need, left: Math.max(0, need - count), pct: Math.min(100, count / need * 100) }; }
     return { ibr: one(REC.ibr), gwr: one(REC.gwr) };
+  }
+
+  function pipeline(c){
+    var st = [["Published", c.count, "p1"], ["Coming soon", c.ready, "p2"], ["Being drafted and proofread", PIPE.draft, "p3"], ["Concept, outline and first draft locked", PIPE.outline, "p4"]], sum = 0;
+    st.forEach(function(x){ sum += x[1]; });
+    var a = c.count + c.ready + PIPE.draft, over = function(t, need){ return t >= need ? n(t - need + 1) + " more than the current record" : n(need - t) + " short of the record"; };
+    return '<div class="rw-pipe"><h2>' + n(sum) + ' books. ' + n(c.count) + ' are out. The rest are on the way.</h2>' +
+      '<div class="rw-pipe-bar" aria-hidden="true">' + st.map(function(x){ return '<i class="' + x[2] + '" style="flex:' + x[1] + ' 1 0"></i>'; }).join("") + '</div>' +
+      '<ol class="rw-pipe-st">' + st.map(function(x){ return '<li class="' + x[2] + '"><b>' + n(x[1]) + '</b><span>' + x[0] + '</span></li>'; }).join("") + '</ol>' +
+      '<div class="rw-pipe-math"><p><b>' + n(a) + '</b> when the coming-soon books and those now being drafted are out. That is ' + over(a, REC.ibr.count + 1) + ' in India.</p><p><b>' + n(sum) + '</b> when the outlined books are out too. That is ' + over(sum, REC.gwr.count + 1) + ' in the world.</p></div>' +
+      '<div class="rw-pipe-act"><p>It’s only a matter of time. When do you think he’ll do it?</p><a class="btn btn-accent" href="records.html#predict">Send your prediction</a></div>' +
+      '<p class="rw-pipe-fine">Author’s own figures, ' + PIPE.asOf + '. Only published books count towards a record.</p></div>';
   }
 
   // ---- badges (our own artwork, not the organisations' logos)
@@ -147,6 +163,16 @@
   ".rw-pc-act{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; align-items:center; }",
   ".rw-pc-act .note{ font-size:11.5px; color:var(--ivory-dim); flex:1 1 260px; }",
   "@media (max-width:720px){ .rw-pc{ padding:18px 16px; } .rw-pc-grid{ grid-template-columns:1fr; } }",
+  ".rw-line{ margin:16px 0 0; font-size:15px; line-height:1.55; color:var(--ivory); text-align:left; hyphens:none; } .rw-line b{ color:var(--gold); }",
+  ".rw-pipe{ margin-top:34px; padding-top:30px; border-top:1px solid var(--line); }",
+  ".rw-pipe h2{ font-size:clamp(26px,3.4vw,40px); line-height:1.15; text-wrap:balance; }",
+  ".rw-pipe-bar{ display:flex; gap:3px; height:18px; margin-top:24px; } .rw-pipe-bar i{ display:block; min-width:8px; border-radius:3px; }",
+  ".rw-pipe .p1{ --k:var(--emerald); } .rw-pipe .p2{ --k:var(--gold); } .rw-pipe .p3{ --k:var(--flame); } .rw-pipe .p4{ --k:var(--violet); } .rw-pipe-bar i{ background:var(--k); }",
+  ".rw-pipe-st{ list-style:none; margin:18px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; } .rw-pipe-st b{ display:block; font:600 clamp(32px,4.4vw,52px)/1 var(--font-display); color:var(--ivory); font-variant-numeric:tabular-nums; } .rw-pipe-st span{ display:flex; align-items:flex-start; gap:8px; margin-top:8px; font-size:14px; line-height:1.4; text-align:left; color:var(--ivory-dim); } .rw-pipe-st span::before{ content:''; width:10px; height:10px; margin-top:5px; border-radius:3px; background:var(--k); flex:none; }",
+  ".rw-pipe-math{ display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:28px; } .rw-pipe-math p{ font-size:16px; line-height:1.55; color:var(--ivory-dim); text-align:left; margin:0; } .rw-pipe-math b{ color:var(--gold); font:600 22px var(--font-display); }",
+  ".rw-pipe-act{ display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-top:28px; } .rw-pipe-act p{ font:500 20px/1.4 var(--font-display); color:var(--ivory); margin:0; text-align:left; }",
+  ".rw-pipe-fine{ font-size:12.5px; color:var(--ivory-dim); margin-top:16px; }",
+  "@media (max-width:720px){ .rw-pipe-st{ grid-template-columns:1fr 1fr; } .rw-pipe-math{ grid-template-columns:1fr; gap:14px; } }",
   "@media (prefers-reduced-motion: reduce){ .rw-pc::before, .rw-pc-top .live i{ animation:none; } }",
   "@media (prefers-reduced-motion: reduce){ .rw-pop, .rw-card, .rw-bar i, .rw-tab{ transition:none; } .rw-tab b, .rw-tab .live i{ animation:none; } }"
   ].join("\n");
@@ -174,6 +200,7 @@
         '<p class="rw-sub">Vishal Singh, writing as <b>Sanatani V</b>, has published <b>' + n(c.count) + '</b> books so far. His goal is to become the author with the highest number of published books under his pen name, first in India, then in the world.</p>' +
         (gained ? '<div class="rw-new">🎉 ' + gained + ' new book' + (gained > 1 ? 's' : '') + ' since your last visit</div>' : '') +
         recRow("ibr", c.count, st) + recRow("gwr", c.count, st) +
+        '<p class="rw-line">' + pipeLine(c) + '</p>' +
         '<div class="rw-acts"><a class="rw-go" href="records.html#predict">Predict when he’ll break it</a><a class="rw-ghost" href="records.html">Follow the progress</a></div>' +
         '<p class="rw-fine">The counter updates automatically each time a new book is released. Sanatani V is not affiliated with or endorsed by India Book of Records or Guinness World Records; both records will be claimed through each organisation’s official process.</p></div>';
       document.body.appendChild(wrap);
@@ -228,6 +255,8 @@
     else loadCatalog().then(function(c){ if (c.count) { addCss(); tab(c.count, stats(c.count), false); } });
   }
   // v77: premium live card on the Bookstore and Contribution pages — same live count as the pop-up
+  var pipeSlot = document.getElementById("rwPipe");
+  if (pipeSlot) loadCatalog().then(function(c){ pipeSlot.innerHTML = pipeline(c); });
   var cardSlots = document.querySelectorAll("[data-record-card]");
   if (cardSlots.length) loadCatalog().then(function(c){
     if (!c.count) return; addCss(); var st = stats(c.count);
@@ -242,6 +271,7 @@
         '<h3><b>' + n(c.count) + '</b> books published — attempting the India &amp; World records</h3>' +
         '<p class="sub">Every new book on this page moves the counters. Only <b style="color:var(--gold)">' + n(st.ibr.left) + '</b> more to break the India Book of Records.</p>' +
         '<div class="rw-pc-grid">' + rec("ibr") + rec("gwr") + '</div>' +
+        '<p class="rw-line">' + pipeLine(c) + '</p>' +
         '<div class="rw-pc-act"><a class="btn btn-accent" href="records.html#predict">Predict when he\'ll break it</a><a class="btn" href="records.html">Follow the progress</a>' +
         '<span class="note">Counts update automatically with each release. Not affiliated with or endorsed by India Book of Records or Guinness World Records.</span></div></div>';
       grow(el);
