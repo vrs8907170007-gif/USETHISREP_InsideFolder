@@ -80,6 +80,26 @@ def row(b):
               '      </div>', '    </div>']
     return "\n".join(parts)
 
+# ---- 3. Category rows (v82): one auto-scrolling row of flip cards per series, between RAILS markers. Behaviour: js/book-rails.js
+def rail_card(b):
+    pub_ = b.get("status") == "sale"; url = f'book.html?id={b["id"]}'
+    src = ((b.get("formats") or {}).get("ebook") or {}).get("cover") or b.get("cover")
+    art = f'<img loading="lazy" decoding="async" src="{esc(src)}" alt="">' if src else type_cover(b)
+    return (f'<li class="br-card{"" if pub_ else " soon"}"><div class="br-in">'
+            f'<button type="button" class="br-front" aria-expanded="false" aria-label="{esc(b["title"])}, {"out now" if pub_ else "coming soon"}: show the brief">{art}</button>'
+            f'<a class="br-back" href="{url}" tabindex="-1"><b>{esc(b["title"])}</b>'
+            + (f'<i>{esc(b["subtitle"])}</i>' if b.get("subtitle") else "")
+            + f'<span class="br-brief">{esc(b.get("blurb"))}</span><span class="br-go">{"See buying options" if pub_ else "See book page"} →</span></a></div><span class="br-tag">{"Out now" if pub_ else "Coming soon"}</span></li>')
+
+def rail(s):
+    bs = [b for b in cat["books"] if b.get("series") == s["id"]]
+    if not bs: return ""
+    n1 = sum(b.get("status") == "sale" for b in bs); n2 = len(bs) - n1
+    cnt = " · ".join(x for x in (f"{n1} out now" if n1 else "", f"{n2} coming soon" if n2 else "") if x)
+    return (f'<section class="br{" wide" if len(bs) > 5 else ""}" id="category-{s["id"]}" aria-labelledby="br-{s["id"]}"><h3 id="br-{s["id"]}">{esc(s["name"])} <small>{cnt}</small></h3>'
+            f'<div class="br-view"><ul class="br-track">' + "".join(rail_card(b) for b in bs) + '</ul></div></section>')
+rails = ("<!-- RAILS:START (generated from catalog.json by netlify/build_books.py) -->\n" + "\n".join(r for r in map(rail, cat["series"]) if r) + "\n<!-- RAILS:END -->")
+
 pub = sorted([b for b in cat["books"] if b.get("status") == "sale"], key=sort_key)
 soon = sorted([b for b in cat["books"] if b.get("status") != "sale"], key=sort_key)
 block = ("<!-- BOOKS:START (generated from catalog.json by netlify/build_books.py) -->\n"
@@ -91,5 +111,8 @@ page = open(p, encoding="utf-8").read()
 new, n = re.subn(r"<!-- BOOKS:START.*?<!-- BOOKS:END -->", lambda m: block, page, flags=re.S)
 if n != 1:
     raise SystemExit("contribution.html: BOOKS markers not found")
+new, n = re.subn(r"<!-- RAILS:START.*?<!-- RAILS:END -->", lambda m: rails, new, flags=re.S)
+if n != 1:
+    raise SystemExit("contribution.html: RAILS markers not found")
 open(p, "w", encoding="utf-8").write(new)
 print(f"build_books: {len(pub)} published + {len(soon)} coming soon -> contribution.html; js/catalog-data.js written")

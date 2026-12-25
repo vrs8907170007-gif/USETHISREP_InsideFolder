@@ -874,14 +874,15 @@
         "paperback": "",
         "hardcover": ""
       },
-      "teaser": "assets/contribution/i-am-god-teaser.mp4"
+      "teaser": "assets/contribution/i-am-god-teaser.mp4",
+      "blurb": "The third and final volume of the trilogy that began with I AM GOD. More about it closer to the launch."
     },
     {
       "id": "brain-mastery-vol-1",
       "series": "brain",
       "title": "The Ultimate Brain Mastery — Volume 1",
       "subtitle": "A Complete 100-Chapter Program to Unlock Your Full Brain Potential",
-      "cover": null,
+      "cover": "assets/covers/brain-mastery-vol-1-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -913,14 +914,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "A complete 100-chapter program to unlock your full brain potential: memory, focus, analytical thinking, creativity, problem solving, mathematical ability and emotional intelligence, one step at a time."
     },
     {
       "id": "brain-mastery-vol-2",
       "series": "brain",
       "title": "The Ultimate Brain Mastery — Volume 2",
       "subtitle": "Advanced Practices & Proven Strategies for Extraordinary Brain Performance",
-      "cover": null,
+      "cover": "assets/covers/brain-mastery-vol-2-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -952,14 +954,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "Go beyond the basics. 100 chapters of advanced practices for super memory, laser focus, accelerated learning, strategic thinking and decision-making, with 1,000 practice questions and a full answer guide."
     },
     {
       "id": "brain-mastery-vol-3",
       "series": "brain",
       "title": "The Ultimate Brain Mastery — Volume 3",
       "subtitle": "Transformation Journey — Advanced Cognitive Mastery for a Superhuman Mind: Practice • Transfer • Integration",
-      "cover": null,
+      "cover": "assets/covers/brain-mastery-vol-3-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -991,14 +994,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "The transformation journey: 100 advanced chapters on metacognition, memory, strategic intelligence, creative genius, inner mastery and emotional excellence, with 1,000 practice questions."
     },
     {
       "id": "brain-mastery-vol-4",
       "series": "brain",
       "title": "The Ultimate Brain Mastery — Volume 4",
       "subtitle": "The Brain Efficiency Revolution — Master Your Attention. Optimise Your Thinking. Elevate Your Performance.",
-      "cover": null,
+      "cover": "assets/covers/brain-mastery-vol-4-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -1030,14 +1034,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "Master your attention, optimise your thinking, elevate your performance. 100 chapters on focus, faster learning, smarter decisions, stress and long-term cognitive habits, with 1,000 questions and practice logs."
     },
     {
       "id": "brain-mastery-vol-5",
       "series": "brain",
       "title": "The Ultimate Brain Mastery — Volume 5",
       "subtitle": "The Mind Reengineering Blueprint — From Cognitive Potential to Real-World Performance",
-      "cover": null,
+      "cover": "assets/covers/brain-mastery-vol-5-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -1069,7 +1074,8 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "From cognitive potential to real-world performance. Build a personal brain profile, then assess, plan, practise and measure across 100 chapters, with 1,000 questions, practice plans and a 90-day transformation."
     },
     {
       "id": "unlocking-your-mind-vol-1",
@@ -1115,7 +1121,8 @@
         "paperback": "https://www.amazon.com/dp/B0HW6MGGBQ",
         "hardcover": "https://www.amazon.com/dp/B0HW642RFR"
       },
-      "author": "Sanatani V"
+      "author": "Sanatani V",
+      "blurb": "Your mind is trainable. This first volume gives you simple techniques you can use today: a one-minute focus reset, a starter memory palace and the art of chunking. Each chapter links the method to a story from Indian tradition, with three levels of exercises and a Mastery Test."
     },
     {
       "id": "unlocking-your-mind-vol-2",
@@ -1161,7 +1168,8 @@
         "paperback": "https://www.amazon.com/dp/B0HW85XS21",
         "hardcover": "https://www.amazon.com/dp/B0HW6F3N9N"
       },
-      "author": "Sanatani V"
+      "author": "Sanatani V",
+      "blurb": "Remember more, forget less. Active recall, large memory palaces, the Major System for numbers, names and faces, spaced repetition, mind maps and smart note-taking. Every chapter pairs a method with a story from Indian tradition, exercises and a Mastery Test."
     },
     {
       "id": "unlocking-your-mind-vol-3",
@@ -1207,7 +1215,8 @@
         "paperback": "https://www.amazon.com/dp/B0HXB2BBZM",
         "hardcover": "https://www.amazon.com/dp/B0HXB1PSVS"
       },
-      "author": "Sanatani V"
+      "author": "Sanatani V",
+      "blurb": "Numbers, made easy. Fast, accurate mental calculation: lightning addition, multiplication shortcuts, squares and roots, percentages, estimation, probability and money maths. Every chapter pairs a method with a story from Indian tradition, exercises and a Mastery Test."
     },
     {
       "id": "unlocking-your-mind-vol-4",
@@ -1251,7 +1260,8 @@
         "paperback": "https://www.amazon.com/dp/B0HXKNP86V",
         "hardcover": "https://www.amazon.com/dp/B0HXB4KD7S"
       },
-      "author": "Sanatani V"
+      "author": "Sanatani V",
+      "blurb": "Think clearly, decide well. Test arguments, spot fallacies and biases, tell correlation from cause, and weigh options with decision matrices and expected value. Each chapter pairs a method with a story from Indian tradition, exercises and a Mastery Test."
     },
     {
       "id": "unlocking-your-mind-vol-5",
@@ -1290,7 +1300,8 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "Every tool together: know what you really know, stay calm under pressure, practise deliberately, learn any skill on a clear plan and build a memory system for life. Twelve chapters, a mixed Master’s Exam and a 90-day plan."
     },
     {
       "id": "unlocking-your-mind-vol-6",
@@ -1329,7 +1340,8 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "Your mind is trained. Now put it to work: generate ideas on demand, reframe problems, think laterally and prototype fast, then share your ideas through clear writing, well-built talks, honest persuasion and careful listening."
     },
     {
       "id": "unlocking-your-mind-vol-7",
@@ -1368,14 +1380,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "A strong mind needs a steady base. How to manage energy, protect sleep, build habits that last, handle stress, steady your attention and tame digital distraction, with weekly review sheets and a lifelong plan. General information, not medical advice."
     },
     {
       "id": "eti-project-vol-1",
       "series": "eti",
       "title": "The Extraterrestrial Intelligence Project — Volume 1",
       "subtitle": "Alien Civilisations",
-      "cover": null,
+      "cover": "assets/covers/eti-project-vol-1-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -1407,14 +1420,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "The great cosmic question, from creation myths to the search for other minds. The opening volume gathers the major theories about intelligence beyond Earth and tells them as a story."
     },
     {
       "id": "eti-project-vol-2",
       "series": "eti",
       "title": "The Extraterrestrial Intelligence Project — Volume 2",
       "subtitle": "UFO and UAP Files",
-      "cover": null,
+      "cover": "assets/covers/eti-project-vol-2-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -1446,14 +1460,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "Encounters, witnesses, radar traces and the unanswered question. Famous sightings, military reports and the investigations that followed."
     },
     {
       "id": "eti-project-vol-3",
       "series": "eti",
       "title": "The Extraterrestrial Intelligence Project — Volume 3",
       "subtitle": "Alleged Alien Species",
-      "cover": null,
+      "cover": "assets/covers/eti-project-vol-3-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -1485,14 +1500,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "The beings, the encounters, the stories, the evidence. A detailed catalogue of the extraterrestrial species people have reported."
     },
     {
       "id": "eti-project-vol-4",
       "series": "eti",
       "title": "The Extraterrestrial Intelligence Project — Volume 4",
       "subtitle": "Government Disclosure",
-      "cover": null,
+      "cover": "assets/covers/eti-project-vol-4-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -1524,14 +1540,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "The files, the secrets, the testimony. How governments in the US, the UK, Russia and elsewhere have investigated UFOs, and what they have released."
     },
     {
       "id": "eti-project-vol-5",
       "series": "eti",
       "title": "The Extraterrestrial Intelligence Project — Volume 5",
-      "subtitle": "Alien Technology",
-      "cover": null,
+      "subtitle": "Extraterrestrial Contact",
+      "cover": "assets/covers/eti-project-vol-5-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -1563,14 +1580,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "First contact, signals, communication and humanity’s future. What it might mean to meet another intelligence, and how it might happen."
     },
     {
       "id": "eti-project-vol-6",
       "series": "eti",
       "title": "The Extraterrestrial Intelligence Project — Volume 6",
-      "subtitle": "Ancient Astronauts",
-      "cover": null,
+      "subtitle": "Extraterrestrial Technology",
+      "cover": "assets/covers/eti-project-vol-6-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -1602,14 +1620,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "The million-year advantage. Propulsion, energy, spacecraft and the technologies a far older civilisation might have built."
     },
     {
       "id": "eti-project-vol-7",
       "series": "eti",
       "title": "The Extraterrestrial Intelligence Project — Volume 7",
       "subtitle": "Extraterrestrial Biology",
-      "cover": null,
+      "cover": "assets/covers/eti-project-vol-7-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -1641,14 +1660,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "Life beyond the human blueprint: alternative life, exotic biochemistry and what living things on other worlds could look like."
     },
     {
       "id": "eti-project-vol-8",
       "series": "eti",
       "title": "The Extraterrestrial Intelligence Project — Volume 8",
       "subtitle": "Cosmic Civilisations",
-      "cover": null,
+      "cover": "assets/covers/eti-project-vol-8-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -1680,14 +1700,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "The architecture of intelligence across the universe: the Kardashev scale, the Fermi paradox and what advanced civilisations might become."
     },
     {
       "id": "eti-project-vol-9",
       "series": "eti",
       "title": "The Extraterrestrial Intelligence Project — Volume 9",
       "subtitle": "Alien Communication",
-      "cover": null,
+      "cover": "assets/covers/eti-project-vol-9-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -1719,14 +1740,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "Language, signals and meaning across the cosmos: radio signals, unexplained transmissions and the long search for a message."
     },
     {
       "id": "eti-project-vol-10",
       "series": "eti",
       "title": "The Extraterrestrial Intelligence Project — Volume 10",
       "subtitle": "Earth Contact Scenarios",
-      "cover": null,
+      "cover": "assets/covers/eti-project-vol-10-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -1758,14 +1780,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "The day humanity discovers it is not alone, and everything that could follow. The closing volume of the project."
     },
     {
       "id": "siddhi-kosh-vol-1",
       "series": "siddhi",
       "title": "Siddhi Kosh — Volume 1",
       "subtitle": "Foundations of Sadhana & the Siddhis of the Gods · The Sanatani Encyclopedia of Mantras, Siddhis & Sacred Remedies",
-      "cover": "https://m.media-amazon.com/images/I/71CrEtBj+FL._SL800_.jpg",
+      "cover": "assets/covers/siddhi-kosh-vol-1-kindle.webp",
       "status": "sale",
       "formats": {
         "ebook": {
@@ -1804,14 +1827,15 @@
         "paperback": "https://www.amazon.com/dp/B0HSYK9L7Y",
         "hardcover": "https://www.amazon.com/dp/B0HSYMBVVM"
       },
-      "author": "Sanatani V"
+      "author": "Sanatani V",
+      "blurb": "The treasury of sacred power, opened faithfully, explained clearly, practised safely. Volume 1 lays the foundations every practitioner needs, then gives a complete chapter to each of twenty-two deities, from Ganesha and Shiva to Dattatreya, Kaal Bhairav and Shani Dev."
     },
     {
       "id": "siddhi-kosh-vol-2",
       "series": "siddhi",
       "title": "Siddhi Kosh — Volume 2",
       "subtitle": "Totke & Upay: Sacred Remedies for Hard Times · The Sanatani Encyclopedia of Mantras, Siddhis & Sacred Remedies",
-      "cover": "https://m.media-amazon.com/images/I/71tjm+eLnML._SL800_.jpg",
+      "cover": "assets/covers/siddhi-kosh-vol-2-kindle.webp",
       "status": "sale",
       "formats": {
         "ebook": {
@@ -1850,14 +1874,15 @@
         "paperback": "https://www.amazon.com/dp/B0HSYP6XB4",
         "hardcover": "https://www.amazon.com/dp/B0HSYKZWBF"
       },
-      "author": "Sanatani V"
+      "author": "Sanatani V",
+      "blurb": "When times are hard, the tradition answers. Volume 2 gathers remedies from scripture, Jyotisha, Lal Kitab, vastu and the folk traditions of India’s villages and tribes, each clearly labelled as harmless, needing care, or to be avoided."
     },
     {
       "id": "siddhi-kosh-vol-3",
       "series": "siddhi",
       "title": "Siddhi Kosh — Volume 3",
       "subtitle": "Yoga, Kundalini & the Classical Siddhis · The Sanatani Encyclopedia of Mantras, Siddhis & Sacred Remedies",
-      "cover": "https://m.media-amazon.com/images/I/71wz3pZPttL._SL800_.jpg",
+      "cover": "assets/covers/siddhi-kosh-vol-3-kindle.webp",
       "status": "sale",
       "formats": {
         "ebook": {
@@ -1896,14 +1921,15 @@
         "paperback": "https://www.amazon.com/dp/B0HTD6XDW6",
         "hardcover": "https://www.amazon.com/dp/B0HTD6YFF4"
       },
-      "author": "Sanatani V"
+      "author": "Sanatani V",
+      "blurb": "The breath, the body and the still mind: the classical road to the siddhis. Volume 3 follows the map India’s yogis drew from a restless mind to samadhi. Safe practices are taught step by step; risky ones are described but reserved for a qualified teacher."
     },
     {
       "id": "siddhi-kosh-vol-4",
       "series": "siddhi",
       "title": "Siddhi Kosh — Volume 4",
       "subtitle": "Tantra, Shakti & the Ten Mahavidyas · The Sanatani Encyclopedia of Mantras, Siddhis & Sacred Remedies",
-      "cover": "https://m.media-amazon.com/images/I/71spI6jVylL._SL800_.jpg",
+      "cover": "assets/covers/siddhi-kosh-vol-4-kindle.webp",
       "status": "sale",
       "formats": {
         "ebook": {
@@ -1942,14 +1968,15 @@
         "paperback": "https://www.amazon.com/dp/B0HTDDB3X3",
         "hardcover": "https://www.amazon.com/dp/B0HTDBLTSF"
       },
-      "author": "Sanatani V"
+      "author": "Sanatani V",
+      "blurb": "The Mother in ten forms of wisdom: Tantra as its own texts present it, a science of worship that sees the whole world as the play of the Divine Mother. Devotional worship is given in full; initiatory rites are respected and not reproduced."
     },
     {
       "id": "siddhi-kosh-vol-5",
       "series": "siddhi",
       "title": "Siddhi Kosh — Volume 5",
       "subtitle": "Siddhis of the World · The Sanatani Encyclopedia of Mantras, Siddhis & Sacred Remedies",
-      "cover": null,
+      "cover": "assets/covers/siddhi-kosh-vol-5-kindle.webp",
       "status": "sale",
       "formats": {
         "ebook": {
@@ -1988,14 +2015,15 @@
         "paperback": "https://www.amazon.com/dp/B0HV5N1CJM",
         "hardcover": "https://www.amazon.com/dp/B0HV5XXR64"
       },
-      "author": "Sanatani V"
+      "author": "Sanatani V",
+      "blurb": "Truth is one; the wise call it by many names. Volume 5 journeys beyond India’s Sanatan Dharma to the contemplative paths of the whole world, presenting each one respectfully and in practical detail, along with the warnings each tradition gives about powers."
     },
     {
       "id": "siddhi-kosh-hindi-vol-1",
       "series": "siddhi-hi",
       "title": "सिद्धि कोश — खंड 1",
       "subtitle": "साधना की नींव और देवताओं की सिद्धियाँ · मंत्र, सिद्धि और पवित्र उपायों का सनातनी विश्वकोश",
-      "cover": null,
+      "cover": "assets/covers/siddhi-kosh-hindi-vol-1-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -2027,14 +2055,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "पवित्र शक्ति का ख़ज़ाना — निष्ठा से खोला गया, स्पष्टता से समझाया गया। खंड 1 हर साधक के लिए ज़रूरी नींव रखता है और फिर बाईस देवताओं में से प्रत्येक को एक पूरा अध्याय देता है।"
     },
     {
       "id": "siddhi-kosh-hindi-vol-2",
       "series": "siddhi-hi",
       "title": "सिद्धि कोश — खंड 2",
       "subtitle": "टोटके और उपाय: कठिन समय के पवित्र उपाय · मंत्र, सिद्धि और पवित्र उपायों का सनातनी विश्वकोश",
-      "cover": null,
+      "cover": "assets/covers/siddhi-kosh-hindi-vol-2-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -2066,14 +2095,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "जब जीवन कठिन हो — परंपरा के सुरक्षित, सच्चे उपाय, सरल हिंदी में। शास्त्रों, ज्योतिष, लाल किताब, वास्तु और लोक-परंपरा से एकत्र उपाय, हर एक पर स्पष्ट चिह्न: हानिरहित, सावधानी से, या बचें।"
     },
     {
       "id": "siddhi-kosh-hindi-vol-3",
       "series": "siddhi-hi",
       "title": "सिद्धि कोश — खंड 3",
       "subtitle": "योग, कुंडलिनी और शास्त्रीय सिद्धियाँ · मंत्र, सिद्धि और पवित्र उपायों का सनातनी विश्वकोश",
-      "cover": null,
+      "cover": "assets/covers/siddhi-kosh-hindi-vol-3-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -2105,14 +2135,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "शरीर और श्वास — आत्मा की प्रयोगशाला। अष्टांग योग, हठयोग, सातों चक्र, योग निद्रा और योग-सिद्धियों के शास्त्रीय स्रोत, सरल हिंदी में और सुरक्षा के साथ।"
     },
     {
       "id": "siddhi-kosh-hindi-vol-4",
       "series": "siddhi-hi",
       "title": "सिद्धि कोश — खंड 4",
       "subtitle": "तंत्र, शक्ति और दस महाविद्याएँ · मंत्र, सिद्धि और पवित्र उपायों का सनातनी विश्वकोश",
-      "cover": null,
+      "cover": "assets/covers/siddhi-kosh-hindi-vol-4-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -2144,14 +2175,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "शक्ति ही सब कुछ है। तंत्र, दस महाविद्याओं और श्री विद्या का परिचय — सरल हिंदी में, भय और अंधविश्वास के बिना।"
     },
     {
       "id": "siddhi-kosh-hindi-vol-5",
       "series": "siddhi-hi",
       "title": "सिद्धि कोश — खंड 5",
       "subtitle": "विश्व की सिद्धियाँ · मंत्र, सिद्धि और पवित्र उपायों का सनातनी विश्वकोश",
-      "cover": null,
+      "cover": "assets/covers/siddhi-kosh-hindi-vol-5-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -2183,14 +2215,15 @@
         "kindle": "",
         "paperback": "",
         "hardcover": ""
-      }
+      },
+      "blurb": "एक पर्वत, अनेक मार्ग। संसार की महान आध्यात्मिक परंपराओं में सिद्धियाँ, साधनाएँ और उनकी साझी सीख — सरल हिंदी में।"
     },
     {
       "id": "ishwar-ki-atmakatha-vol-1",
       "series": "god-hi",
       "title": "ईश्वर की आत्मकथा — खंड 1",
       "subtitle": "मैं ही ईश्वर हूँ — अंतरात्मा और चेतना",
-      "cover": null,
+      "cover": "assets/covers/ishwar-ki-atmakatha-vol-1-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -2223,14 +2256,15 @@
         "paperback": "",
         "hardcover": ""
       },
-      "teaser": "assets/contribution/i-am-god-teaser.mp4"
+      "teaser": "assets/contribution/i-am-god-teaser.mp4",
+      "blurb": "हर आत्मकथा एक जन्म से शुरू होती है। यह नहीं हो सकती। मुंबई की एक भीड़-भरी चाल का एक बालक वह प्रश्न पूछता है जिसका उत्तर कोई नहीं दे पाता: यदि उसके पिता का नाम राम है, तो सीता कहाँ हैं? इस पर विश्वास मत कीजिए, इसे नकारिए भी मत। बस इसके साथ चलिए।"
     },
     {
       "id": "ishwar-ki-atmakatha-vol-2",
       "series": "god-hi",
       "title": "ईश्वर की आत्मकथा — खंड 2",
-      "subtitle": "",
-      "cover": null,
+      "subtitle": "यिन और यांग के साथ जीना",
+      "cover": "assets/covers/ishwar-ki-atmakatha-vol-2-kindle.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -2263,7 +2297,8 @@
         "paperback": "",
         "hardcover": ""
       },
-      "teaser": "assets/contribution/i-am-god-teaser.mp4"
+      "teaser": "assets/contribution/i-am-god-teaser.mp4",
+      "blurb": "खोज पूरी हुई। संवाद अभी शुरू हुआ है। दूसरा खंड पहले के ठीक एक साँस बाद शुरू होता है, और इस बार बोलते हैं स्वयं ईश्वर: 48 संवाद, यिन और यांग की सात शिक्षाएँ, चौदह लोक और सात चक्र।"
     },
     {
       "id": "ishwar-ki-atmakatha-vol-3",
@@ -2303,7 +2338,8 @@
         "paperback": "",
         "hardcover": ""
       },
-      "teaser": "assets/contribution/i-am-god-teaser.mp4"
+      "teaser": "assets/contribution/i-am-god-teaser.mp4",
+      "blurb": "ईश्वर की आत्मकथा त्रयी का तीसरा और अंतिम खंड। शीघ्र आ रहा है।"
     },
     {
       "id": "numerology-cheat-code",
