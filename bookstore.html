@@ -100,6 +100,7 @@
   .series-block h3{ font-size:24px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
   .series-block h3 small{ font-family:var(--font-body); font-size:12px; font-weight:600; color:var(--ivory-dim); letter-spacing:.04em; }
   .series-block .store-grid{ margin-top:18px; }
+  .sc-blurb{ font-size:13px; line-height:1.55; color:var(--ivory-dim); margin:10px 0 4px; text-align:left; }
   .store-card.soon .sc-cover{ opacity:.78; }
   .soon-badge{ align-self:flex-start; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:3px 10px; border-radius:999px; border:1px solid var(--gold); color:var(--gold); }
   .out-badge{ align-self:flex-start; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:3px 10px; border-radius:999px; border:1px solid var(--emerald); color:#8fd9bf; }
@@ -211,7 +212,7 @@
     const media = b.teaser ? `<div class="sc-media" role="button" tabindex="0" data-teaser="${esc(b.teaser)}" data-title="${esc(b.title)}" data-status="${b.status === 'soon' ? 'soon' : 'sale'}" aria-label="Play teaser for ${esc(b.title)}">${cov}<div class="cover-play-overlay"><div class="cover-play-btn">▶</div></div><div class="cover-teaser-label">Play teaser</div></div>` : cov;
     const head = `${media}<h3>${esc(b.title)}</h3>${b.subtitle ? `<div class="sc-sub">${esc(b.subtitle)}</div>` : ''}`;
     if (b.status !== 'sale') {
-      return `<article class="store-card soon" id="book-${b.id}" data-id="${b.id}">${head}<span class="soon-badge">Coming soon</span>
+      return `<article class="store-card soon" id="book-${b.id}" data-id="${b.id}">${head}<span class="soon-badge">Coming soon</span>${b.storeBlurb && b.blurb ? `<p class="sc-blurb">${esc(b.blurb)}</p>` : ''}
         <form class="sc-notify" novalidate><input class="vs-input" type="email" placeholder="Email me at launch" aria-label="Email me when ${esc(b.title)} launches" autocomplete="email"><button class="btn btn-accent" type="submit">Notify me</button></form></article>`;
     }
     const fm = Object.entries(b.formats).filter(([k, f]) => f.status !== 'off');

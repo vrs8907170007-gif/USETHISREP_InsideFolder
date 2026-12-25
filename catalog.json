@@ -21,6 +21,14 @@
       "name": "Autobiography of God"
     },
     {
+      "id": "krishna",
+      "name": "Decoding Lord Krishna"
+    },
+    {
+      "id": "spirituality",
+      "name": "Spirituality & Inner Life"
+    },
+    {
       "id": "business",
       "name": "Business & AI"
     },
@@ -2361,6 +2369,176 @@
       },
       "blurb": "A novel of real events: how a music festival in the Bahamas became a global scandal — a story of ambition, money, deception, and the price of believing.",
       "teaser": "assets/contribution/black-book-of-truth-teaser.mp4"
+    },
+    {
+      "id": "decoding-lord-krishna-vol-1",
+      "series": "krishna",
+      "title": "Decoding Lord Krishna — Volume 1",
+      "subtitle": "The Child of Vraja · Eternal Wisdom for Modern Times",
+      "cover": "assets/covers/decoding-lord-krishna-vol-1-kindle.webp",
+      "status": "soon",
+      "formats": {},
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "author": "Sanatani V",
+      "blurb": "Sixty-nine kathas of the child Krishna, from the world before his birth to the hill he lifted at seven. Some are famous and many are seldom told in English. Each one is told, decoded, brought home to your own life, and ends with one small practice to begin tonight.",
+      "storeBlurb": true
+    },
+    {
+      "id": "decoding-lord-krishna-vol-2",
+      "series": "krishna",
+      "title": "Decoding Lord Krishna — Volume 2",
+      "subtitle": "The Flute of Vrindavan · Eternal Wisdom for Modern Times",
+      "cover": "assets/covers/decoding-lord-krishna-vol-2-kindle.webp",
+      "status": "soon",
+      "formats": {},
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "author": "Sanatani V",
+      "blurb": "Seventy-two kathas of the flute, the great dance and the long parting of Radha and Krishna, and what the saints always said their love was about: the soul and God, and the people we come home to.",
+      "storeBlurb": true
+    },
+    {
+      "id": "decoding-lord-krishna-vol-3",
+      "series": "krishna",
+      "title": "Decoding Lord Krishna — Volume 3",
+      "subtitle": "The King of Dwarka · Eternal Wisdom for Modern Times",
+      "cover": "assets/covers/decoding-lord-krishna-vol-3-kindle.webp",
+      "status": "soon",
+      "formats": {},
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "author": "Sanatani V",
+      "blurb": "What do you do with power, once you have it? The boy with the flute grows up. Eighty-one kathas of the king of Dwarka, many of them hardly ever told, for people with jobs, relations and too much to do.",
+      "storeBlurb": true
+    },
+    {
+      "id": "decoding-lord-krishna-vol-4",
+      "series": "krishna",
+      "title": "Decoding Lord Krishna — Volume 4",
+      "subtitle": "The Charioteer · Eternal Wisdom for Modern Times",
+      "cover": "assets/covers/decoding-lord-krishna-vol-4-kindle.webp",
+      "status": "soon",
+      "formats": {},
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "author": "Sanatani V",
+      "blurb": "When you cannot lift your own bow, who is holding the reins? Eighty-one kathas of Krishna the friend: the game of dice, the eighteen chapters of the Bhagavad Gita in plain words, and the eighteen days of the war.",
+      "storeBlurb": true
+    },
+    {
+      "id": "decoding-lord-krishna-vol-5",
+      "series": "krishna",
+      "title": "Decoding Lord Krishna — Volume 5",
+      "subtitle": "He Who Never Left · Eternal Wisdom for Modern Times",
+      "cover": "assets/covers/decoding-lord-krishna-vol-5-kindle.webp",
+      "status": "soon",
+      "formats": {},
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "author": "Sanatani V",
+      "blurb": "He said that he would never leave. Where did he go? Seventy-one kathas, from the last night of the great war to a small wood in Vrindavan, by way of Dwarka, Puri and the lives of Jayadeva, Surdas, Mirabai and many others.",
+      "storeBlurb": true
+    },
+    {
+      "id": "decoding-lord-krishna-vol-6",
+      "series": "krishna",
+      "title": "Decoding Lord Krishna — Volume 6",
+      "subtitle": "The Lord of Every Street · Eternal Wisdom for Modern Times",
+      "cover": "assets/covers/decoding-lord-krishna-vol-6-kindle.webp",
+      "status": "soon",
+      "formats": {},
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "author": "Sanatani V",
+      "blurb": "Forty-six kathas of the saints and the simple, in kitchens, workshops and lanes, with a guide to more than sixty Krishna temples and a closing part on mantra and daily practice.",
+      "storeBlurb": true
+    },
+    {
+      "id": "karma-and-repentance-in-kalyug",
+      "title": "Karma and Repentance in Kalyug",
+      "subtitle": "How God Built a World That Can Never Be Finished",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/karma-and-repentance-in-kalyug-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "spirituality",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "God made eight worlds, and seven of them ended. Chitragupta, the clerk who writes down everything we do, tells twenty-eight tales of karma, the four yugas and the power to turn. Each one is told, decoded, brought home to your own life, and ends with one small practice to begin tonight.",
+      "storeBlurb": true
+    },
+    {
+      "id": "spirituality-for-the-rational-mind",
+      "title": "Spirituality for the Rational Mind",
+      "subtitle": "Twenty-Five Stories for People Who Ask Why",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/spirituality-for-the-rational-mind-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "spirituality",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "Twenty-five stories from the Upanishads, the Mahabharata, the Buddhist texts and history, for people who fold their hands in a temple and still ask, \"But is it so?\" Each one is told, decoded, brought home to your own life, and ends with one small practice to test tonight.",
+      "storeBlurb": true
+    },
+    {
+      "id": "the-war-within-and-search-for-peace",
+      "title": "The War Within & Search for Peace",
+      "subtitle": "Eighteen Days Inside One Human Heart",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/the-war-within-and-search-for-peace-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "spirituality",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "Fear, Anger, Envy and Worry were posted long ago to protect one small child, and nobody has told them that the war is over. A story for all ages: eighteen days in the life of Aman, who looks for peace in every place that there is, from the age of five until he is eighty-six.",
+      "storeBlurb": true
+    },
+    {
+      "id": "zehen-the-inner-voice",
+      "title": "ZEHEN (The Inner Voice)",
+      "subtitle": "Let the Real Talks Begin",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/zehen-the-inner-voice-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "spirituality",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "Zehen means the mind, and this one has never stopped talking. In a single day, in one crowded old house, he tells all his secrets: twenty-four hours, twenty-four stories, for readers of every age. While he is talking, see if you can catch the one who is listening.",
+      "storeBlurb": true
     }
   ],
   "currencies": {
