@@ -1221,11 +1221,12 @@
         },
         "print": {
           "label": "Paperback",
-          "status": "off",
+          "status": "available",
           "price": {
             "INR": 1599,
             "USD": 16.99
-          }
+          },
+          "asin": "B0HXKNP86V"
         },
         "hardcover": {
           "label": "Hardcover",
@@ -1239,7 +1240,7 @@
       },
       "amazon": {
         "kindle": "https://www.amazon.com/dp/B0HXB9NM3J",
-        "paperback": "",
+        "paperback": "https://www.amazon.com/dp/B0HXKNP86V",
         "hardcover": "https://www.amazon.com/dp/B0HXB4KD7S"
       },
       "author": "Sanatani V"
