@@ -1,8 +1,9 @@
 /* v79 — Home page "The Index": the room cards become an auto-scrolling premium rail.
    Hover (or touch / keyboard focus) pauses it. First click flips a card to show its brief;
    a second click opens the page. Works on the existing .card-grid markup, so Site Studio
-   text edits still apply. Off in Studio edit mode (?edit=1) and for reduced-motion users
-   (they get the rail without auto-scroll). */
+   text edits still apply. Off in Studio edit mode (?edit=1).
+   v83 (owner decision): scrolls for every visitor, also when the device has animations switched off;
+   the pause button between the arrows stops it, and that choice is remembered on the device. */
 (function(){
   "use strict";
   var grid = document.querySelector(".card-grid");
@@ -37,7 +38,7 @@
   ".ir-back .ocard-body h3{ font-size:26px; margin-top:10px; }",
   ".ir-back .ocard-body p{ font-size:15px; line-height:1.6; margin-top:12px; color:var(--ivory); opacity:.86; }",
   ".ir-back .ocard-body .go{ margin-top:auto; align-self:flex-start; padding:11px 18px; border-radius:999px; background:var(--gold); color:var(--stage); font-size:13px; }",
-  ".ir-back .ir-again{ margin-top:10px; font-size:11.5px; color:var(--ivory-dim); }",
+  ".ir-back .ir-again{ margin-top:12px; font-size:13px; font-weight:600; color:var(--gold); }",
   ".ir-ctl{ display:flex; justify-content:center; gap:10px; margin-top:4px; }",
   ".ir-ctl button{ width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--ivory); font-size:18px; cursor:pointer; }",
   ".ir-ctl button:hover{ border-color:var(--gold); color:var(--gold); }",
@@ -60,13 +61,13 @@
       var back = document.createElement("div"); back.className = "ir-face ir-back";
       front.appendChild(video);
       var cap = document.createElement("div"); cap.className = "ir-cap";
-      cap.innerHTML = '<div class="eyebrow"></div><h3></h3><span class="ir-hint">Tap to flip ↻</span>';
+      cap.innerHTML = '<div class="eyebrow"></div><h3></h3><span class="ir-hint">Click for the brief ↻</span>';
       cap.querySelector(".eyebrow").textContent = eb ? eb.textContent : "";
       cap.querySelector("h3").textContent = h3 ? h3.textContent : "";
       front.appendChild(cap);
       var num = document.createElement("span"); num.className = "ir-num"; num.textContent = String(i + 1).padStart(2, "0"); front.appendChild(num);
       back.appendChild(body);
-      var again = document.createElement("div"); again.className = "ir-again"; again.textContent = "Tap again to open the page"; body.appendChild(again);
+      var again = document.createElement("div"); again.className = "ir-again"; again.textContent = "Click again for details"; body.appendChild(again);
       inner.appendChild(front); inner.appendChild(back); a.appendChild(inner);
       a.setAttribute("tabindex", "0"); a.setAttribute("role", "button");
       a.setAttribute("aria-label", (h3 ? h3.textContent : "Page") + ": flip for a brief, then open");
@@ -83,7 +84,7 @@
       grid.appendChild(c);
     });
     var ctl = document.createElement("div"); ctl.className = "ir-ctl";
-    ctl.innerHTML = '<button type="button" aria-label="Previous pages">‹</button><button type="button" aria-label="Next pages">›</button>';
+    ctl.innerHTML = '<button type="button" data-step="-1" aria-label="Previous pages">‹</button><button type="button" data-pause aria-label="Pause the moving row"></button><button type="button" data-step="1" aria-label="Next pages">›</button>';
     wrap.appendChild(ctl);
 
     // flip, then open
@@ -92,8 +93,11 @@
       if (!card.classList.contains("flip")) {
         if (e) e.preventDefault();
         unflip(card); card.classList.add("flip"); paused.flip = true;
-        var r = grid.getBoundingClientRect(), b = card.getBoundingClientRect();   // bring the flipped card to the middle
-        grid.scrollBy({ left: (b.left + b.width / 2) - (r.left + r.width / 2), behavior: reduce ? "auto" : "smooth" });
+        var r = grid.getBoundingClientRect(), b = card.getBoundingClientRect(), pad = Math.min(70, r.width * .06);   // only a card cut off at the edge moves, so the second click lands on the same card
+        var mx = e && e.detail && e.clientX;                                       // keep the card under the mouse while it slides in
+        var L = r.left + pad, R = r.right - pad; if (mx) { L = Math.min(L, mx - 14); R = Math.max(R, mx + 14); }
+        var by = b.left < L ? b.left - L : b.right > R ? b.right - R : 0;
+        if (by) grid.scrollBy({ left: by, behavior: reduce ? "auto" : "smooth" });
         setTimeout(function(){ pos = grid.scrollLeft; }, 650);
       } else {
         var href = card.getAttribute("data-href");
@@ -110,28 +114,34 @@
     document.addEventListener("click", function(e){ if (!e.target.closest(".ir-rail")) { unflip(); paused.flip = false; } });
 
     // auto-scroll: pauses on hover, keyboard focus, touch and while a card is flipped
-    var paused = { hover:false, focus:false, touch:false, flip:false };
+    var paused = { hover:false, focus:false, touch:false, flip:false, user:false };
+    var pb = ctl.querySelector("[data-pause]");
+    try { paused.user = localStorage.getItem("vs_rail_paused") === "1"; } catch (e) {}
+    function keep(){ try { localStorage.setItem("vs_rail_paused", paused.user ? "1" : "0"); } catch (e) {} }
+    function paint(){ pb.innerHTML = paused.user ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>' : '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/></svg>'; pb.setAttribute("aria-label", paused.user ? "Start the moving row" : "Pause the moving row"); pb.title = paused.user ? "Start" : "Pause"; }
+    paint();
     var pos = 0, last = 0, SPEED = 38;   // px per second
     function setW(){ return grid.scrollWidth / 2; }
     grid.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") paused.hover = true; });
     grid.addEventListener("pointerleave", function(e){ if (e.pointerType !== "mouse") return; paused.hover = false; unflip(); paused.flip = false; pos = grid.scrollLeft; });
-    grid.addEventListener("focusin", function(){ paused.focus = true; });
+    grid.addEventListener("focusin", function(e){ paused.focus = e.target.matches(":focus-visible"); });   // keyboard only: a mouse click must not hold the row
     grid.addEventListener("focusout", function(){ paused.focus = false; });
     var tt; grid.addEventListener("touchstart", function(){ paused.touch = true; clearTimeout(tt); }, { passive:true });
     grid.addEventListener("touchend", function(){ clearTimeout(tt); tt = setTimeout(function(){ paused.touch = false; pos = grid.scrollLeft; }, 3500); }, { passive:true });
     grid.addEventListener("scroll", function(){ if (paused.hover || paused.touch || paused.focus) pos = grid.scrollLeft; }, { passive:true });
     ctl.addEventListener("click", function(e){
       var b = e.target.closest("button"); if (!b) return;
-      var step = (cards[0].getBoundingClientRect().width + 22) * (b === ctl.children[0] ? -1 : 1);
+      if (b === pb) { paused.user = !paused.user; pos = grid.scrollLeft; keep(); paint(); return; }
+      var step = (cards[0].getBoundingClientRect().width + 22) * Number(b.getAttribute("data-step"));
       if (grid.scrollLeft + step < 0) { grid.scrollLeft += setW(); }
       grid.scrollBy({ left: step, behavior: "smooth" }); setTimeout(function(){ pos = grid.scrollLeft; }, 600);
     });
     var visible = true;
     if ("IntersectionObserver" in window) new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(grid);
     function tick(t){
-      var dt = last ? Math.min(64, t - last) : 0; last = t;
+      var dt = last ? Math.min(250, t - last) : 0; last = t;
       var w = setW();
-      if (!reduce && visible && !document.hidden && !paused.hover && !paused.focus && !paused.touch && !paused.flip) {
+      if (visible && !document.hidden && !paused.user && !paused.hover && !paused.focus && !paused.touch && !paused.flip) {
         pos += SPEED * dt / 1000;
         if (pos >= w) pos -= w;
         grid.scrollLeft = pos;

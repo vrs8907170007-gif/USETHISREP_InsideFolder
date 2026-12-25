@@ -52,12 +52,17 @@
   });
   document.addEventListener("click", function (e) { if (!e.target.closest(".br-card")) unflip(document); });
 
+  var off = false, btn = document.getElementById("brPause");
+  try { off = localStorage.getItem("vs_rail_paused") === "1"; } catch (e) {}
+  function paint() { if (btn) btn.textContent = off ? "Start the rows" : "Pause the rows"; }
+  if (btn) btn.addEventListener("click", function () { off = !off; try { localStorage.setItem("vs_rail_paused", off ? "1" : "0"); } catch (e) {} paint(); });
+  paint();
   var last = 0;
   requestAnimationFrame(function tick(now) {
-    var dt = last ? Math.min(64, now - last) : 0; last = now;
+    var dt = last ? Math.min(250, now - last) : 0; last = now;
     rows.forEach(function (r) {
       if (!r.seen || document.hidden) return;
-      var stop = r.hover || r.touch || r.view.querySelector(".flip") || r.view.querySelector(":focus-visible");
+      var stop = off || r.hover || r.touch || r.view.querySelector(".flip") || r.view.querySelector(":focus-visible");
       if (stop) { r.pos = r.view.scrollLeft; }
       else {
         r.pos += SPEED * dt / 1000;
