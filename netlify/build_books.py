@@ -115,4 +115,9 @@ new, n = re.subn(r"<!-- RAILS:START.*?<!-- RAILS:END -->", lambda m: rails, new,
 if n != 1:
     raise SystemExit("contribution.html: RAILS markers not found")
 open(p, "w", encoding="utf-8").write(new)
+# ---- 4. Book numbers quoted on other pages (v85): any element with data-bk="pub|soon|all"
+nums = {"pub": len(pub), "soon": len(soon), "all": len(pub) + len(soon)}
+for f in ("index.html", "about.html", "accomplishments.html", "library.html"):
+    q = os.path.join(ROOT, f); t = open(q, encoding="utf-8").read()
+    open(q, "w", encoding="utf-8").write(re.sub(r'(data-bk="(pub|soon|all)">)[\d,]*', lambda m: m.group(1) + str(nums[m.group(2)]), t))
 print(f"build_books: {len(pub)} published + {len(soon)} coming soon -> contribution.html; js/catalog-data.js written")

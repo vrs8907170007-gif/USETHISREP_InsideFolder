@@ -29,6 +29,10 @@
       "name": "Spirituality & Inner Life"
     },
     {
+      "id": "reflections",
+      "name": "Life & Reflections"
+    },
+    {
       "id": "business",
       "name": "Business & AI"
     },
@@ -2574,6 +2578,193 @@
         "hardcover": ""
       },
       "blurb": "Zehen means the mind, and this one has never stopped talking. In a single day, in one crowded old house, he tells all his secrets: twenty-four hours, twenty-four stories, for readers of every age. While he is talking, see if you can catch the one who is listening.",
+      "storeBlurb": true
+    },
+    {
+      "id": "becoming-your-peak-self",
+      "title": "Becoming Your Peak Self",
+      "subtitle": "Raise Your Camp, One Small Climb at a Time",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/becoming-your-peak-self-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "reflections",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "Hari has poured tea in a mountain hut for nineteen years and has never been to the top. Then Miss Lobo, seventy-four, sits down on her suitcase in his doorway. Twenty-eight days, twenty-eight short chapters, each with a true story, a moral and one small thing to do tonight.",
+      "storeBlurb": true
+    },
+    {
+      "id": "evaluating-your-startup",
+      "title": "Evaluating Your Startup & Peeping in the Future",
+      "subtitle": "A Practical Guide to Measuring What Really Matters & Observing the Path From Passion to Burnout",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/evaluating-your-startup-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "business",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "Meher has a startup in the corner of an old balloon shed. Captain Gulab Rane, seventy-one, never takes off without her list. First they check the company as you would check a balloon; then they go up and look at the same small town in twenty years. With checklists, a cash sheet and 20 dated predictions.",
+      "storeBlurb": true
+    },
+    {
+      "id": "impressions-on-the-sands-of-time",
+      "title": "Impressions on the Sands of Time",
+      "subtitle": "Reflections That Remain & Mark That Can Never Fade Away",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/impressions-on-the-sands-of-time-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "reflections",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "Every evening an old man writes letters on the wet sand, to anyone the post cannot reach, and the tide takes them. Sayli is eleven, and she is beginning to forget her grandmother’s voice. Thirty short chapters about loss, memory and the marks we leave in each other.",
+      "storeBlurb": true
+    },
+    {
+      "id": "recreation-old-and-new-ways",
+      "title": "Recreation: Old & New Ways",
+      "subtitle": "How Entertainment, Play, and Leisure Have Transformed",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/recreation-old-and-new-ways-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "reflections",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "Tara, twelve, loses her phone at a village fair. It is in a biscuit tin, one of four hundred and twelve, holding forty-one years of other people’s lost things. Twenty-eight short chapters, from string puppets to headsets, on how play has changed and how to have the best of both.",
+      "storeBlurb": true
+    },
+    {
+      "id": "rethinking-the-way-we-work",
+      "title": "Rethinking the Way We Work",
+      "subtitle": "What Happened When the Bell Stopped Ringing",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/rethinking-the-way-we-work-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "business",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "For ninety-three years a bell has rung at eight over a button factory. One Monday it falls down, and for seven weeks nobody can say when to start or when to stop. There is only Nandu, who is nine, and his exercise book called WHY. Twenty-eight short chapters, each with an old rule to cross out.",
+      "storeBlurb": true
+    },
+    {
+      "id": "the-business-of-branding",
+      "title": "The Business of Branding",
+      "subtitle": "From Identity to Influence, One Jar at a Time",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/the-business-of-branding-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "business",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "A twelve-year-old finds her grandmother’s pickle in somebody else’s jar, at four times the price. Watch a brand being built from nothing, down to the last rupee, with true cases from Apple to Nykaa and a Brand Blueprint worksheet for your own.",
+      "storeBlurb": true
+    },
+    {
+      "id": "the-ceo-ai",
+      "title": "The CEO AI",
+      "subtitle": "Nine Empty Chairs, and the One That Must Be Yours",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/the-ceo-ai-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "business",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "Ila Menon has just been given the keys to an umbrella factory, and a boardroom with nine empty chairs. She lets an AI take them, one by one. The tenth must stay hers. A story about leading and deciding when something else always has an answer, with 60 prompts and a 90-day plan.",
+      "storeBlurb": true
+    },
+    {
+      "id": "the-content-strategist",
+      "title": "The Content Strategist",
+      "subtitle": "How One Small Blackboard Learned to Connect, Convert and Compound",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/the-content-strategist-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "business",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "The best bicycle mechanic in town only talks to bicycles, until a girl with a puncture hands him a piece of chalk. A story about content that connects, converts and compounds, told in the very forms that it teaches, with 24 templates.",
+      "storeBlurb": true
+    },
+    {
+      "id": "the-digital-marketing-strategist",
+      "title": "The Digital Marketing Strategist",
+      "subtitle": "How to Fill a Hundred Empty Seats, and Have Them Bring Their Friends",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/the-digital-marketing-strategist-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "business",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "A puppet theatre has a hundred seats, and one of them has somebody in it. Follow the old man in seat fourteen through seven doors, from the street to the walk home, and learn the whole of digital marketing in twenty-eight nights. With playbooks, funnel blueprints and A/B testing sheets.",
+      "storeBlurb": true
+    },
+    {
+      "id": "the-goal",
+      "title": "The Goal",
+      "subtitle": "How to Set, Chase, and Achieve What Truly Matters",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/the-goal-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "reflections",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "When she was nine she had the ball, with nobody in front of the goal, and somebody shouted, “Girls, go home!” Kashibai is seventy-one now. One morning a ball comes over her wall. Thirty short chapters, in six parts like a football match. It is not too late.",
+      "storeBlurb": true
+    },
+    {
+      "id": "the-ebusiness-strategist",
+      "title": "The eBusiness Strategist",
+      "subtitle": "Forty-Nine Crossings from One Old Boat to a Digital World",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/the-ebusiness-strategist-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "business",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "The day after the bridge opens, an old ferryman has one passenger, and it is the goat. From one line in a school notebook, a digital business grows. Forty-nine short crossings through five stages: Explore, Evaluate, Create, Launch and Scale.",
       "storeBlurb": true
     }
   ],
