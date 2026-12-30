@@ -1273,39 +1273,46 @@
       "title": "Unlocking Your Mind — Volume 5",
       "subtitle": "Master · Ultimate Brain Mastery Guide",
       "cover": "assets/covers/unlocking-your-mind-vol-5-kindle.webp",
-      "status": "soon",
+      "status": "sale",
       "formats": {
         "ebook": {
           "label": "E-book",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 199,
-            "USD": 4.99
-          }
+            "INR": 299,
+            "USD": 6.99
+          },
+          "asin": "B0HY9JCM9B",
+          "kdpPublished": "2026-12-29",
+          "directFrom": "2027-03-29",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 699,
-            "USD": 17.99
-          }
+            "INR": 1599,
+            "USD": 16.99
+          },
+          "asin": "B0HY9JGSRZ"
         },
         "hardcover": {
           "label": "Hardcover",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
-          }
+          },
+          "asin": "B0HY977J24"
         }
       },
       "amazon": {
-        "kindle": "",
-        "paperback": "",
-        "hardcover": ""
+        "kindle": "https://www.amazon.com/dp/B0HY9JCM9B",
+        "paperback": "https://www.amazon.com/dp/B0HY9JGSRZ",
+        "hardcover": "https://www.amazon.com/dp/B0HY977J24"
       },
-      "blurb": "Every tool together: know what you really know, stay calm under pressure, practise deliberately, learn any skill on a clear plan and build a memory system for life. Twelve chapters, a mixed Master’s Exam and a 90-day plan."
+      "blurb": "Every tool together: know what you really know, stay calm under pressure, practise deliberately, learn any skill on a clear plan and build a memory system for life. Twelve chapters, a mixed Master’s Exam and a 90-day plan.",
+      "author": "Sanatani V"
     },
     {
       "id": "unlocking-your-mind-vol-6",
@@ -1313,39 +1320,46 @@
       "title": "Unlocking Your Mind — Volume 6",
       "subtitle": "Create · Ultimate Brain Mastery Guide",
       "cover": "assets/covers/unlocking-your-mind-vol-6-kindle.webp",
-      "status": "soon",
+      "status": "sale",
       "formats": {
         "ebook": {
           "label": "E-book",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 199,
-            "USD": 4.99
-          }
+            "INR": 299,
+            "USD": 6.99
+          },
+          "asin": "B0HY92S4PM",
+          "kdpPublished": "2026-12-29",
+          "directFrom": "2027-03-29",
+          "kdpSelect": true
         },
         "print": {
           "label": "Paperback",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 699,
-            "USD": 17.99
-          }
+            "INR": 1599,
+            "USD": 16.99
+          },
+          "asin": "B0HY986LQ7"
         },
         "hardcover": {
           "label": "Hardcover",
-          "status": "off",
+          "status": "available",
           "price": {
-            "INR": 1099,
+            "INR": 2549,
             "USD": 26.99
-          }
+          },
+          "asin": "B0HY9G9SZR"
         }
       },
       "amazon": {
-        "kindle": "",
-        "paperback": "",
-        "hardcover": ""
+        "kindle": "https://www.amazon.com/dp/B0HY92S4PM",
+        "paperback": "https://www.amazon.com/dp/B0HY986LQ7",
+        "hardcover": "https://www.amazon.com/dp/B0HY9G9SZR"
       },
-      "blurb": "Your mind is trained. Now put it to work: generate ideas on demand, reframe problems, think laterally and prototype fast, then share your ideas through clear writing, well-built talks, honest persuasion and careful listening."
+      "blurb": "Your mind is trained. Now put it to work: generate ideas on demand, reframe problems, think laterally and prototype fast, then share your ideas through clear writing, well-built talks, honest persuasion and careful listening.",
+      "author": "Sanatani V"
     },
     {
       "id": "unlocking-your-mind-vol-7",
