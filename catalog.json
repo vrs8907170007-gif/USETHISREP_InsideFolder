@@ -45,6 +45,10 @@
       "name": "Unlocking Your Mind"
     },
     {
+      "id": "food",
+      "name": "Food & Cooking"
+    },
+    {
       "id": "fiction",
       "name": "Fiction"
     },
@@ -2779,6 +2783,40 @@
         "hardcover": ""
       },
       "blurb": "The day after the bridge opens, an old ferryman has one passenger, and it is the goat. From one line in a school notebook, a digital business grows. Forty-nine short crossings through five stages: Explore, Evaluate, Create, Launch and Scale.",
+      "storeBlurb": true
+    },
+    {
+      "id": "global-cookbook-non-veg",
+      "title": "Global Cookbook: Non-Veg Edition",
+      "subtitle": "101 Foods, 606 Dishes from India and Around the World",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/global-cookbook-non-veg-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "food",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "From Hyderabadi Dum Murgh to Coq au Vin and Yakitori. Six dishes for each of 101 foods: two Indian delicacies, three world classics and one healthiest way to serve. With timed steps, safe cooking temperatures, and the history and folklore behind the food.",
+      "storeBlurb": true
+    },
+    {
+      "id": "transactions-and-the-new-ways",
+      "title": "Transactions & The New Ways",
+      "subtitle": "Redefining Value Exchange in the Digital Age",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/transactions-and-the-new-ways-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "business",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "What happens to money when the paper is gone? A book for all ages on digital currencies, smart contracts, tiny payments and AI that bargains for you. In four parts: The Death of Paper Money, Rise of Token Economies, Autonomous Commerce and Trustless Trust.",
       "storeBlurb": true
     }
   ],
