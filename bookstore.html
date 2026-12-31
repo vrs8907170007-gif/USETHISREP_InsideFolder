@@ -144,6 +144,8 @@
   .teaser-close{ width:28px; height:28px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--ivory); font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
   .teaser-close:hover{ border-color:var(--violet); color:var(--violet); }
   .teaser-modal-foot{ padding:14px 18px; font-size:12.5px; color:var(--ivory-dim); }
+  /* v88: whole covers, never cropped */
+  .store-card .sc-cover-wrap img.sc-cover{ aspect-ratio:5/8; height:auto; object-fit:contain; background:#07080c; }
 </style>
 </head>
 <body>
@@ -304,7 +306,7 @@
   document.getElementById('teaserClose').addEventListener('click', closeT);
   tbd.addEventListener('click', e => { if (e.target === tbd) closeT(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeT(); });
-  grid.addEventListener('mouseover', e => { const a = e.target.closest('.amz-btn[data-fmt]'); if (!a) return; const c = a.closest('.store-card'), bk = SHOP.book(cat, c.dataset.id); const w = c.querySelector('.sc-cover-wrap'); const next = SHOP.coverSrc(bk, a.dataset.fmt); const img = w.querySelector('img'); if (next && img && img.getAttribute('src') !== next) w.innerHTML = SHOP.cover(bk, 'sc-cover', a.dataset.fmt); });
+  grid.addEventListener('mouseover', e => { const a = e.target.closest('.amz-btn[data-fmt]'); if (!a) return; const c = a.closest('.store-card'), bk = SHOP.book(cat, c.dataset.id); const w = c.querySelector('.sc-cover-wrap'); const next = SHOP.coverSrc(bk, a.dataset.fmt); const img = w.querySelector('img'); if (next && img && (img.dataset.full || img.getAttribute('src')) !== next) w.innerHTML = SHOP.cover(bk, 'sc-cover', a.dataset.fmt); });
   window.addEventListener('hashchange', () => cat && render());
   SHOP.catalog().then(c => { cat = c; chips(); render(); }).catch(() => { grid.innerHTML = '<p style="color:var(--ivory-dim);">The bookstore couldn\'t load. Please refresh the page.</p>'; });
 

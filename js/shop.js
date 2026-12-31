@@ -57,10 +57,12 @@
   const HUES = ["#7A4FE0", "#D4AF6A", "#2E8B6E", "#E0562F", "#4F7AE0"];
   // Each format can have its own cover (formats.<fmt>.cover); falls back to the book's main cover.
   SHOP.coverSrc = (b, fmt) => (fmt && b.formats && b.formats[fmt] && b.formats[fmt].cover) || b.cover || "";
+  // v88: store cards use light copies from assets/thumbs (netlify/make_thumbs.py); if one is missing, the original loads instead.
+  SHOP.light = (src) => { const m = /^assets\/(?:.*\/)?([^\/]+)\.webp$/.exec(src); return m ? `src="assets/thumbs/${m[1]}-240.webp" srcset="assets/thumbs/${m[1]}-240.webp 240w, assets/thumbs/${m[1]}-460.webp 460w" sizes="240px" data-full="${esc(src)}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full"` : `src="${esc(src)}"`; };
   SHOP.cover = (b, cls, fmt) => {
     const src = SHOP.coverSrc(b, fmt);
     const label = fmt && b.formats && b.formats[fmt] ? " (" + (b.formats[fmt].label || fmt) + ")" : "";
-    if (src) return `<img class="${cls || ""}" src="${esc(src)}" alt="${esc(b.title)} — cover${esc(label)}" loading="lazy" decoding="async">`;
+    if (src) return `<img class="${cls || ""}" ${cls === "sc-cover" ? SHOP.light(src) : `src="${esc(src)}"`} alt="${esc(b.title)} — cover${esc(label)}" loading="lazy" decoding="async">`;
     let h = 0; for (const ch of b.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     const c = HUES[h % HUES.length];
     const m = b.title.match(/^(.*?)\s*(?:—\s*)?((?:Vol(?:ume)?\.?|खंड)\s*\d+)$/);

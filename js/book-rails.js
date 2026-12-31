@@ -1,4 +1,4 @@
-/* book-rails.js (v82) — Contribution page, "Browse by category".
+/* book-rails.js (v82, tiny previous/next buttons v88) — Contribution page, "Browse by category".
    Each category row scrolls by itself and stops while the mouse is over it (or a card is flipped, touched or has keyboard focus).
    First click flips the cover to the brief; the brief is a link to book.html?id=…, so the second click opens the buy page.
    Owner decision (25 Dec 2026): rows scroll for every visitor, also when the device has animations switched off.
@@ -21,18 +21,29 @@
 
   document.querySelectorAll(".br-view").forEach(function (view, n) {
     var track = view.querySelector(".br-track"), cards = [].slice.call(track.children);
-    var r = { view: view, pos: 0, set: 0, hover: false, touch: false, seen: true, dir: 1 };
-    rows.push(r);
+    var r = { view: view, pos: 0, set: 0, hover: false, touch: false, seen: true, glide: 0 };
 
+    if (cards.length < 3) return; // one or two books: nothing to scroll, the row stands still
+    rows.push(r);
     cards.forEach(function (c) { // one copy of the row, so it loops without a gap
       var k = c.cloneNode(true); k.classList.add("br-clone"); k.setAttribute("aria-hidden", "true");
       k.querySelectorAll("button,a").forEach(function (x) { x.tabIndex = -1; }); track.appendChild(k);
     });
     function size() { // short rows get wider gaps, so a book is never fully visible twice
       var w = cards[0].offsetWidth, gap = Math.max(20, Math.ceil((view.clientWidth + w) / cards.length - w));
-      track.style.gap = gap + "px"; r.set = cards.length * (w + gap); r.pos = view.scrollLeft;
+      track.style.gap = gap + "px"; track.style.paddingRight = gap + "px"; r.step = w + gap; r.set = cards.length * (w + gap); r.pos = view.scrollLeft;
     }
     size(); addEventListener("resize", size);
+
+    var nav = document.createElement("span"), head = view.parentNode.querySelector("h3"), name = head.firstChild.textContent.trim(); nav.className = "br-nav";
+    [[-1, "Previous", "M7.5 2 3.5 6l4 4"], [1, "Next", "M4.5 2l4 4-4 4"]].forEach(function (d) {
+      var b = document.createElement("button"); b.type = "button"; b.title = d[1]; b.setAttribute("aria-label", d[1] + " book: " + name);
+      b.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d[2] + '"/></svg>';
+      b.addEventListener("click", function () { unflip(view); r.glide += d[0] * r.step; }); nav.appendChild(b);
+    });
+    nav.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") r.hover = true; }); // the row waits while the mouse is on its buttons
+    nav.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") r.hover = false; });
+    head.appendChild(nav);
 
     track.addEventListener("click", function (e) {
       var f = e.target.closest(".br-front"); if (!f) return;
@@ -61,8 +72,12 @@
   requestAnimationFrame(function tick(now) {
     var dt = last ? Math.min(250, now - last) : 0; last = now;
     rows.forEach(function (r) {
-      if (!r.seen || document.hidden) return;
+      if ((!r.seen && !r.glide) || document.hidden) return;
       var stop = off || r.hover || r.touch || r.view.querySelector(".flip") || r.view.querySelector(":focus-visible");
+      if (r.glide) { // a previous/next press: ease one book along, looping at either end
+        var g = calm || Math.abs(r.glide) < 1 ? r.glide : r.glide * Math.min(1, dt / 110);
+        r.glide -= g; r.pos = (r.pos + g + r.set) % r.set; r.view.scrollLeft = r.pos; return;
+      }
       if (stop) { r.pos = r.view.scrollLeft; }
       else {
         r.pos += SPEED * dt / 1000;

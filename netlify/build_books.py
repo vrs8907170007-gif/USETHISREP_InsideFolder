@@ -32,10 +32,15 @@ def type_cover(b):
             f'<span class="tc-top">Vishal Singh</span><span class="tc-title">{esc(title)}</span>'
             + (f'<span class="tc-vol">{esc(vol)}</span>' if vol else "") + '<span class="tc-rule"></span></div>')
 
+def light(src, sizes):  # v88: light copies made by make_thumbs.py; the original when there is none
+    n = os.path.basename(src).rsplit(".", 1)[0]
+    if not all(os.path.exists(os.path.join(ROOT, "assets", "thumbs", f"{n}-{w}.webp")) for w in (240, 460)): return f'src="{esc(src)}"'
+    return f'src="assets/thumbs/{esc(n)}-240.webp" srcset="assets/thumbs/{esc(n)}-240.webp 240w, assets/thumbs/{esc(n)}-460.webp 460w" sizes="{sizes}"'
+
 def cover(b):
     src = ((b.get("formats") or {}).get("ebook") or {}).get("cover") or b.get("cover")
     if src:
-        return f'<img loading="lazy" decoding="async" src="{esc(src)}" alt="{esc(b["title"])} — Kindle cover">'
+        return f'<img loading="lazy" decoding="async" {light(src, "160px")} alt="{esc(b["title"])} — Kindle cover">'
     return type_cover(b)
 
 def sort_key(b):
@@ -84,7 +89,7 @@ def row(b):
 def rail_card(b):
     pub_ = b.get("status") == "sale"; url = f'book.html?id={b["id"]}'
     src = ((b.get("formats") or {}).get("ebook") or {}).get("cover") or b.get("cover")
-    art = f'<img loading="lazy" decoding="async" src="{esc(src)}" alt="">' if src else type_cover(b)
+    art = f'<img loading="lazy" decoding="async" {light(src, "220px")} alt="">' if src else type_cover(b)
     return (f'<li class="br-card{"" if pub_ else " soon"}"><div class="br-in">'
             f'<button type="button" class="br-front" aria-expanded="false" aria-label="{esc(b["title"])}, {"out now" if pub_ else "coming soon"}: show the brief">{art}</button>'
             f'<a class="br-back" href="{url}" tabindex="-1"><b>{esc(b["title"])}</b>'
@@ -96,7 +101,7 @@ def rail(s):
     if not bs: return ""
     n1 = sum(b.get("status") == "sale" for b in bs); n2 = len(bs) - n1
     cnt = " · ".join(x for x in (f"{n1} out now" if n1 else "", f"{n2} coming soon" if n2 else "") if x)
-    return (f'<section class="br{" wide" if len(bs) > 5 else ""}" id="category-{s["id"]}" aria-labelledby="br-{s["id"]}"><h3 id="br-{s["id"]}">{esc(s["name"])} <small>{cnt}</small></h3>'
+    return (f'<section class="br" id="category-{s["id"]}" aria-labelledby="br-{s["id"]}"><h3 id="br-{s["id"]}">{esc(s["name"])} <small>{cnt}</small></h3>'
             f'<div class="br-view"><ul class="br-track">' + "".join(rail_card(b) for b in bs) + '</ul></div></section>')
 rails = ("<!-- RAILS:START (generated from catalog.json by netlify/build_books.py) -->\n" + "\n".join(r for r in map(rail, cat["series"]) if r) + "\n<!-- RAILS:END -->")
 

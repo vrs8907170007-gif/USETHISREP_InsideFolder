@@ -33,6 +33,10 @@
       "name": "Life & Reflections"
     },
     {
+      "id": "history",
+      "name": "History & Civilisation"
+    },
+    {
       "id": "business",
       "name": "Business & AI"
     },
@@ -849,7 +853,7 @@
       "series": "god",
       "title": "Autobiography of God — Volume 3",
       "subtitle": "Creation Becomes the Creator",
-      "cover": null,
+      "cover": "assets/contribution/autobiography-of-god-vol-3-cover.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -2326,8 +2330,8 @@
       "id": "ishwar-ki-atmakatha-vol-3",
       "series": "god-hi",
       "title": "ईश्वर की आत्मकथा — खंड 3",
-      "subtitle": "",
-      "cover": null,
+      "subtitle": "सृष्टि बनी स्रष्टा",
+      "cover": "assets/contribution/ishwar-ki-atmakatha-vol-3-cover.webp",
       "status": "soon",
       "formats": {
         "ebook": {
@@ -2807,7 +2811,7 @@
       "title": "Transactions & The New Ways",
       "subtitle": "Redefining Value Exchange in the Digital Age",
       "author": "Sanatani V",
-      "cover": "assets/contribution/transactions-and-the-new-ways-cover.webp",
+      "cover": "assets/contribution/transactions-and-the-new-ways-cover-2.webp",
       "status": "soon",
       "formats": {},
       "series": "business",
@@ -2816,7 +2820,177 @@
         "paperback": "",
         "hardcover": ""
       },
-      "blurb": "What happens to money when the paper is gone? A book for all ages on digital currencies, smart contracts, tiny payments and AI that bargains for you. In four parts: The Death of Paper Money, Rise of Token Economies, Autonomous Commerce and Trustless Trust.",
+      "blurb": "The storyteller is an old ten-rupee note with a corner missing. An eight-year-old girl once wrote “come back” on him in pencil, and spent him on an orange ice. He tries to get home while the whole world changes the way it pays: digital coins, smart contracts, tiny payments and machines that shop.",
+      "storeBlurb": true
+    },
+    {
+      "id": "a-shortest-history-of-the-planet",
+      "title": "A Shortest History of the Planet",
+      "subtitle": "From Stardust to Superintelligence",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/a-shortest-history-of-the-planet-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "history",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "The whole history of the planet in ninety minutes, in an auto-rickshaw. One minute is fifty million years, somebody gets on at nearly every stop, and all of us turn up in the last third of a second. Twenty-eight short, funny chapters with true science. For anybody from nine to ninety.",
+      "storeBlurb": true
+    },
+    {
+      "id": "history-of-asia",
+      "title": "History of Asia",
+      "subtitle": "From the Indus to AI: Civilizations That Changed the World",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/history-of-asia-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "history",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "Tara, eleven, must fit the history of Asia on one page. Her bus is stuck in the snow, and all night guests come to the inn’s long table, each with a story and a corner of the map. India, China, Korea, Japan and the Middle East, side by side for five thousand years.",
+      "storeBlurb": true
+    },
+    {
+      "id": "how-to-master-anything",
+      "title": "How to Master Anything",
+      "subtitle": "Systems, Mindsets & Methods for Lifetime Excellence",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/how-to-master-anything-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "reflections",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "Nana, seventy-one, cannot ride a bicycle. Ketaki, eleven, has never finished anything. So they make a bet: she teaches him to ride, he teaches her to draw one perfect circle. Twenty-eight gentle chapters on practice, feedback, sleep, flow and starting late, with a planner.",
+      "storeBlurb": true
+    },
+    {
+      "id": "modern-day-the-humble-beginnings",
+      "title": "Modern Day – The Humble Beginnings",
+      "subtitle": "What Today’s World Forgot About Simplicity",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/modern-day-the-humble-beginnings-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "reflections",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "The most modern thing you own is covered with pictures of old ones: an envelope, a bell, a wallet, a heart. Each short chapter presses one until the old thing opens, and weighs what we gained against what we left behind. For grandchildren, grandparents and everybody in between.",
+      "storeBlurb": true
+    },
+    {
+      "id": "open-thinking-open-source-open-collaboration",
+      "title": "Open Thinking - Open Source - Open Collaboration",
+      "subtitle": "From Ideas to Collective Innovation in the Digital Age. Building Together: From Code to Civilization",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/open-thinking-open-source-open-collaboration-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "business",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "A bridge falls down. Revati, twelve, chalks a bad new one on a wall and writes: this is probably wrong, please correct. By morning, somebody has. The true stories of Linux, Wikipedia, GitHub and open medicine, with the OPEN framework and twelve ways of working together.",
+      "storeBlurb": true
+    },
+    {
+      "id": "snakes-and-ladders",
+      "title": "Snakes & Ladders",
+      "subtitle": "See Through Seven Mind Games. Climb by Seven Laws.",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/snakes-and-ladders-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "reflections",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "The snakes are the games people play with your mind, from gaslighting to triangulation. The ladders are seven laws, from Kidlin to Wilson. Seven stories show how to read each game, what to say, and how to begin your own climb on Monday morning.",
+      "storeBlurb": true
+    },
+    {
+      "id": "the-7-point-system-to-start-a-new-life",
+      "title": "The 7-Point System to Start a New Life",
+      "subtitle": "Reclaim Your Power, Reinvent Your Path, Restart with Purpose",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/the-7-point-system-to-start-a-new-life-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "reflections",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "One wet night, four strangers are stranded at a small railway junction. Before the train leaves, the woman who works the levers shows them seven points: Stop, Look, Unload, Choose, Switch, Start and Wave. Part story, part practical system, with a seven-week timetable.",
+      "storeBlurb": true
+    },
+    {
+      "id": "the-future-of-content-writing",
+      "title": "The Future of Content Writing",
+      "subtitle": "AI, Personalization & the Rise of HyperContent",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/the-future-of-content-writing-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "business",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "The last letter-writer outside the big post office, a fourteen-year-old with three blog readers, and a brass machine that writes anything in four seconds. Twenty-eight gentle stories explain AI writing, personalization, voice-first and HyperContent, with a ninety-day plan.",
+      "storeBlurb": true
+    },
+    {
+      "id": "the-superhuman-next-door",
+      "title": "The Superhuman Next Door",
+      "subtitle": "Six Quiet Powers, from Pomodoro to Ikigai",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/the-superhuman-next-door-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "reflections",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "Anvi, eleven, must draw a superhero, and he must be real. Then labels begin to appear in her old Mumbai house: Pomodoro, Ganbaru, Shikata ga nai, Nemawashi, Kaizen, Ikigai. Behind each word is an ordinary neighbour with a quiet power. Part mystery, part practical guide.",
+      "storeBlurb": true
+    },
+    {
+      "id": "thinking-as-an-art-and-science",
+      "title": "Thinking – As an Art & Science",
+      "subtitle": "How to Think Better, Deeper & Wider",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/thinking-as-an-art-and-science-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "reflections",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "In a railway Lost Property Office, Mrs. Damle is never certain, Montu always is, and a girl of ten helps them work out whose each lost thing is. So do you: write your answer before you turn the page. First principles, second-order thinking and lateral logic, in twenty-eight chapters.",
       "storeBlurb": true
     }
   ],
