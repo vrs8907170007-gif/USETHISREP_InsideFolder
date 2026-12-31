@@ -22,7 +22,7 @@
   function poemStatus(){ return POEM.won ? "World record · " + POEM.won : "World record attempt"; }
   // ---- books on the way (owner's own figures; update both numbers and the date together). "Published" and "coming soon" come from catalog.json.
   // draft = being drafted and proofread; outline = concept and outline ready, first draft locked
-  var PIPE = { draft: 239, outline: 887, asOf: "31 December 2026" };
+  var PIPE = { draft: 231, outline: 887, asOf: "31 December 2026" };
   function pipeLine(c){ return "<b>" + n(c.count) + "</b> published. <b>" + n(c.ready) + "</b> coming soon. <b>" + n(PIPE.draft + PIPE.outline) + "</b> more in progress. It’s only a matter of time."; }
   var API = "/api/records", LS_KEY = "vs_wisdom_owner";
   var TAB_STYLE = "bc";   // side tab: "bc" = slim "Record attempt" ribbon with LIVE dot, opens out to the "Breaking records" card on hover (also a, b, c)
