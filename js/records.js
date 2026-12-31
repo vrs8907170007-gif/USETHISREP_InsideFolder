@@ -16,9 +16,13 @@
            holder: "L. Ron Hubbard (USA)", count: 1084, confirmed: "1934–2006",
            source: "https://guinnessworldrecords.com/world-records/most-published-works-by-one-author" }
   };
+  // ---- the poem record (v89, checked 31 Dec 2026). An ATTEMPT until RecordSetter approves it: then set won to the approval date, e.g. "15 January 2027".
+  var POEM = { org: "RecordSetter", title: "Longest poem about nature written in Hinglish", holder: "Shripad Vaidya, Nagpur", count: 3751, confirmed: "certified 22 February 2015",
+               source: "https://recordsetter.com/world-record/poem-about-nature-written-hinglish/41905", words: 4414, lines: 516, chapters: 11, won: "" };
+  function poemStatus(){ return POEM.won ? "World record · " + POEM.won : "World record attempt"; }
   // ---- books on the way (owner's own figures; update both numbers and the date together). "Published" and "coming soon" come from catalog.json.
   // draft = being drafted and proofread; outline = concept and outline ready, first draft locked
-  var PIPE = { draft: 240, outline: 887, asOf: "31 December 2026" };
+  var PIPE = { draft: 239, outline: 887, asOf: "31 December 2026" };
   function pipeLine(c){ return "<b>" + n(c.count) + "</b> published. <b>" + n(c.ready) + "</b> coming soon. <b>" + n(PIPE.draft + PIPE.outline) + "</b> more in progress. It’s only a matter of time."; }
   var API = "/api/records", LS_KEY = "vs_wisdom_owner";
   var TAB_STYLE = "bc";   // side tab: "bc" = slim "Record attempt" ribbon with LIVE dot, opens out to the "Breaking records" card on hover (also a, b, c)
@@ -56,6 +60,20 @@
       '<div class="rw-pipe-math"><p><b>' + n(a) + '</b> when the coming-soon books and those now being drafted are out. That is ' + over(a, REC.ibr.count + 1) + ' in India.</p><p><b>' + n(sum) + '</b> when the outlined books are out too. That is ' + over(sum, REC.gwr.count + 1) + ' in the world.</p></div>' +
       '<div class="rw-pipe-act"><p>It’s only a matter of time. When do you think he’ll do it?</p><a class="btn btn-accent" href="records.html#predict">Send your prediction</a></div>' +
       '<p class="rw-pipe-fine">Author’s own figures, ' + PIPE.asOf + '. Only published books count towards a record.</p></div>';
+  }
+
+  function poemStrip(){ // on the Record Watch card of the Bookstore and Contribution pages
+    return '<a class="rw-poem-s" href="records.html#poem"><img src="assets/thumbs/prakriti-ki-dastaan-poem-cover-240.webp" alt="" width="54" height="86" loading="lazy" decoding="async"><span><small>' + poemStatus() + '</small><b>' + POEM.title + '</b><i>Prakriti ki Dastaan by Sanatani V: ' + n(POEM.words) + ' words. The record to beat: ' + n(POEM.count) + '.</i></span><em aria-hidden="true">→</em></a>';
+  }
+  function poemBlock(){ // records.html
+    var over = POEM.words - POEM.count, w = (POEM.count / POEM.words * 100).toFixed(1);
+    return '<div class="rw-poem"><a class="rw-poem-c" href="book.html?id=prakriti-ki-dastaan-poem"><img src="assets/thumbs/prakriti-ki-dastaan-poem-cover-460.webp" alt="Cover of Prakriti ki Dastaan" width="460" height="736" loading="lazy" decoding="async"></a><div>' +
+      '<div class="rw-eyebrow">' + poemStatus() + '</div><h2>' + POEM.title + '</h2>' +
+      '<p class="rw-poem-by"><b>Prakriti ki Dastaan</b> by Sanatani V (Vishal R Singh)</p>' +
+      '<div class="rw-poem-bars"><div><span>This poem</span><i class="me" style="width:100%"></i><b>' + n(POEM.words) + ' words</b></div><div><span>Record to beat</span><i style="width:' + w + '%"></i><b>' + n(POEM.count) + ' words</b></div></div>' +
+      '<p class="rw-poem-t">One poem in ' + POEM.chapters + ' chapters and ' + POEM.lines + ' lines. That is <b>' + n(over) + ' words more</b> than the record on RecordSetter, held by ' + POEM.holder + ' (' + POEM.confirmed + ').</p>' +
+      '<div class="rw-poem-a"><a class="btn btn-accent" href="book.html?id=prakriti-ki-dastaan-poem">See the book</a><a class="btn" href="' + POEM.source + '" target="_blank" rel="noopener">See the current record</a></div>' +
+      '<p class="rw-pipe-fine">' + (POEM.won ? "" : "The record is not confirmed yet. It counts once RecordSetter has approved the entry. ") + 'Word count is the author’s own: verse only, without titles or headings. Not affiliated with or endorsed by RecordSetter.</p></div></div>';
   }
 
   // ---- badges (our own artwork, not the organisations' logos)
@@ -172,6 +190,12 @@
   ".rw-pipe-math{ display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:28px; } .rw-pipe-math p{ font-size:16px; line-height:1.55; color:var(--ivory-dim); text-align:left; margin:0; } .rw-pipe-math b{ color:var(--gold); font:600 22px var(--font-display); }",
   ".rw-pipe-act{ display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-top:28px; } .rw-pipe-act p{ font:500 20px/1.4 var(--font-display); color:var(--ivory); margin:0; text-align:left; }",
   ".rw-pipe-fine{ font-size:12.5px; color:var(--ivory-dim); margin-top:16px; }",
+  ".rw-poem-s{ display:grid; grid-template-columns:54px 1fr auto; gap:14px; align-items:center; margin-top:16px; padding:12px 14px; border-radius:16px; border:1px solid color-mix(in srgb, var(--emerald) 60%, transparent); background:color-mix(in srgb, var(--emerald) 14%, transparent); color:var(--ivory); text-decoration:none; position:relative; } .rw-poem-s:hover, .rw-poem-s:focus-visible{ border-color:var(--gold); } .rw-poem-s img{ width:54px; height:auto; border-radius:5px; display:block; }",
+  ".rw-poem-s small{ display:block; font:700 11.5px var(--font-body); color:var(--gold); } .rw-poem-s b{ display:block; font:600 18px/1.25 var(--font-display); margin-top:2px; } .rw-poem-s i{ display:block; font-style:normal; font-size:13px; line-height:1.45; color:var(--ivory-dim); margin-top:3px; } .rw-poem-s em{ font-style:normal; font-size:18px; color:var(--gold); }",
+  ".rw-poem{ display:grid; grid-template-columns:260px 1fr; gap:44px; align-items:center; } .rw-poem-c img{ width:100%; height:auto; display:block; border-radius:10px; box-shadow:0 24px 60px rgba(0,0,0,.45); } .rw-poem h2{ font-size:clamp(26px,3.4vw,40px); line-height:1.15; margin:8px 0 0; text-wrap:balance; } .rw-poem-by{ margin-top:10px; font-size:16px; color:var(--ivory-dim); } .rw-poem-by b{ color:var(--ivory); }",
+  ".rw-poem-bars{ margin-top:24px; display:grid; gap:14px; } .rw-poem-bars > div{ display:grid; grid-template-columns:1fr auto; gap:6px 12px; font-size:14px; } .rw-poem-bars span{ color:var(--ivory-dim); } .rw-poem-bars b{ color:var(--ivory); font-variant-numeric:tabular-nums; } .rw-poem-bars i{ grid-column:1/-1; order:3; height:14px; border-radius:3px; background:var(--violet); } .rw-poem-bars i.me{ background:var(--emerald); }",
+  ".rw-poem-t{ margin-top:22px; font-size:16px; line-height:1.6; color:var(--ivory-dim); max-width:62ch; text-align:left; } .rw-poem-t b{ color:var(--gold); } .rw-poem-a{ display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }",
+  "@media (max-width:720px){ .rw-poem{ grid-template-columns:1fr; gap:26px; } .rw-poem-c{ max-width:200px; } }",
   "@media (max-width:720px){ .rw-pipe-st{ grid-template-columns:1fr 1fr; } .rw-pipe-math{ grid-template-columns:1fr; gap:14px; } }",
   "@media (prefers-reduced-motion: reduce){ .rw-pc::before, .rw-pc-top .live i{ animation:none; } }",
   "@media (prefers-reduced-motion: reduce){ .rw-pop, .rw-card, .rw-bar i, .rw-tab{ transition:none; } .rw-tab b, .rw-tab .live i{ animation:none; } }"
@@ -257,6 +281,8 @@
   // v77: premium live card on the Bookstore and Contribution pages — same live count as the pop-up
   var pipeSlot = document.getElementById("rwPipe");
   if (pipeSlot) loadCatalog().then(function(c){ pipeSlot.innerHTML = pipeline(c); });
+  var poemSlot = document.getElementById("rwPoem");
+  if (poemSlot) { poemSlot.innerHTML = poemBlock(); if (location.hash === "#poem") loadCatalog().then(function(){ setTimeout(function(){ document.getElementById("poem").scrollIntoView(); }, 300); }); }
   var cardSlots = document.querySelectorAll("[data-record-card]");
   if (cardSlots.length) loadCatalog().then(function(c){
     if (!c.count) return; addCss(); var st = stats(c.count);
@@ -272,8 +298,9 @@
         '<p class="sub">Every new book on this page moves the counters. Only <b style="color:var(--gold)">' + n(st.ibr.left) + '</b> more to break the India Book of Records.</p>' +
         '<div class="rw-pc-grid">' + rec("ibr") + rec("gwr") + '</div>' +
         '<p class="rw-line">' + pipeLine(c) + '</p>' +
+        poemStrip() +
         '<div class="rw-pc-act"><a class="btn btn-accent" href="records.html#predict">Predict when he\'ll break it</a><a class="btn" href="records.html">Follow the progress</a>' +
-        '<span class="note">Counts update automatically with each release. Not affiliated with or endorsed by India Book of Records or Guinness World Records.</span></div></div>';
+        '<span class="note">Counts update automatically with each release. Not affiliated with or endorsed by India Book of Records, Guinness World Records or RecordSetter.</span></div></div>';
       grow(el);
     });
   });

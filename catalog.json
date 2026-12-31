@@ -53,6 +53,10 @@
       "name": "Food & Cooking"
     },
     {
+      "id": "poetry",
+      "name": "Poetry"
+    },
+    {
       "id": "fiction",
       "name": "Fiction"
     },
@@ -2991,6 +2995,23 @@
         "hardcover": ""
       },
       "blurb": "In a railway Lost Property Office, Mrs. Damle is never certain, Montu always is, and a girl of ten helps them work out whose each lost thing is. So do you: write your answer before you turn the page. First principles, second-order thinking and lateral logic, in twenty-eight chapters.",
+      "storeBlurb": true
+    },
+    {
+      "id": "prakriti-ki-dastaan-poem",
+      "title": "Prakriti ki Dastaan",
+      "subtitle": "A Hinglish Nature Poem",
+      "author": "Sanatani V",
+      "cover": "assets/contribution/prakriti-ki-dastaan-poem-cover.webp",
+      "status": "soon",
+      "formats": {},
+      "series": "poetry",
+      "amazon": {
+        "kindle": "",
+        "paperback": "",
+        "hardcover": ""
+      },
+      "blurb": "A world record attempt: the longest poem about nature written in Hinglish. One poem in eleven chapters, 516 lines and 4,414 words, from the first light of dawn through mountains, rivers, monsoon, desert and stars, to the last chapter, where God, Prakriti aur Hum speak in turn.",
       "storeBlurb": true
     }
   ],
